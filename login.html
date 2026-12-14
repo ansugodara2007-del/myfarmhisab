@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | My Farm Hisab</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#103a29,#286447);
+    padding: 20px;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 950px;
+    width: 100%;
+    min-height: 580px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px #071d1260;
+}
+
+.left {
+    background: linear-gradient(145deg,#174d36,#0c3021);
+    color: white;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b7e4c7;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #c5daca;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.farm {
+    font-size: 100px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.left footer {
+    color: #a9c6b3;
+    font-size: 11px;
+}
+
+.right {
+    padding: 55px 45px;
+}
+
+.right h2 {
+    color: #183d2b;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #849188;
+    font-size: 13px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    color: #344b3b;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5de;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: #28764b;
+    box-shadow: 0 0 0 3px #28764b15;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    color: #26764a;
+    font-size: 12px;
+    margin-top: 12px;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #174d36;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 23px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #286b48;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 13px;
+    border: 1px solid #dce5de;
+    background: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 25px;
+    color: #7d8b80;
+    font-size: 12px;
+}
+
+.signup a {
+    color: #26764a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media(max-width:700px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .left {
+        padding: 25px;
+        min-height: 210px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .farm {
+        display: none;
+    }
+
+    .left footer {
+        margin-top: 25px;
+    }
+
+    .right {
+        padding: 35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <section class="left">
+
+        <div class="logo">
+            🌾 My Farm <span>Hisab</span>
+        </div>
+
+        <div class="hero">
+            <h1>Welcome Back, Farmer!</h1>
+
+            <p>
+                Manage your fields, crops, income
+                and expenses in one smart platform.
+            </p>
+
+            <p>
+                आपकी खेती, आपका हिसाब।
+            </p>
+
+            <div class="farm">🌾</div>
+        </div>
+
+        <footer>
+            SMART FARM MANAGEMENT SYSTEM © 2026
+        </footer>
+
+    </section>
+
+    <section class="right">
+
+        <h2>Sign In</h2>
+
+        <p class="subtitle">
+            Login to access your farm dashboard.
+            <br>
+            अपने खाते में प्रवेश करें।
+        </p>
+
+        <form onsubmit="loginDemo(event)">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                placeholder="Enter your Gmail"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <a href="#" class="forgot">
+                Forgot Password?
+            </a>
+
+            <button class="login-btn" type="submit">
+                Sign In →
+            </button>
+
+        </form>
+
+        <button class="google-btn" onclick="googleDemo()">
+            🌐 Continue with Google
+        </button>
+
+        <p class="signup">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+    </section>
+
+</div>
+
+<script>
+function loginDemo(event) {
+    event.preventDefault();
+    alert("Firebase login will be connected in the next step.");
+}
+
+function googleDemo() {
+    alert("Google authentication will be connected in the next step.");
+}
+</script>
+
+</body>
+</html>
