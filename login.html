@@ -7,285 +7,163 @@
 <title>Login | My Farm Hisab</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     font-family: Arial, sans-serif;
+    background: #f0f5f0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg,#103a29,#286447);
     padding: 20px;
 }
 
-.login-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    max-width: 950px;
-    width: 100%;
-    min-height: 580px;
+.container {
     background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 25px 70px #071d1260;
+    padding: 35px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
 }
 
-.left {
-    background: linear-gradient(145deg,#174d36,#0c3021);
-    color: white;
-    padding: 55px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
+h1 { color: #14532d; text-align: center; }
+.subtitle { text-align: center; color: #777; margin: 10px 0 25px; }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #b7e4c7;
-}
-
-.hero h1 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.hero p {
-    color: #c5daca;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.farm {
-    font-size: 100px;
-    text-align: center;
-    margin-top: 25px;
-}
-
-.left footer {
-    color: #a9c6b3;
-    font-size: 11px;
-}
-
-.right {
-    padding: 55px 45px;
-}
-
-.right h2 {
-    color: #183d2b;
-    font-size: 29px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #849188;
-    font-size: 13px;
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
-
-label {
-    display: block;
-    color: #344b3b;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 18px 0 8px;
-}
+label { display: block; margin: 15px 0 7px; font-weight: bold; }
 
 input {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #dce5de;
-    border-radius: 9px;
-    outline: none;
-    font-size: 13px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
 }
 
-input:focus {
-    border-color: #28764b;
-    box-shadow: 0 0 0 3px #28764b15;
-}
-
-.forgot {
-    display: block;
-    text-align: right;
-    color: #26764a;
-    font-size: 12px;
-    margin-top: 12px;
-    text-decoration: none;
-}
-
-.login-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 9px;
-    background: #174d36;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 23px;
-    cursor: pointer;
-}
-
-.login-btn:hover {
-    background: #286b48;
-}
-
-.google-btn {
+button {
     width: 100%;
     padding: 13px;
-    margin-top: 13px;
-    border: 1px solid #dce5de;
-    background: white;
-    border-radius: 9px;
+    margin-top: 20px;
+    background: #166534;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
     cursor: pointer;
-    font-weight: bold;
 }
 
-.signup {
-    text-align: center;
-    margin-top: 25px;
-    color: #7d8b80;
-    font-size: 12px;
+.google {
+    background: white;
+    color: #333;
+    border: 1px solid #ccc;
 }
 
-.signup a {
-    color: #26764a;
-    font-weight: bold;
-    text-decoration: none;
-}
+button:disabled { opacity: .6; }
 
-@media(max-width:700px) {
-    .login-container {
-        grid-template-columns: 1fr;
-    }
+#message { text-align: center; margin-top: 15px; font-size: 14px; }
 
-    .left {
-        padding: 25px;
-        min-height: 210px;
-    }
+p.bottom { text-align: center; margin-top: 20px; color: #555; }
 
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .farm {
-        display: none;
-    }
-
-    .left footer {
-        margin-top: 25px;
-    }
-
-    .right {
-        padding: 35px 25px;
-    }
-}
+a { color: #166534; font-weight: bold; text-decoration: none; }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<div class="login-container">
+<h1>🌾 My Farm Hisab</h1>
+<p class="subtitle">Welcome Back! Login to Continue</p>
 
-    <section class="left">
+<form id="loginForm">
 
-        <div class="logo">
-            🌾 My Farm <span>Hisab</span>
-        </div>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter email" required>
 
-        <div class="hero">
-            <h1>Welcome Back, Farmer!</h1>
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password" required>
 
-            <p>
-                Manage your fields, crops, income
-                and expenses in one smart platform.
-            </p>
+<button type="submit" id="loginBtn">Login</button>
 
-            <p>
-                आपकी खेती, आपका हिसाब।
-            </p>
+</form>
 
-            <div class="farm">🌾</div>
-        </div>
+<button class="google" id="googleBtn" type="button">
+Continue with Google
+</button>
 
-        <footer>
-            SMART FARM MANAGEMENT SYSTEM © 2026
-        </footer>
+<p id="message" role="status"></p>
 
-    </section>
-
-    <section class="right">
-
-        <h2>Sign In</h2>
-
-        <p class="subtitle">
-            Login to access your farm dashboard.
-            <br>
-            अपने खाते में प्रवेश करें।
-        </p>
-
-        <form onsubmit="loginDemo(event)">
-
-            <label>Email Address</label>
-
-            <input
-                type="email"
-                placeholder="Enter your Gmail"
-                required
-            >
-
-            <label>Password</label>
-
-            <input
-                type="password"
-                placeholder="Enter your password"
-                required
-            >
-
-            <a href="#" class="forgot">
-                Forgot Password?
-            </a>
-
-            <button class="login-btn" type="submit">
-                Sign In →
-            </button>
-
-        </form>
-
-        <button class="google-btn" onclick="googleDemo()">
-            🌐 Continue with Google
-        </button>
-
-        <p class="signup">
-            Don't have an account?
-            <a href="register.html">Create Account</a>
-        </p>
-
-    </section>
+<p class="bottom">
+New user? <a href="register.html">Create Account</a>
+</p>
 
 </div>
 
-<script>
-function loginDemo(event) {
+<script type="module">
+
+import { auth, googleProvider } from "./firebase.js";
+
+import {
+    signInWithEmailAndPassword,
+    signInWithPopup
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+const googleBtn = document.getElementById("googleBtn");
+
+function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.color = success ? "green" : "red";
+}
+
+form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    alert("Firebase login will be connected in the next step.");
-}
 
-function googleDemo() {
-    alert("Google authentication will be connected in the next step.");
-}
+    loginBtn.disabled = true;
+    showMessage("Logging in...");
+
+    try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+        showMessage("Login successful!", true);
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+        showMessage(error.message);
+    } finally {
+        loginBtn.disabled = false;
+    }
+});
+
+googleBtn.addEventListener("click", async () => {
+
+    googleBtn.disabled = true;
+    showMessage("Connecting to Google...");
+
+    try {
+        await signInWithPopup(auth, googleProvider);
+
+        showMessage("Login successful!", true);
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+        showMessage(error.message);
+    } finally {
+        googleBtn.disabled = false;
+    }
+});
+
 </script>
-
 </body>
 </html>
