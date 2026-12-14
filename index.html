@@ -1,157 +1,175 @@
+
+<script type="module">
 import { auth, db } from "./firebase.js";
 
 import {
-    onAuthStateChanged,
-    signOut
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
-    doc,
-    getDoc
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-// Redirect users who are not logged in
-document.body.style.visibility = "hidden";
-
+// Check Firebase login
 onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
 
-    if (!user) {
-        window.location.replace("login.html");
-        return;
+  const nameElement = document.getElementById("profileName");
+  const roleElement = document.getElementById("profileRole");
+  const avatar = document.querySelector(".avatar");
+
+  let displayName = user.displayName || user.email || "User";
+
+  try {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    if (userDoc.exists() && userDoc.data().name) {
+      displayName = userDoc.data().name;
     }
+  } catch (error) {
+    console.error("Profile error:", error);
+  }
 
-    // Display logged-in user's profile
-    const profileName = document.getElementById("profileName");
-    const profileRole = document.getElementById("profileRole");
-    const avatar = document.querySelector(".avatar");
-
-    profileName.textContent = user.displayName || user.email || "User";
-    profileRole.textContent = "Farm User";
-
-    avatar.textContent = (
-        user.displayName || user.email || "U"
-    ).charAt(0).toUpperCase();
-
-    // Confirm the user's Firestore profile if available
-    try {
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-
-        if (userDoc.exists()) {
-            const data = userDoc.data();
-
-            if (data.name) {
-                profileName.textContent = data.name;
-                avatar.textContent = data.name.charAt(0).toUpperCase();
-            }
-        }
-    } catch (error) {
-        console.error("Profile loading error:", error);
-    }
-
-    document.body.style.visibility = "visible";
+  nameElement.textContent = displayName;
+  roleElement.textContent = "Farm User";
+  avatar.textContent = displayName.charAt(0).toUpperCase();
 });
 
-// Logout
-document.getElementById("signOutButton").addEventListener("click", async () => {
+// Activate logout button
+const logoutButton = document.querySelector(
+  "#profileDropdown button[disabled]"
+);
+
+if (logoutButton) {
+  logoutButton.disabled = false;
+  logoutButton.id = "signOutButton";
+  logoutButton.textContent = "↪ Sign Out";
+
+  logoutButton.addEventListener("click", async () => {
     try {
-        await signOut(auth);
-        window.location.replace("login.html");
+      await signOut(auth);
+      window.location.replace("login.html");
     } catch (error) {
-        alert("Logout failed: " + error.message);
+      alert("Logout error: " + error.message);
     }
+  });
+}
+
+// Login and registration links
+document.querySelectorAll("[data-auth]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (button.dataset.auth === "signin") {
+      window.location.href = "login.html";
+    } else {
+      window.location.href = "register.html";
+    }
+  });
 });
 
-// Categories
-const incomeCategories = [
-    "Crop sale",
-    "Livestock / dairy",
-    "Government support",
-    "Equipment rental",
-    "Other income"
-];
+// Profile dropdown
+document.getElementById("profileButton").addEventListener("click", () => {
+  const dropdown = document.getElementById("profileDropdown");
+  dropdown.classList.toggle("open");
+});
 
-const expenseCategories = [
-    "Seeds",
-    "Fertilizer",
-    "Pesticides",
-    "Labour",
-    "Diesel / fuel",
-    "Irrigation / electricity",
-    "Machinery / repair",
-    "Transport",
-    "Land rent",
-    "Other expense"
-];
+// Close dropdown outside
+document.addEventListener("click", event => {
+  if (!event.target.closest(".profile-menu")) {
+    document.getElementById("profileDropdown").classList.remove("open");
+  }
+});
 
+// Language
 const translations = {
-    en: [
-        "MAIN MENU", "Dashboard", "My Fields", "Expenses", "Income",
-        "Reports", "Users", "Settings", "Good Morning, Farmer! 👋",
-        "Welcome back to your farm management dashboard.",
-        "+ Add Income / Expense", "Total Income", "Total Expenses",
-        "Net Profit", "Total Fields", "Financial Overview",
-        "Monthly view", "Quick Actions", "Shortcuts", "Add Expense",
-        "Add Income", "Add Field", "View Reports",
-        "Your 11 Fields / आपके 11 खेत", "11 Registered Fields"
-    ],
-    hi: [
-        "मुख्य मेनू", "डैशबोर्ड", "मेरे खेत", "खर्च", "आय",
-        "रिपोर्ट", "उपयोगकर्ता", "सेटिंग्स", "सुप्रभात, किसान! 👋",
-        "अपने खेत प्रबंधन डैशबोर्ड में आपका स्वागत है।",
-        "+ आय / खर्च जोड़ें", "कुल आय", "कुल खर्च", "शुद्ध लाभ",
-        "कुल खेत", "वित्तीय विवरण", "मासिक दृश्य", "त्वरित कार्य",
-        "शॉर्टकट", "खर्च जोड़ें", "आय जोड़ें", "खेत जोड़ें",
-        "रिपोर्ट देखें", "आपके 11 खेत", "11 पंजीकृत खेत"
-    ]
+  en: [
+    "MAIN MENU", "Dashboard", "My Fields", "Expenses", "Income",
+    "Reports", "Users", "Settings", "Good Morning, Farmer! 👋",
+    "Welcome back to your farm management dashboard.",
+    "+ Add Income / Expense", "Total Income", "Total Expenses",
+    "Net Profit", "Total Fields"
+  ],
+  hi: [
+    "मुख्य मेनू", "डैशबोर्ड", "मेरे खेत", "खर्च", "आय",
+    "रिपोर्ट", "उपयोगकर्ता", "सेटिंग्स", "सुप्रभात, किसान! 👋",
+    "अपने खेत प्रबंधन डैशबोर्ड में आपका स्वागत है।",
+    "+ आय / खर्च जोड़ें", "कुल आय", "कुल खर्च",
+    "शुद्ध लाभ", "कुल खेत"
+  ]
 };
 
 function setLanguage(language) {
-    const text = translations[language] || translations.en;
-    document.documentElement.lang = language;
+  const t = translations[language] || translations.en;
+  document.documentElement.lang = language;
 
-    const updateText = (selector, values) => {
-        document.querySelectorAll(selector).forEach((element, index) => {
-            if (values[index]) {
-                element.textContent = values[index];
-            }
-        });
-    };
+  document.querySelector(".nav-title").textContent = t[0];
 
-    updateText(".nav-title", [text[0]]);
-    updateText(".nav-text", text.slice(1, 8));
-    updateText(".welcome h1", [text[8]]);
-    updateText(".welcome p", [text[9]]);
-    updateText(".welcome .add-btn", [text[10]]);
-    updateText(".card-label", text.slice(11, 15));
-    updateText(".panels .panel-heading h3", [text[15], text[17]]);
-    updateText(".panels .panel-heading span", [text[16], text[18]]);
-    updateText(".action strong", text.slice(19, 23));
-    updateText("#fields .panel-heading h3", [text[23]]);
-    updateText("#fields .panel-heading span", [text[24]]);
+  document.querySelectorAll(".nav-text").forEach((el, i) => {
+    if (t[i + 1]) el.textContent = t[i + 1];
+  });
 
-    localStorage.setItem("farmHisabLanguage", language);
+  document.querySelector(".welcome h1").textContent = t[8];
+  document.querySelector(".welcome p").textContent = t[9];
+  document.querySelector(".welcome .add-btn").textContent = t[10];
+
+  document.querySelectorAll(".card-label").forEach((el, i) => {
+    if (t[i + 11]) el.textContent = t[i + 11];
+  });
+
+  localStorage.setItem("farmHisabLanguage", language);
 }
 
-// Transaction form
+document.querySelectorAll("[data-lang]").forEach(button => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.lang);
+  });
+});
+
+setLanguage(localStorage.getItem("farmHisabLanguage") || "en");
+
+// Date
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+
+// Expense and income categories
+const incomeCategories = [
+  "Crop sale",
+  "Livestock / dairy",
+  "Government support",
+  "Equipment rental",
+  "Other income"
+];
+
+const expenseCategories = [
+  "Seeds",
+  "Fertilizer",
+  "Pesticides",
+  "Labour",
+  "Diesel / fuel",
+  "Irrigation / electricity",
+  "Machinery / repair",
+  "Transport",
+  "Land rent",
+  "Other expense"
+];
+
 const transactionType = document.getElementById("transactionType");
 
 function refreshCategories() {
-    const categories = transactionType.value === "income"
-        ? incomeCategories
-        : expenseCategories;
+  const categories = transactionType.value === "income"
+    ? incomeCategories
+    : expenseCategories;
 
-    document.getElementById("transactionCategory").innerHTML =
-        categories.map(category =>
-            `<option>${category}</option>`
-        ).join("");
-}
-
-function openTransaction(type) {
-    transactionType.value = type;
-    refreshCategories();
-
-    document.getElementById("transactionModal")
-        .classList.add("open");
+  document.getElementById("transactionCategory").innerHTML =
+    categories.map(item => `<option>${item}</option>`).join("");
 }
 
 transactionType.addEventListener("change", refreshCategories);
@@ -160,66 +178,44 @@ refreshCategories();
 document.getElementById("transactionDate").valueAsDate = new Date();
 
 document.getElementById("transactionField").innerHTML =
-    Array.from({ length: 11 }, (_, index) =>
-        `<option>Field ${index + 1} / खेत ${index + 1}</option>`
-    ).join("");
+  Array.from({ length: 11 }, (_, i) =>
+    `<option>Field ${i + 1} / खेत ${i + 1}</option>`
+  ).join("");
 
 // Display 11 fields
 document.getElementById("fieldsGrid").innerHTML =
-    Array.from({ length: 11 }, (_, index) => `
-        <div class="field">
-            <div class="field-icon">🌾</div>
-            <h4>Field ${index + 1} / खेत ${index + 1}</h4>
-            <p>Field records will appear here after sign-in.</p>
-            <span class="status">Ready to configure</span>
-        </div>
-    `).join("");
+  Array.from({ length: 11 }, (_, i) => `
+    <div class="field">
+      <div class="field-icon">🌾</div>
+      <h4>Field ${i + 1} / खेत ${i + 1}</h4>
+      <p>Farm records will appear here.</p>
+      <span class="status">Ready to configure</span>
+    </div>
+  `).join("");
 
-// Open transaction buttons
+// Open transaction modal
+function openTransaction(type) {
+  transactionType.value = type;
+  refreshCategories();
+  document.getElementById("transactionModal").classList.add("open");
+}
+
+// Make function available to existing HTML onclick buttons
+window.openTransaction = openTransaction;
+
 document.querySelectorAll("[data-open-transaction]").forEach(button => {
-    button.addEventListener("click", () => {
-        openTransaction(button.dataset.openTransaction);
-    });
+  button.addEventListener("click", () => {
+    openTransaction(button.dataset.openTransaction);
+  });
 });
 
 // Close modals
 document.querySelectorAll("[data-close]").forEach(button => {
-    button.addEventListener("click", () => {
-        document.getElementById(button.dataset.close)
-            .classList.remove("open");
-    });
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.close).classList.remove("open");
+  });
 });
 
-// Profile dropdown
-document.getElementById("profileButton").addEventListener("click", () => {
-    document.getElementById("profileDropdown").classList.toggle("open");
-});
-
-document.addEventListener("click", event => {
-    if (!event.target.closest(".profile-menu")) {
-        document.getElementById("profileDropdown")
-            .classList.remove("open");
-    }
-});
-
-// Language buttons
-document.querySelectorAll("[data-lang]").forEach(button => {
-    button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-    });
-});
-
-// Hide old demo sign-in and signup buttons
-document.querySelectorAll("[data-auth]").forEach(button => {
-    button.style.display = "none";
-});
-
-// Language and date
-setLanguage(localStorage.getItem("farmHisabLanguage") || "en");
-
-document.getElementById("today").textContent =
-    new Date().toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-    });
+</script>
+</body>
+</html>
