@@ -26,7 +26,7 @@ header {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 header h1 {
@@ -50,7 +50,7 @@ header h1 {
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
   gap: 15px;
 }
 
@@ -81,8 +81,9 @@ header h1 {
 
 form {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
   gap: 15px;
+  align-items: end;
 }
 
 label {
@@ -114,14 +115,13 @@ button:hover {
   background: #166534;
 }
 
-.logout {
-  background: #dc2626;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.delete {
+.logout, .delete {
   background: #dc2626;
-  padding: 7px 12px;
-  font-size: 13px;
 }
 
 .pdf-btn {
@@ -131,19 +131,29 @@ button:hover {
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
   gap: 12px;
 }
 
 .field-card {
   border: 1px solid #cbd5c0;
   border-radius: 10px;
-  padding: 12px;
+  padding: 15px;
   background: #f5f9f2;
 }
 
 .field-card h3 {
   margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.field-card p {
+  margin: 7px 0;
+  font-size: 14px;
+}
+
+.field-card button {
+  margin-top: 8px;
 }
 
 .table-wrap {
@@ -174,13 +184,13 @@ th {
   color: #dc2626;
 }
 
-#printTitle {
-  display: none;
-}
-
-#status {
+#status, #fieldStatus {
   font-size: 14px;
   color: #15803d;
+}
+
+#printTitle {
+  display: none;
 }
 
 @media(max-width:600px) {
@@ -209,11 +219,8 @@ th {
     font-size: 11pt;
   }
 
-  .no-print,
-  header,
-  button,
-  #entrySection,
-  #fieldSection,
+  header, button, .no-print,
+  #entrySection, #fieldSection,
   .action-col {
     display: none !important;
   }
@@ -240,19 +247,15 @@ th {
     overflow: visible;
   }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
   th, td {
     border: 1px solid #777;
     padding: 7px;
     color: black !important;
   }
 
-  th {
-    background: #e5e7eb !important;
+  .stat {
+    border: 1px solid #aaa;
+    color: black !important;
   }
 
   tr {
@@ -261,11 +264,6 @@ th {
 
   thead {
     display: table-header-group;
-  }
-
-  .stat {
-    border: 1px solid #aaa;
-    color: black !important;
   }
 
   h2 {
@@ -316,10 +314,49 @@ th {
 
     <div class="stat">
       <h3>Total Fields</h3>
-      <strong>11</strong>
+      <strong id="totalFields">0</strong>
     </div>
 
   </div>
+</section>
+
+<section class="card" id="fieldSection">
+
+  <h2>🌱 Manage My Fields</h2>
+
+  <p>Add as many fields as you need.</p>
+
+  <form id="fieldForm">
+
+    <div>
+      <label for="fieldCount">Number of Fields to Add</label>
+
+      <input
+        type="number"
+        id="fieldCount"
+        min="1"
+        max="100"
+        placeholder="Example: 2 or 20"
+        required
+      >
+    </div>
+
+    <div>
+      <button type="submit" id="addFieldBtn">
+        + Add Fields
+      </button>
+    </div>
+
+  </form>
+
+  <p id="fieldStatus"></p>
+
+  <hr>
+
+  <h2>My Fields</h2>
+
+  <div class="fields" id="fieldCards"></div>
+
 </section>
 
 <section class="card" id="entrySection">
@@ -329,14 +366,16 @@ th {
   <form id="entryForm">
 
     <div>
-      <label>Field Number</label>
+      <label for="fieldNumber">Select Field</label>
+
       <select id="fieldNumber" required>
         <option value="">Select Field</option>
       </select>
     </div>
 
     <div>
-      <label>Entry Type</label>
+      <label for="entryType">Entry Type</label>
+
       <select id="entryType" required>
         <option value="income">Income</option>
         <option value="expense">Expense</option>
@@ -344,26 +383,36 @@ th {
     </div>
 
     <div>
-      <label>Category</label>
+      <label for="category">Category</label>
       <select id="category" required></select>
     </div>
 
     <div>
-      <label>Amount (₹)</label>
-      <input type="number" id="amount"
-      min="1" step="0.01"
-      placeholder="Enter amount" required>
+      <label for="amount">Amount (₹)</label>
+
+      <input
+        type="number"
+        id="amount"
+        min="0.01"
+        step="0.01"
+        placeholder="Enter amount"
+        required
+      >
     </div>
 
     <div>
-      <label>Date</label>
+      <label for="date">Date</label>
       <input type="date" id="date" required>
     </div>
 
     <div>
-      <label>Description</label>
-      <input type="text" id="description"
-      placeholder="Optional">
+      <label for="description">Description</label>
+
+      <input
+        type="text"
+        id="description"
+        placeholder="Optional"
+      >
     </div>
 
     <div>
@@ -378,16 +427,11 @@ th {
 
 </section>
 
-<section class="card" id="fieldSection">
-  <h2>🌱 My Fields</h2>
-  <div class="fields" id="fieldCards"></div>
-</section>
-
 <section class="card" id="fieldReport">
 
   <h2>Field-wise Report</h2>
 
-  <button class="pdf-btn no-print" id="pdfBtn">
+  <button class="pdf-btn" id="pdfBtn">
     📄 Save Report as PDF
   </button>
 
@@ -456,16 +500,19 @@ import {
   doc,
   addDoc,
   setDoc,
-  getDocs,
   deleteDoc,
   onSnapshot,
+  writeBatch,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 let currentUser = null;
 let transactions = [];
 let fields = {};
-let unsubscribe = null;
+let unsubscribeFields = null;
+let unsubscribeTransactions = null;
+let fieldsLoaded = false;
+let transactionsLoaded = false;
 
 const $ = id => document.getElementById(id);
 
@@ -476,6 +523,7 @@ const money = value =>
 
 function today() {
   const d = new Date();
+
   return d.getFullYear() + "-" +
     String(d.getMonth() + 1).padStart(2,"0") + "-" +
     String(d.getDate()).padStart(2,"0");
@@ -495,6 +543,20 @@ function fieldNumber(t) {
 
 function entryType(t) {
   return String(t.type || "").toLowerCase();
+}
+
+function fieldIds() {
+
+  const ids = new Set(Object.keys(fields));
+
+  transactions.forEach(t => {
+    const id = fieldNumber(t);
+    if(id) ids.add(id);
+  });
+
+  return [...ids].sort((a,b) =>
+    a.localeCompare(b, undefined, {numeric:true})
+  );
 }
 
 function updateCategories() {
@@ -532,23 +594,54 @@ function updateCategories() {
   });
 }
 
-$("entryType").addEventListener("change", updateCategories);
+$("entryType").addEventListener(
+  "change", updateCategories
+);
+
 updateCategories();
 
-async function loadFields() {
+function calculateTotals() {
 
-  const ref = collection(
-    db, "users", currentUser.uid, "fields"
-  );
+  const totals = {};
+  let income = 0;
+  let expense = 0;
 
-  const snapshot = await getDocs(ref);
-
-  fields = {};
-
-  snapshot.forEach(item => {
-    const data = item.data();
-    fields[item.id] = data.name || "Khet " + item.id;
+  fieldIds().forEach(id => {
+    totals[id] = {
+      income:0,
+      expense:0
+    };
   });
+
+  transactions.forEach(t => {
+
+    const amount = Number(t.amount) || 0;
+    const type = entryType(t);
+    const id = fieldNumber(t);
+
+    if(type === "income") {
+      income += amount;
+
+      if(totals[id])
+        totals[id].income += amount;
+    }
+
+    if(type === "expense") {
+      expense += amount;
+
+      if(totals[id])
+        totals[id].expense += amount;
+    }
+
+  });
+
+  return {totals,income,expense};
+}
+
+function renderFields(totals) {
+
+  const selected = $("fieldNumber").value;
+  const ids = fieldIds();
 
   $("fieldNumber").replaceChildren(
     new Option("Select Field","")
@@ -556,25 +649,45 @@ async function loadFields() {
 
   $("fieldCards").replaceChildren();
 
-  for(let i = 1; i <= 11; i++) {
+  $("totalFields").textContent = ids.length;
+
+  ids.forEach(id => {
 
     $("fieldNumber").add(
-      new Option(fieldName(i),String(i))
+      new Option(fieldName(id),id)
     );
 
     const card = document.createElement("div");
     card.className = "field-card";
 
     const title = document.createElement("h3");
-    title.textContent = fieldName(i);
+    title.textContent = "🌱 " + fieldName(id);
+
+    const t = totals[id] || {
+      income:0,
+      expense:0
+    };
+
+    const income = document.createElement("p");
+    income.textContent = "Income: " + money(t.income);
+
+    const expense = document.createElement("p");
+    expense.textContent = "Expense: " + money(t.expense);
+
+    const profit = document.createElement("p");
+    profit.textContent =
+      "Profit/Loss: " + money(t.income-t.expense);
 
     const button = document.createElement("button");
-    button.textContent = "Rename";
+    button.textContent = "Rename Field";
 
     button.addEventListener("click", async () => {
 
+      if(!currentUser) return;
+
       const name = prompt(
-        "Enter field name:",fieldName(i)
+        "Enter new field name:",
+        fieldName(id)
       );
 
       if(!name || !name.trim()) return;
@@ -582,74 +695,56 @@ async function loadFields() {
       try {
 
         await setDoc(
-          doc(db,"users",currentUser.uid,
-          "fields",String(i)),
+          doc(db,"users",currentUser.uid,"fields",id),
           {name:name.trim()},
           {merge:true}
         );
 
-        await loadFields();
-        render();
-
       } catch(error) {
-        alert(error.message);
+        alert("Error: " + error.message);
       }
 
     });
 
-    card.append(title,button);
+    card.append(
+      title,income,expense,profit,button
+    );
+
     $("fieldCards").append(card);
+
+  });
+
+  if(ids.includes(selected)) {
+    $("fieldNumber").value = selected;
+  }
+
+  if(ids.length === 0) {
+    $("fieldCards").textContent =
+      "No fields added yet. Add your first field above.";
   }
 }
 
 function render() {
 
-  let income = 0;
-  let expense = 0;
-
-  const totals = {};
-
-  for(let i=1;i<=11;i++) {
-    totals[i] = {income:0,expense:0};
-  }
-
-  transactions.forEach(t => {
-
-    const amount = Number(t.amount) || 0;
-    const type = entryType(t);
-    const field = fieldNumber(t);
-
-    if(type === "income") {
-      income += amount;
-
-      if(totals[field])
-        totals[field].income += amount;
-    }
-
-    if(type === "expense") {
-      expense += amount;
-
-      if(totals[field])
-        totals[field].expense += amount;
-    }
-
-  });
+  const {totals,income,expense} = calculateTotals();
 
   $("totalIncome").textContent = money(income);
   $("totalExpense").textContent = money(expense);
   $("totalProfit").textContent = money(income-expense);
 
+  renderFields(totals);
+
   $("reportBody").replaceChildren();
 
-  for(let i=1;i<=11;i++) {
+  fieldIds().forEach(id => {
 
-    const t = totals[i];
-    const profit = t.income - t.expense;
+    const t = totals[id];
+    const profit = t.income-t.expense;
 
     const row = document.createElement("tr");
 
     const values = [
-      fieldName(i),
+      fieldName(id),
       money(t.income),
       money(t.expense),
       money(profit)
@@ -668,7 +763,8 @@ function render() {
     });
 
     $("reportBody").append(row);
-  }
+
+  });
 
   const totalRow = document.createElement("tr");
 
@@ -690,7 +786,9 @@ function render() {
   $("historyBody").replaceChildren();
 
   const sorted = [...transactions].sort((a,b) =>
-    String(b.date || "").localeCompare(String(a.date || ""))
+    String(b.date || "").localeCompare(
+      String(a.date || "")
+    )
   );
 
   sorted.forEach(t => {
@@ -723,14 +821,18 @@ function render() {
 
     button.addEventListener("click", async () => {
 
+      if(!currentUser) return;
+
       if(!confirm("Delete this entry permanently?"))
         return;
 
       try {
 
         await deleteDoc(
-          doc(db,"users",currentUser.uid,
-          "transactions",t.id)
+          doc(
+            db,"users",currentUser.uid,
+            "transactions",t.id
+          )
         );
 
       } catch(error) {
@@ -744,17 +846,80 @@ function render() {
     $("historyBody").append(row);
 
   });
+
 }
 
-$("entryForm").addEventListener("submit",async e => {
+$("fieldForm").addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  if(!currentUser || !fieldsLoaded || !transactionsLoaded)
+    return;
+
+  const count = Number($("fieldCount").value);
+
+  if(!Number.isInteger(count) || count < 1 || count > 100)
+    return;
+
+  $("addFieldBtn").disabled = true;
+  $("fieldStatus").textContent = "Adding fields...";
+
+  try {
+
+    const ids = fieldIds();
+
+    let nextNumber = Math.max(
+      0,
+      ...ids.map(id => Number(id) || 0)
+    ) + 1;
+
+    const batch = writeBatch(db);
+
+    for(let i=0;i<count;i++) {
+
+      const id = String(nextNumber+i);
+
+      const ref = doc(
+        db,"users",currentUser.uid,"fields",id
+      );
+
+      batch.set(ref,{
+        name:"Khet " + id,
+        createdAt:serverTimestamp()
+      });
+
+    }
+
+    await batch.commit();
+
+    $("fieldCount").value = "";
+
+    $("fieldStatus").textContent =
+      count + " fields added successfully!";
+
+  } catch(error) {
+
+    $("fieldStatus").textContent =
+      "Error: " + error.message;
+
+  } finally {
+
+    $("addFieldBtn").disabled = false;
+
+  }
+
+});
+
+$("entryForm").addEventListener("submit", async e => {
 
   e.preventDefault();
 
   if(!currentUser) return;
 
   const amount = Number($("amount").value);
+  const selectedField = $("fieldNumber").value;
 
-  if(!Number.isFinite(amount) || amount <= 0)
+  if(!selectedField || !Number.isFinite(amount) || amount <= 0)
     return;
 
   $("saveBtn").disabled = true;
@@ -765,13 +930,15 @@ $("entryForm").addEventListener("submit",async e => {
     await addDoc(
       collection(db,"users",currentUser.uid,"transactions"),
       {
-        fieldNumber: Number($("fieldNumber").value),
-        type: $("entryType").value,
-        category: $("category").value,
-        amount: amount,
-        date: $("date").value,
-        description: $("description").value.trim(),
-        createdAt: serverTimestamp()
+        fieldNumber: /^\d+$/.test(selectedField)
+          ? Number(selectedField)
+          : selectedField,
+        type:$("entryType").value,
+        category:$("category").value,
+        amount:amount,
+        date:$("date").value,
+        description:$("description").value.trim(),
+        createdAt:serverTimestamp()
       }
     );
 
@@ -797,7 +964,8 @@ $("entryForm").addEventListener("submit",async e => {
 $("pdfBtn").addEventListener("click", () => {
 
   $("reportDate").textContent =
-    "Report Date: " + new Date().toLocaleDateString("en-IN");
+    "Report Date: " +
+    new Date().toLocaleDateString("en-IN");
 
   $("reportUser").textContent =
     "Account: " + (currentUser?.email || "");
@@ -806,14 +974,23 @@ $("pdfBtn").addEventListener("click", () => {
 
 });
 
-$("logoutBtn").addEventListener("click",async () => {
+$("logoutBtn").addEventListener("click", async () => {
 
-  await signOut(auth);
-  window.location.href = "login.html";
+  try {
+
+    await signOut(auth);
+    window.location.href = "login.html";
+
+  } catch(error) {
+    alert(error.message);
+  }
 
 });
 
-onAuthStateChanged(auth,async user => {
+onAuthStateChanged(auth, user => {
+
+  if(unsubscribeFields) unsubscribeFields();
+  if(unsubscribeTransactions) unsubscribeTransactions();
 
   if(!user) {
     window.location.replace("login.html");
@@ -821,41 +998,68 @@ onAuthStateChanged(auth,async user => {
   }
 
   currentUser = user;
+  fields = {};
+  transactions = [];
+  fieldsLoaded = false;
+  transactionsLoaded = false;
+
   $("userEmail").textContent = user.email || "";
 
-  try {
+  unsubscribeFields = onSnapshot(
 
-    await loadFields();
+    collection(db,"users",user.uid,"fields"),
 
-    if(unsubscribe) unsubscribe();
+    snapshot => {
 
-    unsubscribe = onSnapshot(
-      collection(db,"users",user.uid,"transactions"),
+      fields = {};
 
-      snapshot => {
+      snapshot.forEach(item => {
 
-        transactions = snapshot.docs.map(item => ({
-          ...item.data(),
-          id:item.id
-        }));
+        const data = item.data();
 
-        render();
+        fields[item.id] =
+          data.name || "Khet " + item.id;
 
-      },
+      });
 
-      error => {
-        $("status").textContent =
-          "Database error: " + error.message;
-      }
+      fieldsLoaded = true;
+      render();
 
-    );
+    },
 
-  } catch(error) {
+    error => {
 
-    $("status").textContent =
-      "Loading error: " + error.message;
+      $("fieldStatus").textContent =
+        "Database error: " + error.message;
 
-  }
+    }
+
+  );
+
+  unsubscribeTransactions = onSnapshot(
+
+    collection(db,"users",user.uid,"transactions"),
+
+    snapshot => {
+
+      transactions = snapshot.docs.map(item => ({
+        ...item.data(),
+        id:item.id
+      }));
+
+      transactionsLoaded = true;
+      render();
+
+    },
+
+    error => {
+
+      $("status").textContent =
+        "Database error: " + error.message;
+
+    }
+
+  );
 
 });
 
