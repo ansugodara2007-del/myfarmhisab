@@ -2,418 +2,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Farm Hisab | Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Farm Hisab | Dashboard</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    :root {
-      --dark: #103a29;
-      --green: #174d36;
-      --light: #edf5ef;
-      --text: #20342a;
-      --muted: #68796e;
-    }
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f6f2;
+  color:#20352a;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7f5;
-      color: var(--text);
-    }
+button,input,select{
+  font:inherit;
+}
 
-    #loading {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      color: var(--green);
-      font-size: 20px;
-    }
+button{
+  cursor:pointer;
+}
 
-    .app {
-      display: none;
-      min-height: 100vh;
-    }
+#loading{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  color:#176b3a;
+}
 
-    .sidebar {
-      width: 245px;
-      background: var(--dark);
-      color: white;
-      padding: 25px 18px;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
+.app{
+  display:none;
+  min-height:100vh;
+}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
+.sidebar{
+  width:240px;
+  background:#123d27;
+  color:white;
+  padding:25px 18px;
+  flex-shrink:0;
+}
 
-    .logo-icon {
-      background: #d1f0da;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 25px;
-    }
+.logo{
+  font-size:26px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
 
-    .logo h2 {
-      font-size: 20px;
-    }
+.subtitle{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#b4d6bf;
+}
 
-    .logo p {
-      font-size: 10px;
-      color: #b7d5c2;
-      margin-top: 4px;
-    }
+.menu-title{
+  font-size:12px;
+  color:#a7c8b1;
+  margin:35px 0 15px;
+}
 
-    .nav-title {
-      font-size: 11px;
-      color: #a8c6b3;
-      margin-bottom: 12px;
-    }
+.nav-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  border:0;
+  color:white;
+  padding:14px;
+  border-radius:10px;
+  margin-bottom:8px;
+}
 
-    .nav a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      color: #d5e8db;
-      text-decoration: none;
-      border-radius: 10px;
-      margin-bottom: 6px;
-    }
+.nav-btn:hover,
+.nav-btn.active{
+  background:#286442;
+}
 
-    .nav a:hover,
-    .nav a.active {
-      background: #286346;
-      color: white;
-    }
+.sidebar-footer{
+  margin-top:45px;
+  background:#205334;
+  padding:15px;
+  border-radius:12px;
+  line-height:1.7;
+}
 
-    .sidebar-bottom {
-      margin-top: auto;
-      padding: 18px;
-      background: #1c5039;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.7;
-    }
+.main{
+  flex:1;
+  min-width:0;
+}
 
-    .main {
-      flex: 1;
-      min-width: 0;
-    }
+.topbar{
+  background:white;
+  padding:16px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #dce5dc;
+}
 
-    .topbar {
-      background: white;
-      padding: 18px 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid #dce6df;
-    }
+.profile-menu{
+  position:relative;
+}
 
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
+#profileButton{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid #d9e5d9;
+  background:#f7faf6;
+  padding:8px 12px;
+  border-radius:25px;
+}
 
-    .profile-menu {
-      position: relative;
-    }
+#avatar{
+  background:#176b3a;
+  color:white;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+}
 
-    button {
-      cursor: pointer;
-      font: inherit;
-    }
+#profileDropdown{
+  display:none;
+  position:absolute;
+  right:0;
+  top:50px;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:8px;
+  z-index:20;
+  box-shadow:0 5px 20px #0002;
+}
 
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid #dce6df;
-      background: white;
-      padding: 8px 12px;
-      border-radius: 12px;
-      color: var(--text);
-    }
+#profileDropdown.open{
+  display:block;
+}
 
-    .avatar {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      background: var(--green);
-      color: white;
-      border-radius: 50%;
-      font-weight: bold;
-    }
+#logoutBtn{
+  background:white;
+  border:0;
+  color:#b42318;
+  padding:12px 20px;
+}
 
-    .profile-info {
-      text-align: left;
-    }
+.content{
+  padding:25px;
+  max-width:1500px;
+  margin:auto;
+}
 
-    .profile-info small {
-      display: block;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+.hero{
+  background:linear-gradient(120deg,#185c34,#439358);
+  color:white;
+  padding:28px;
+  border-radius:18px;
+  margin-bottom:24px;
+}
 
-    .dropdown {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 60px;
-      width: 180px;
-      background: white;
-      border: 1px solid #dce6df;
-      border-radius: 12px;
-      padding: 8px;
-      z-index: 10;
-      box-shadow: 0 8px 20px #0002;
-    }
+.hero h1{
+  font-size:30px;
+  margin-bottom:10px;
+}
 
-    .dropdown.open {
-      display: block;
-    }
+.hero p{
+  line-height:1.6;
+  margin-bottom:16px;
+}
 
-    .dropdown button {
-      display: block;
-      width: 100%;
-      padding: 10px;
-      text-align: left;
-      border: 0;
-      background: white;
-      border-radius: 6px;
-    }
+.primary{
+  background:#176b3a;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:bold;
+}
 
-    .dropdown button:hover {
-      background: var(--light);
-    }
+.hero .primary{
+  background:white;
+  color:#185c34;
+}
 
-    .content {
-      padding: 25px;
-    }
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
 
-    .welcome {
-      background: linear-gradient(120deg,#174d36,#348453);
-      color: white;
-      border-radius: 18px;
-      padding: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+.card,.panel{
+  background:white;
+  border:1px solid #dce5dc;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 3px 10px #00000008;
+}
 
-    .welcome h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
+.card p{
+  color:#647569;
+  font-size:14px;
+}
 
-    .welcome p {
-      line-height: 1.6;
-      color: #e1f3e5;
-    }
+.card h2{
+  margin-top:12px;
+  font-size:26px;
+  color:#176b3a;
+  overflow-wrap:anywhere;
+}
 
-    .add-btn {
-      background: white;
-      color: var(--green);
-      border: 0;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-weight: bold;
-    }
+.expense h2{
+  color:#b42318;
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 15px;
-      margin: 22px 0;
-    }
+.panel{
+  margin-bottom:24px;
+}
 
-    .card, .panel, .fields-panel {
-      background: white;
-      border: 1px solid #dce6df;
-      border-radius: 15px;
-      padding: 20px;
-    }
+.panel h2,.panel h3{
+  margin-bottom:16px;
+}
 
-    .card-label {
-      color: var(--muted);
-      font-size: 14px;
-    }
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
 
-    .card h2 {
-      color: var(--green);
-      margin-top: 12px;
-      font-size: 25px;
-    }
+.expense-btn{
+  background:#fff0ed;
+  color:#b42318;
+  border:1px solid #f0c4be;
+  padding:12px 18px;
+  border-radius:9px;
+}
 
-    .panels {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+#fieldsGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
 
-    .panel h3, .fields-panel h3 {
-      margin-bottom: 15px;
-      color: var(--green);
-    }
+.field{
+  background:white;
+  border:1px solid #d6e4d6;
+  padding:18px;
+  border-radius:14px;
+}
 
-    .chart {
-      height: 155px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      gap: 10px;
-      border-bottom: 1px solid #ccd9cf;
-      padding: 10px;
-    }
+.field h4{
+  color:#176b3a;
+  font-size:18px;
+  margin:8px 0 12px;
+}
 
-    .bar {
-      width: 12%;
-      background: #b7d8c2;
-      border-radius: 6px 6px 0 0;
-    }
+.field p{
+  margin:7px 0;
+  font-size:14px;
+}
 
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+.field-icon{
+  font-size:28px;
+}
 
-    .action {
-      border: 1px solid #dce6df;
-      border-radius: 12px;
-      background: var(--light);
-      color: var(--green);
-      padding: 18px 8px;
-    }
+.status{
+  display:inline-block;
+  margin-top:8px;
+  color:#176b3a;
+  background:#e8f4e8;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:12px;
+}
 
-    .fields-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 12px;
-    }
+.section-title{
+  margin:25px 0 15px;
+}
 
-    .field {
-      background: var(--light);
-      padding: 17px;
-      border-radius: 12px;
-      border: 1px solid #dce6df;
-    }
+.table-wrap{
+  overflow-x:auto;
+}
 
-    .field-icon {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
+table{
+  width:100%;
+  border-collapse:collapse;
+}
 
-    .field p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
-    }
+th,td{
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid #e1e8e1;
+  white-space:nowrap;
+}
 
-    .status {
-      display: inline-block;
-      margin-top: 10px;
-      color: var(--green);
-      background: #d4e9da;
-      border-radius: 20px;
-      padding: 5px 9px;
-      font-size: 11px;
-    }
+th{
+  background:#edf5ed;
+}
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0007;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      z-index: 20;
-    }
+#transactionModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
 
-    .modal.open {
-      display: flex;
-    }
+#transactionModal.open{
+  display:flex;
+}
 
-    .modal-box {
-      background: white;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 16px;
-      padding: 24px;
-      max-height: 90vh;
-      overflow: auto;
-    }
+.modal-box{
+  background:white;
+  border-radius:18px;
+  width:100%;
+  max-width:440px;
+  padding:25px;
+  max-height:90vh;
+  overflow:auto;
+}
 
-    .modal-box label {
-      display: block;
-      margin-top: 12px;
-      font-weight: bold;
-    }
+.modal-box h2{
+  margin-bottom:18px;
+}
 
-    .modal-box input,
-    .modal-box select {
-      width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border: 1px solid #bdcec1;
-      border-radius: 8px;
-      font-size: 16px;
-    }
+label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:bold;
+  font-size:14px;
+}
 
-    .primary {
-      background: var(--green);
-      color: white;
-      border: 0;
-      padding: 12px 18px;
-      border-radius: 8px;
-      margin-top: 15px;
-    }
+input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #b9cbbd;
+  border-radius:8px;
+  background:white;
+}
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px;
-      font-size: 13px;
-    }
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
 
-    @media(max-width: 1000px) {
-      .stats { grid-template-columns: 1fr 1fr; }
-      .panels { grid-template-columns: 1fr; }
-      .fields-grid { grid-template-columns: 1fr 1fr; }
-    }
+.cancel{
+  padding:12px 18px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  background:#f5f5f5;
+}
 
-    @media(max-width: 700px) {
-      .app { flex-direction: column; }
-      .sidebar { width: 100%; padding: 12px; }
-      .logo { margin-bottom: 10px; }
-      .nav { display: flex; overflow-x: auto; }
-      .nav a { white-space: nowrap; }
-      .sidebar-bottom, .nav-title { display: none; }
-      .content { padding: 12px; }
-      .topbar { padding: 12px; }
-      .date, .profile-info { display: none; }
-      .welcome { padding: 20px; }
-      .welcome h1 { font-size: 22px; }
-      .card { padding: 14px; }
-    }
-  </style>
+#message{
+  display:none;
+  margin-bottom:15px;
+  padding:12px;
+  border-radius:8px;
+  background:#fff0ed;
+  color:#a12b20;
+}
+
+footer{
+  text-align:center;
+  color:#697a6d;
+  padding:20px;
+}
+
+@media(max-width:1100px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+  #fieldsGrid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:750px){
+  .app{
+    flex-direction:column;
+  }
+  .sidebar{
+    width:100%;
+    padding:15px;
+  }
+  .sidebar-footer,.menu-title{
+    display:none;
+  }
+  .sidebar nav{
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+    margin-top:15px;
+  }
+  .nav-btn{
+    white-space:nowrap;
+    width:auto;
+    margin:0;
+    padding:10px;
+  }
+  .content{
+    padding:15px;
+  }
+  .topbar{
+    padding:12px;
+  }
+  .hero{
+    padding:20px;
+  }
+  .hero h1{
+    font-size:24px;
+  }
+  #fieldsGrid{
+    grid-template-columns:1fr;
+  }
+  .card{
+    padding:14px;
+  }
+  .card h2{
+    font-size:21px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -422,297 +442,705 @@
 
 <div class="app" id="app">
 
-  <aside class="sidebar">
-    <div class="logo">
-      <div class="logo-icon">🌾</div>
-      <div>
-        <h2>Farm Hisab</h2>
-        <p>SMART AGRICULTURE</p>
-      </div>
+<aside class="sidebar">
+  <div class="logo">🌾 Farm Hisab</div>
+  <div class="subtitle">SMART AGRICULTURE</div>
+
+  <div class="menu-title">MAIN MENU</div>
+
+  <nav>
+    <button class="nav-btn active" data-section="dashboard">
+      ▦ Dashboard
+    </button>
+
+    <button class="nav-btn" data-section="fields">
+      🌱 My Fields
+    </button>
+
+    <button class="nav-btn" data-section="expenses">
+      ↘ Expenses
+    </button>
+
+    <button class="nav-btn" data-section="income">
+      ₹ Income
+    </button>
+
+    <button class="nav-btn" data-section="reports">
+      ▤ Reports
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    🌿 Growing smarter every day.<br>
+    आपकी खेती, आपका हिसाब।
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <strong>Home / Dashboard</strong>
+
+  <div class="profile-menu">
+    <button id="profileButton">
+      <span id="avatar">U</span>
+      <span id="profileName">User</span>
+      ▾
+    </button>
+
+    <div id="profileDropdown">
+      <button id="logoutBtn">↪ Sign Out</button>
     </div>
+  </div>
+</header>
 
-    <p class="nav-title">MAIN MENU</p>
+<div class="content">
 
-    <nav class="nav">
-      <a class="active" href="#dashboard">▦ Dashboard</a>
-      <a href="#fields">🌱 My Fields</a>
-      <a href="#expenses">↘ Expenses</a>
-      <a href="#income">₹ Income</a>
-      <a href="#reports">▤ Reports</a>
-    </nav>
+<div id="message"></div>
 
-    <div class="sidebar-bottom">
-      🌿 Growing smarter every day.<br>
-      आपकी खेती, आपका हिसाब।
-    </div>
-  </aside>
+<section id="dashboard">
 
-  <div class="main">
+<div class="hero">
+  <h1>Good Morning, Farmer! 👋</h1>
+  <p>
+    Welcome to your farm management dashboard.<br>
+    आपकी खेती के पूरे हिसाब का एक ही स्थान।
+  </p>
 
-    <header class="topbar">
-      <div>Home / <strong>Dashboard</strong></div>
+  <button class="primary" id="addBtn">
+    + Add Income / Expense
+  </button>
+</div>
 
-      <div class="top-right">
-        <span class="date" id="today"></span>
+<div class="stats">
 
-        <div class="profile-menu">
-          <button class="profile" id="profileButton">
-            <span class="avatar" id="avatar">U</span>
-            <span class="profile-info">
-              <strong id="profileName">User</strong>
-              <small>Farm User</small>
-            </span>
-            ▾
-          </button>
+  <div class="card">
+    <p>Total Income</p>
+    <h2 id="totalIncome">₹0</h2>
+  </div>
 
-          <div class="dropdown" id="profileDropdown">
-            <button id="logoutBtn">↪ Sign Out</button>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="card expense">
+    <p>Total Expenses</p>
+    <h2 id="totalExpense">₹0</h2>
+  </div>
 
-    <main class="content" id="dashboard">
+  <div class="card">
+    <p>Net Profit</p>
+    <h2 id="netProfit">₹0</h2>
+  </div>
 
-      <section class="welcome">
-        <div>
-          <h1>Good Morning, Farmer! 👋</h1>
-          <p>Welcome to your farm management dashboard.</p>
-          <p>आपके खेती के पूरे हिसाब का एक ही स्थान।</p>
-        </div>
-        <button class="add-btn" id="addBtn">
-          + Add Income / Expense
-        </button>
-      </section>
+  <div class="card">
+    <p>Total Fields</p>
+    <h2>11</h2>
+  </div>
 
-      <section class="stats">
-        <div class="card" id="income">
-          <div class="card-label">Total Income</div>
-          <h2>₹0</h2>
-        </div>
-        <div class="card" id="expenses">
-          <div class="card-label">Total Expenses</div>
-          <h2>₹0</h2>
-        </div>
-        <div class="card">
-          <div class="card-label">Net Profit</div>
-          <h2>₹0</h2>
-        </div>
-        <div class="card">
-          <div class="card-label">Total Fields</div>
-          <h2>11</h2>
-        </div>
-      </section>
+</div>
 
-      <section class="panels" id="reports">
-        <div class="panel">
-          <h3>Financial Overview</h3>
-          <p style="color:#68796e">
-            No transactions saved yet.
-          </p>
-        </div>
+<div class="panel">
+  <h3>Quick Actions</h3>
 
-        <div class="panel">
-          <h3>Quick Actions</h3>
-          <div class="actions">
-            <button class="action" id="expenseBtn">
-              🧾 Add Expense
-            </button>
-            <button class="action" id="incomeBtn">
-              💰 Add Income
-            </button>
-            <button class="action" id="fieldBtn">
-              🌱 My Fields
-            </button>
-          </div>
-        </div>
-      </section>
+  <div class="actions">
+    <button class="expense-btn" id="expenseBtn">
+      🧾 Add Expense
+    </button>
 
-      <section class="fields-panel" id="fields">
-        <h3>Your 11 Fields / आपके 11 खेत</h3>
-        <div class="fields-grid" id="fieldsGrid"></div>
-      </section>
+    <button class="primary" id="incomeBtn">
+      💰 Add Income
+    </button>
 
-    </main>
-
-    <footer>© 2026 My Farm Hisab</footer>
+    <button class="primary" id="fieldBtn">
+      🌱 My Fields
+    </button>
   </div>
 </div>
 
-<div class="modal" id="transactionModal">
-  <div class="modal-box">
-    <h2>Add Transaction</h2>
+</section>
 
-    <form id="transactionForm">
-      <label for="transactionType">Type</label>
-      <select id="transactionType">
-        <option value="expense">Expense</option>
-        <option value="income">Income</option>
-      </select>
+<section id="fields">
+  <h2 class="section-title">
+    Your 11 Fields / आपके 11 खेत
+  </h2>
 
-      <label for="transactionField">Field</label>
-      <select id="transactionField"></select>
+  <div id="fieldsGrid"></div>
+</section>
 
-      <label for="transactionCategory">Category</label>
-      <select id="transactionCategory"></select>
+<section id="reports" class="panel" style="margin-top:25px">
+  <h2>Financial Overview</h2>
 
-      <label for="amount">Amount (₹)</label>
-      <input id="amount" type="number" min="1" required>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Field</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
 
-      <label for="transactionDate">Date</label>
-      <input id="transactionDate" type="date" required>
-
-      <button class="primary" type="submit">Save</button>
-      <button class="primary" type="button" id="closeBtn">
-        Cancel
-      </button>
-    </form>
+      <tbody id="transactionRows">
+        <tr>
+          <td colspan="5">No transactions saved yet.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+</section>
+
+<footer>
+  © 2026 My Farm Hisab
+</footer>
+
+</div>
+</main>
+</div>
+
+<div id="transactionModal">
+
+<div class="modal-box">
+
+<h2>Add Transaction</h2>
+
+<form id="transactionForm">
+
+<label for="transactionType">Type</label>
+
+<select id="transactionType" required>
+  <option value="expense">Expense</option>
+  <option value="income">Income</option>
+</select>
+
+<label for="transactionField">Field</label>
+
+<select id="transactionField" required></select>
+
+<label for="transactionCategory">Category</label>
+
+<select id="transactionCategory" required></select>
+
+<label for="amount">Amount (₹)</label>
+
+<input
+  type="number"
+  id="amount"
+  min="0.01"
+  step="0.01"
+  placeholder="Enter amount"
+  required
+>
+
+<label for="transactionDate">Date</label>
+
+<input type="date" id="transactionDate" required>
+
+<div class="modal-actions">
+
+<button class="primary" type="submit" id="saveBtn">
+  Save
+</button>
+
+<button class="cancel" type="button" id="closeBtn">
+  Cancel
+</button>
+
+</div>
+
+</form>
+</div>
 </div>
 
 <script type="module">
-import { auth } from "./firebase.js";
+
+import { auth, db } from "./firebase.js";
 
 import {
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
+import {
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
 const $ = id => document.getElementById(id);
 
-// Check login before showing dashboard
-onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.replace("./login.html");
-    return;
-  }
+let currentUser = null;
+let unsubscribe = null;
+let saving = false;
 
-  const name = user.displayName || user.email || "Farmer";
-
-  $("profileName").textContent = name;
-  $("avatar").textContent = name.charAt(0).toUpperCase();
-
-  $("loading").style.display = "none";
-  $("app").style.display = "flex";
-});
-
-// Profile menu
-$("profileButton").addEventListener("click", () => {
-  $("profileDropdown").classList.toggle("open");
-});
-
-document.addEventListener("click", event => {
-  if (!event.target.closest(".profile-menu")) {
-    $("profileDropdown").classList.remove("open");
-  }
-});
-
-// Logout
-$("logoutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    window.location.replace("./login.html");
-  } catch (error) {
-    alert(error.message);
-  }
-});
-
-// Today's date
-$("today").textContent = new Date().toLocaleDateString("en-IN");
-
-const now = new Date();
-const localDate = new Date(
-  now.getTime() - now.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
-
-$("transactionDate").value = localDate;
-
-// Create 11 fields
-for (let i = 1; i <= 11; i++) {
-  $("fieldsGrid").insertAdjacentHTML("beforeend", `
-    <div class="field">
-      <div class="field-icon">🌾</div>
-      <h4>Field ${i} / खेत ${i}</h4>
-      <p>Farm field</p>
-      <span class="status">Registered</span>
-    </div>
-  `);
-
-  $("transactionField").add(
-    new Option(`Field ${i} / खेत ${i}`, String(i))
-  );
-}
-
-// Categories
 const incomeCategories = [
-  "Crop sale",
-  "Livestock / dairy",
-  "Government support",
-  "Other income"
+  "Crop Sale",
+  "Wheat",
+  "Paddy",
+  "Mustard",
+  "Cotton",
+  "Other Crop",
+  "Dairy",
+  "Government Support",
+  "Other Income"
 ];
 
 const expenseCategories = [
   "Seeds",
   "Fertilizer",
+  "Manure",
   "Pesticides",
+  "Insecticides",
   "Labour",
-  "Diesel / fuel",
-  "Irrigation / electricity",
-  "Machinery / repair",
+  "Diesel",
+  "Irrigation",
+  "Electricity",
+  "Tractor Repair",
   "Transport",
-  "Land rent",
-  "Other expense"
+  "Land Rent",
+  "Other Expense"
 ];
 
-function refreshCategories() {
-  const categories = $("transactionType").value === "income"
-    ? incomeCategories : expenseCategories;
+function money(value){
+  return "₹" + Number(value).toLocaleString("en-IN");
+}
+
+function showMessage(message){
+  $("message").textContent = message;
+  $("message").style.display = "block";
+}
+
+function hideMessage(){
+  $("message").style.display = "none";
+}
+
+function setDate(){
+  const now = new Date();
+
+  $("transactionDate").value = [
+    now.getFullYear(),
+    String(now.getMonth()+1).padStart(2,"0"),
+    String(now.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function refreshCategories(){
+
+  const categories =
+    $("transactionType").value === "income"
+    ? incomeCategories
+    : expenseCategories;
 
   $("transactionCategory").replaceChildren();
 
   categories.forEach(category => {
     $("transactionCategory").add(
-      new Option(category, category)
+      new Option(category,category)
     );
   });
 }
 
+for(let i=1;i<=11;i++){
+
+  $("transactionField").add(
+    new Option(
+      `Field ${i} / खेत ${i}`,
+      String(i)
+    )
+  );
+
+}
+
+function renderTransactions(records){
+
+  let income = 0;
+  let expense = 0;
+
+  const fieldIncome = Array(12).fill(0);
+  const fieldExpense = Array(12).fill(0);
+
+  records.forEach(item => {
+
+    const amount = Number(item.amount) || 0;
+    const field = Number(item.field);
+
+    if(item.type === "income"){
+
+      income += amount;
+
+      if(field >= 1 && field <= 11){
+        fieldIncome[field] += amount;
+      }
+
+    }
+
+    if(item.type === "expense"){
+
+      expense += amount;
+
+      if(field >= 1 && field <= 11){
+        fieldExpense[field] += amount;
+      }
+
+    }
+
+  });
+
+  $("totalIncome").textContent = money(income);
+
+  $("totalExpense").textContent = money(expense);
+
+  $("netProfit").textContent = money(income-expense);
+
+  $("netProfit").style.color =
+    income-expense < 0 ? "#b42318" : "#176b3a";
+
+  $("fieldsGrid").replaceChildren();
+
+  for(let i=1;i<=11;i++){
+
+    const card = document.createElement("div");
+
+    card.className = "field";
+
+    card.innerHTML = `
+      <div class="field-icon">🌾</div>
+      <h4>Field ${i} / खेत ${i}</h4>
+      <p>Income: ${money(fieldIncome[i])}</p>
+      <p>Expense: ${money(fieldExpense[i])}</p>
+      <p>Profit: ${money(fieldIncome[i]-fieldExpense[i])}</p>
+      <span class="status">Registered</span>
+    `;
+
+    $("fieldsGrid").appendChild(card);
+
+  }
+
+  $("transactionRows").replaceChildren();
+
+  if(records.length === 0){
+
+    const row = document.createElement("tr");
+
+    const cell = document.createElement("td");
+
+    cell.colSpan = 5;
+    cell.textContent = "No transactions saved yet.";
+
+    row.appendChild(cell);
+
+    $("transactionRows").appendChild(row);
+
+    return;
+
+  }
+
+  records.forEach(item => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+      item.date || "",
+      "Field " + item.field,
+      item.type === "income" ? "Income" : "Expense",
+      item.category || "",
+      money(item.amount || 0)
+    ];
+
+    values.forEach(value => {
+
+      const cell = document.createElement("td");
+
+      cell.textContent = value;
+
+      row.appendChild(cell);
+
+    });
+
+    $("transactionRows").appendChild(row);
+
+  });
+
+}
+
+onAuthStateChanged(auth,user => {
+
+  if(unsubscribe){
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  if(!user){
+
+    currentUser = null;
+
+    window.location.replace("./login.html");
+
+    return;
+
+  }
+
+  currentUser = user;
+
+  const name =
+    user.displayName ||
+    user.email ||
+    "Farmer";
+
+  $("profileName").textContent = name;
+
+  $("avatar").textContent =
+    name.charAt(0).toUpperCase();
+
+  $("loading").style.display = "none";
+
+  $("app").style.display = "flex";
+
+  renderTransactions([]);
+
+  const transactionsRef = collection(
+    db,
+    "users",
+    user.uid,
+    "transactions"
+  );
+
+  const q = query(
+    transactionsRef,
+    orderBy("createdAt","desc")
+  );
+
+  unsubscribe = onSnapshot(
+
+    q,
+
+    snapshot => {
+
+      hideMessage();
+
+      const records = snapshot.docs.map(
+        doc => doc.data()
+      );
+
+      renderTransactions(records);
+
+    },
+
+    error => {
+
+      showMessage(
+        "Database load error: " + error.message
+      );
+
+    }
+
+  );
+
+});
+
+$("profileButton").addEventListener("click",()=>{
+
+  $("profileDropdown").classList.toggle("open");
+
+});
+
+document.addEventListener("click",event=>{
+
+  if(!event.target.closest(".profile-menu")){
+
+    $("profileDropdown").classList.remove("open");
+
+  }
+
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+
+  try{
+
+    await signOut(auth);
+
+    window.location.replace("./login.html");
+
+  }catch(error){
+
+    alert("Logout error: " + error.message);
+
+  }
+
+});
+
+function openTransaction(type){
+
+  if(!currentUser){
+    alert("Please login first.");
+    return;
+  }
+
+  $("transactionForm").reset();
+
+  $("transactionType").value = type;
+
+  refreshCategories();
+
+  setDate();
+
+  $("transactionModal").classList.add("open");
+
+}
+
+$("addBtn").addEventListener("click",()=>{
+
+  openTransaction("expense");
+
+});
+
+$("expenseBtn").addEventListener("click",()=>{
+
+  openTransaction("expense");
+
+});
+
+$("incomeBtn").addEventListener("click",()=>{
+
+  openTransaction("income");
+
+});
+
+$("closeBtn").addEventListener("click",()=>{
+
+  $("transactionModal").classList.remove("open");
+
+});
+
 $("transactionType").addEventListener(
-  "change", refreshCategories
+  "change",
+  refreshCategories
+);
+
+$("fieldBtn").addEventListener("click",()=>{
+
+  $("fields").scrollIntoView({
+    behavior:"smooth"
+  });
+
+});
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    document.querySelectorAll(".nav-btn").forEach(b=>{
+      b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
+    const section = btn.dataset.section;
+
+    if(section === "expenses"){
+      openTransaction("expense");
+      return;
+    }
+
+    if(section === "income"){
+      openTransaction("income");
+      return;
+    }
+
+    $(section).scrollIntoView({
+      behavior:"smooth"
+    });
+
+  });
+
+});
+
+$("transactionForm").addEventListener(
+  "submit",
+  async event=>{
+
+    event.preventDefault();
+
+    if(!currentUser || saving){
+      return;
+    }
+
+    const amount = Number($("amount").value);
+
+    if(!Number.isFinite(amount) || amount <= 0){
+
+      alert("Please enter a valid amount.");
+
+      return;
+
+    }
+
+    saving = true;
+
+    $("saveBtn").disabled = true;
+
+    $("saveBtn").textContent = "Saving...";
+
+    try{
+
+      await addDoc(
+
+        collection(
+          db,
+          "users",
+          currentUser.uid,
+          "transactions"
+        ),
+
+        {
+          type:$("transactionType").value,
+
+          field:Number(
+            $("transactionField").value
+          ),
+
+          category:$("transactionCategory").value,
+
+          amount:amount,
+
+          date:$("transactionDate").value,
+
+          createdAt:serverTimestamp()
+        }
+
+      );
+
+      $("transactionModal").classList.remove("open");
+
+      $("transactionForm").reset();
+
+      alert("Transaction saved successfully!");
+
+    }catch(error){
+
+      alert("Save failed: " + error.message);
+
+    }finally{
+
+      saving = false;
+
+      $("saveBtn").disabled = false;
+
+      $("saveBtn").textContent = "Save";
+
+    }
+
+  }
 );
 
 refreshCategories();
 
-function openTransaction(type) {
-  $("transactionType").value = type;
-  refreshCategories();
-  $("transactionModal").classList.add("open");
-}
+setDate();
 
-$("addBtn").addEventListener("click", () => {
-  openTransaction("expense");
-});
+renderTransactions([]);
 
-$("expenseBtn").addEventListener("click", () => {
-  openTransaction("expense");
-});
-
-$("incomeBtn").addEventListener("click", () => {
-  openTransaction("income");
-});
-
-$("fieldBtn").addEventListener("click", () => {
-  $("fields").scrollIntoView({ behavior: "smooth" });
-});
-
-$("closeBtn").addEventListener("click", () => {
-  $("transactionModal").classList.remove("open");
-});
-
-$("transactionForm").addEventListener("submit", event => {
-  event.preventDefault();
-  alert("Database saving is not connected yet.");
-});
 </script>
 
 </body>
