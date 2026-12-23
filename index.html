@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Farm Hisab | Dashboard</title>
 
 <style>
@@ -10,66 +10,274 @@
 body{font-family:Arial,sans-serif;background:#f3f6f2;color:#20352a}
 button,input,select{font:inherit}
 button{cursor:pointer}
-#loading{height:100vh;display:grid;place-items:center;color:#176b3a}
+button:disabled{opacity:.6;cursor:wait}
+
+#loading{
+height:100vh;
+display:grid;
+place-items:center;
+color:#176b3a;
+}
+
 .app{display:none;min-height:100vh}
-.sidebar{width:240px;background:#123d27;color:white;padding:24px 16px;flex-shrink:0}
+
+.sidebar{
+width:240px;
+background:#123d27;
+color:white;
+padding:24px 16px;
+flex-shrink:0;
+}
+
 .logo{font-size:25px;font-weight:bold}
 .subtitle{font-size:11px;letter-spacing:2px;color:#b4d6bf;margin-top:8px}
 .menu-title{font-size:12px;color:#a7c8b1;margin:30px 0 12px}
-.nav-btn{display:block;width:100%;text-align:left;background:transparent;border:0;color:white;padding:14px;border-radius:9px;margin-bottom:6px}
+
+.nav-btn{
+display:block;
+width:100%;
+text-align:left;
+background:transparent;
+border:0;
+color:white;
+padding:14px;
+border-radius:9px;
+margin-bottom:6px;
+}
+
 .nav-btn:hover,.nav-btn.active{background:#286442}
-.sidebar-footer{margin-top:35px;background:#205334;padding:15px;border-radius:12px;line-height:1.7}
+
+.sidebar-footer{
+margin-top:35px;
+background:#205334;
+padding:15px;
+border-radius:12px;
+line-height:1.7;
+}
+
 .main{flex:1;min-width:0}
-.topbar{background:white;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce5dc;gap:10px}
+
+.topbar{
+background:white;
+padding:16px 24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #dce5dc;
+gap:10px;
+}
+
 .profile-menu{position:relative}
-#profileButton{display:flex;align-items:center;gap:8px;border:1px solid #d9e5d9;background:#f7faf6;padding:8px 12px;border-radius:25px}
-#profileName{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#avatar{background:#176b3a;color:white;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
-#profileDropdown{display:none;position:absolute;right:0;top:50px;background:white;border:1px solid #ddd;border-radius:10px;padding:8px;z-index:20;box-shadow:0 5px 20px #0002}
+
+#profileButton{
+display:flex;
+align-items:center;
+gap:8px;
+border:1px solid #d9e5d9;
+background:#f7faf6;
+padding:8px 12px;
+border-radius:25px;
+}
+
+#profileName{
+max-width:150px;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+#avatar{
+background:#176b3a;
+color:white;
+width:32px;
+height:32px;
+display:grid;
+place-items:center;
+border-radius:50%;
+}
+
+#profileDropdown{
+display:none;
+position:absolute;
+right:0;
+top:50px;
+background:white;
+border:1px solid #ddd;
+border-radius:10px;
+padding:8px;
+z-index:20;
+box-shadow:0 5px 20px #0002;
+}
+
 #profileDropdown.open{display:block}
-#logoutBtn{background:white;border:0;color:#b42318;padding:12px 20px}
+
+#logoutBtn{
+background:white;
+border:0;
+color:#b42318;
+padding:12px 20px;
+}
+
 .content{padding:25px;max-width:1500px;margin:auto}
-.hero{background:linear-gradient(120deg,#185c34,#439358);color:white;padding:28px;border-radius:18px;margin-bottom:24px}
+
+.hero{
+background:linear-gradient(120deg,#185c34,#439358);
+color:white;
+padding:28px;
+border-radius:18px;
+margin-bottom:24px;
+}
+
 .hero h1{font-size:30px;margin-bottom:10px}
 .hero p{line-height:1.6;margin-bottom:16px}
-.primary{background:#176b3a;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+
+.primary{
+background:#176b3a;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:9px;
+font-weight:bold;
+}
+
 .hero .primary{background:white;color:#185c34}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
-.card,.panel,.field{background:white;border:1px solid #dce5dc;border-radius:15px;padding:20px;box-shadow:0 3px 10px #00000008}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-bottom:24px;
+}
+
+.card,.panel,.field{
+background:white;
+border:1px solid #dce5dc;
+border-radius:15px;
+padding:20px;
+box-shadow:0 3px 10px #00000008;
+}
+
 .card p{color:#647569;font-size:14px}
 .card h2{margin-top:12px;font-size:25px;color:#176b3a;overflow-wrap:anywhere}
 .expense h2{color:#b42318}
+
 .panel{margin-bottom:24px}
 .panel h2,.panel h3{margin-bottom:16px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.expense-btn,.edit-btn,.cancel{padding:10px 15px;border-radius:8px}
-.expense-btn{background:#fff0ed;color:#b42318;border:1px solid #f0c4be}
-.edit-btn{background:#e8f4e8;color:#176b3a;border:1px solid #bdd5bf}
+
+.expense-btn,.edit-btn,.cancel{
+padding:10px 15px;
+border-radius:8px;
+}
+
+.expense-btn{
+background:#fff0ed;
+color:#b42318;
+border:1px solid #f0c4be;
+}
+
+.edit-btn{
+background:#e8f4e8;
+color:#176b3a;
+border:1px solid #bdd5bf;
+}
+
 .cancel{border:1px solid #ccc;background:#f5f5f5}
+
 .section-title{margin:25px 0 15px}
-#fieldsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.field h4{color:#176b3a;font-size:18px;margin:8px 0 12px;overflow-wrap:anywhere}
+
+#fieldsGrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.field h4{
+color:#176b3a;
+font-size:18px;
+margin:8px 0 12px;
+overflow-wrap:anywhere;
+}
+
 .field p{margin:7px 0;font-size:14px}
 .field-icon{font-size:28px}
 .field .edit-btn{margin-top:12px}
+
 .table-wrap{overflow-x:auto}
+
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #e1e8e1;white-space:nowrap}
+
+th,td{
+text-align:left;
+padding:12px;
+border-bottom:1px solid #e1e8e1;
+white-space:nowrap;
+}
+
 th{background:#edf5ed}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:15px}
+tfoot{background:#e8f4e8;font-weight:bold}
+
+.positive{color:#176b3a;font-weight:bold}
+.negative{color:#b42318;font-weight:bold}
+
+.report-description{
+color:#647569;
+margin-bottom:15px;
+line-height:1.5;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#0008;
+z-index:100;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
 .modal.open{display:flex}
-.modal-box{background:white;border-radius:18px;width:100%;max-width:440px;padding:25px;max-height:90vh;overflow:auto}
+
+.modal-box{
+background:white;
+border-radius:18px;
+width:100%;
+max-width:440px;
+padding:25px;
+max-height:90vh;
+overflow:auto;
+}
+
 .modal-box h2{margin-bottom:18px}
 label{display:block;margin:12px 0 6px;font-weight:bold;font-size:14px}
-input,select{width:100%;padding:12px;border:1px solid #b9cbbd;border-radius:8px;background:white}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #b9cbbd;
+border-radius:8px;
+background:white;
+}
+
 .modal-actions{display:flex;gap:10px;margin-top:20px}
-#message{display:none;margin-bottom:15px;padding:12px;border-radius:8px;background:#fff0ed;color:#a12b20}
+
+#message{
+display:none;
+margin-bottom:15px;
+padding:12px;
+border-radius:8px;
+background:#fff0ed;
+color:#a12b20;
+}
+
 footer{text-align:center;color:#697a6d;padding:20px}
-button:disabled{opacity:.6;cursor:wait}
+
 @media(max-width:1100px){
 .stats{grid-template-columns:repeat(2,1fr)}
 #fieldsGrid{grid-template-columns:repeat(2,1fr)}
 }
+
 @media(max-width:750px){
 .app{flex-direction:column}
 .sidebar{width:100%;padding:15px}
@@ -94,6 +302,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div class="app" id="app">
 
 <aside class="sidebar">
+
 <div class="logo">🌾 Farm Hisab</div>
 <div class="subtitle">SMART AGRICULTURE</div>
 <div class="menu-title">MAIN MENU</div>
@@ -104,20 +313,24 @@ button:disabled{opacity:.6;cursor:wait}
 <button class="nav-btn" data-section="expenses">↘ Expenses</button>
 <button class="nav-btn" data-section="income">₹ Income</button>
 <button class="nav-btn" data-section="reports">▤ Reports</button>
+<button class="nav-btn" data-section="fieldReport">📊 Field Profit</button>
 </nav>
 
 <div class="sidebar-footer">
 🌿 Growing smarter every day.<br>
 आपकी खेती, आपका हिसाब।
 </div>
+
 </aside>
 
 <main class="main">
 
 <header class="topbar">
-<strong>Home / Dashboard</strong>
+
+<strong>Farm Dashboard</strong>
 
 <div class="profile-menu">
+
 <button id="profileButton">
 <span id="avatar">U</span>
 <span id="profileName">User</span> ▾
@@ -126,6 +339,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div id="profileDropdown">
 <button id="logoutBtn">↪ Sign Out</button>
 </div>
+
 </div>
 </header>
 
@@ -136,7 +350,9 @@ button:disabled{opacity:.6;cursor:wait}
 <section id="dashboard">
 
 <div class="hero">
-<h1>Good Morning, Farmer! 👋</h1>
+
+<h1>Welcome, Farmer! 👋</h1>
+
 <p>
 Welcome to your farm management dashboard.<br>
 आपकी खेती के पूरे हिसाब का एक ही स्थान।
@@ -145,6 +361,7 @@ Welcome to your farm management dashboard.<br>
 <button class="primary" id="addBtn">
 + Add Income / Expense
 </button>
+
 </div>
 
 <div class="stats">
@@ -172,9 +389,11 @@ Welcome to your farm management dashboard.<br>
 </div>
 
 <div class="panel">
+
 <h3>Quick Actions</h3>
 
 <div class="actions">
+
 <button class="expense-btn" id="expenseBtn">
 🧾 Add Expense
 </button>
@@ -186,12 +405,17 @@ Welcome to your farm management dashboard.<br>
 <button class="primary" id="fieldBtn">
 🌱 My Fields
 </button>
-</div>
-</div>
 
+<button class="primary" id="reportBtn">
+📊 Profit Report
+</button>
+
+</div>
+</div>
 </section>
 
 <section id="fields">
+
 <h2 class="section-title">
 Your 11 Fields / आपके 11 खेत
 </h2>
@@ -201,14 +425,60 @@ Your 11 Fields / आपके 11 खेत
 </p>
 
 <div id="fieldsGrid"></div>
+
 </section>
 
-<section id="reports" class="panel" style="margin-top:25px">
+<!-- FIELD WISE PROFIT REPORT -->
+
+<section id="fieldReport" class="panel" style="margin-top:25px">
+
+<h2>📊 Field-wise Profit Report</h2>
+
+<p class="report-description">
+हर खेत की कुल कमाई, खर्च और मुनाफा।
+All amounts are calculated from saved transactions.
+</p>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Field Name</th>
+<th>Income</th>
+<th>Expense</th>
+<th>Profit / Loss</th>
+</tr>
+</thead>
+
+<tbody id="fieldReportRows"></tbody>
+
+<tfoot>
+<tr>
+<td colspan="2">Grand Total</td>
+<td id="reportIncome">₹0</td>
+<td id="reportExpense">₹0</td>
+<td id="reportProfit">₹0</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</section>
+
+<!-- TRANSACTION HISTORY -->
+
+<section id="reports" class="panel">
 
 <h2>Financial Overview</h2>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
 <th>Date</th>
@@ -227,6 +497,7 @@ Your 11 Fields / आपके 11 खेत
 </tbody>
 
 </table>
+
 </div>
 </section>
 
@@ -236,7 +507,7 @@ Your 11 Fields / आपके 11 खेत
 </main>
 </div>
 
-<!-- ADD / EDIT TRANSACTION -->
+<!-- ADD AND EDIT TRANSACTION -->
 
 <div id="transactionModal" class="modal">
 
@@ -356,6 +627,7 @@ const $=id=>document.getElementById(id);
 let currentUser=null;
 let records=[];
 let fieldNames={};
+
 let editingField=null;
 let editingTransaction=null;
 
@@ -396,7 +668,11 @@ const expenseCategories=[
 // MONEY FORMAT
 
 function money(value){
-  return "₹"+Number(value||0).toLocaleString("en-IN");
+  return Number(value||0).toLocaleString("en-IN",{
+    style:"currency",
+    currency:"INR",
+    maximumFractionDigits:2
+  });
 }
 
 // FIELD NAME
@@ -419,6 +695,7 @@ function hideMessage(){
 // CURRENT DATE
 
 function setDate(){
+
   const now=new Date();
 
   const year=now.getFullYear();
@@ -427,6 +704,7 @@ function setDate(){
 
   $("transactionDate").value=
     `${year}-${month}-${day}`;
+
 }
 
 // CATEGORY OPTIONS
@@ -472,7 +750,20 @@ function refreshFieldOptions(){
 
 }
 
-// DASHBOARD AND TRANSACTION DISPLAY
+// CREATE TABLE CELL
+
+function makeCell(value,className=""){
+
+  const cell=document.createElement("td");
+
+  cell.textContent=value;
+  cell.className=className;
+
+  return cell;
+
+}
+
+// DASHBOARD AND REPORT CALCULATION
 
 function renderTransactions(){
 
@@ -509,10 +800,10 @@ function renderTransactions(){
 
   });
 
+  // DASHBOARD TOTALS
+
   $("totalIncome").textContent=money(income);
-
   $("totalExpense").textContent=money(expense);
-
   $("netProfit").textContent=money(income-expense);
 
   $("netProfit").style.color=
@@ -522,7 +813,15 @@ function renderTransactions(){
 
   $("fieldsGrid").replaceChildren();
 
+  // FIELD REPORT
+
+  $("fieldReportRows").replaceChildren();
+
   for(let i=1;i<=11;i++){
+
+    const profit=fieldIncome[i]-fieldExpense[i];
+
+    // FIELD CARD
 
     const card=document.createElement("div");
     card.className="field";
@@ -543,10 +842,12 @@ function renderTransactions(){
       "Expense: "+money(fieldExpense[i]);
 
     const profitText=document.createElement("p");
+
+    profitText.className=
+      profit<0?"negative":"positive";
+
     profitText.textContent=
-      "Profit: "+money(
-        fieldIncome[i]-fieldExpense[i]
-      );
+      "Profit / Loss: "+money(profit);
 
     const edit=document.createElement("button");
     edit.className="edit-btn";
@@ -567,9 +868,35 @@ function renderTransactions(){
 
     $("fieldsGrid").appendChild(card);
 
+    // FIELD WISE REPORT ROW
+
+    const row=document.createElement("tr");
+
+    row.append(
+      makeCell(i),
+      makeCell(getFieldName(i)),
+      makeCell(money(fieldIncome[i]),"positive"),
+      makeCell(money(fieldExpense[i]),"negative"),
+      makeCell(
+        money(profit),
+        profit<0?"negative":"positive"
+      )
+    );
+
+    $("fieldReportRows").appendChild(row);
+
   }
 
-  // TRANSACTION TABLE
+  // REPORT GRAND TOTAL
+
+  $("reportIncome").textContent=money(income);
+  $("reportExpense").textContent=money(expense);
+  $("reportProfit").textContent=money(income-expense);
+
+  $("reportProfit").className=
+    income-expense<0?"negative":"positive";
+
+  // TRANSACTION HISTORY
 
   $("transactionRows").replaceChildren();
 
@@ -582,35 +909,28 @@ function renderTransactions(){
     cell.textContent="No transactions saved yet.";
 
     row.appendChild(cell);
-
     $("transactionRows").appendChild(row);
 
     return;
+
   }
 
   records.forEach(item=>{
 
     const row=document.createElement("tr");
 
-    const values=[
-      item.date||"",
-      getFieldName(item.field),
-      item.type==="income"?"Income":"Expense",
-      item.category||"",
-      money(item.amount)
-    ];
-
-    values.forEach(value=>{
-
-      const cell=document.createElement("td");
-      cell.textContent=value;
-      row.appendChild(cell);
-
-    });
+    row.append(
+      makeCell(item.date||""),
+      makeCell(getFieldName(item.field)),
+      makeCell(
+        item.type==="income"?"Income":"Expense",
+        item.type==="income"?"positive":"negative"
+      ),
+      makeCell(item.category||""),
+      makeCell(money(item.amount))
+    );
 
     const actions=document.createElement("td");
-
-    // EDIT BUTTON
 
     const edit=document.createElement("button");
     edit.className="edit-btn";
@@ -619,8 +939,6 @@ function renderTransactions(){
     edit.addEventListener("click",()=>{
       editTransaction(item);
     });
-
-    // DELETE BUTTON
 
     const remove=document.createElement("button");
     remove.className="expense-btn";
@@ -632,7 +950,6 @@ function renderTransactions(){
     });
 
     actions.append(edit,remove);
-
     row.appendChild(actions);
 
     $("transactionRows").appendChild(row);
@@ -681,11 +998,8 @@ $("nameForm").addEventListener("submit",async event=>{
   const name=$("fieldName").value.trim();
 
   if(!name){
-
     alert("Khet ka naam enter karo.");
-
     return;
-
   }
 
   const field=editingField;
@@ -747,7 +1061,6 @@ onAuthStateChanged(auth,user=>{
   if(!user){
 
     window.location.replace("./login.html");
-
     return;
 
   }
@@ -943,7 +1256,7 @@ async function deleteTransaction(item,button){
 
 }
 
-// OPEN ADD TRANSACTION FORM
+// OPEN ADD TRANSACTION
 
 function openTransaction(type){
 
@@ -967,7 +1280,7 @@ function openTransaction(type){
 
 }
 
-// QUICK ACTION BUTTONS
+// QUICK ACTIONS
 
 $("addBtn").addEventListener("click",()=>{
   openTransaction("expense");
@@ -980,8 +1293,6 @@ $("expenseBtn").addEventListener("click",()=>{
 $("incomeBtn").addEventListener("click",()=>{
   openTransaction("income");
 });
-
-// CLOSE FORM
 
 $("closeBtn").addEventListener("click",()=>{
 
@@ -1010,6 +1321,16 @@ $("fieldBtn").addEventListener("click",()=>{
 
 });
 
+// PROFIT REPORT
+
+$("reportBtn").addEventListener("click",()=>{
+
+  $("fieldReport").scrollIntoView({
+    behavior:"smooth"
+  });
+
+});
+
 // SIDEBAR NAVIGATION
 
 document.querySelectorAll(".nav-btn").forEach(btn=>{
@@ -1019,25 +1340,17 @@ document.querySelectorAll(".nav-btn").forEach(btn=>{
     const section=btn.dataset.section;
 
     if(section==="expenses"){
-
       openTransaction("expense");
-
       return;
-
     }
 
     if(section==="income"){
-
       openTransaction("income");
-
       return;
-
     }
 
     document.querySelectorAll(".nav-btn").forEach(b=>{
-
       b.classList.remove("active");
-
     });
 
     btn.classList.add("active");
@@ -1065,7 +1378,6 @@ $("transactionForm").addEventListener(
     if(!Number.isFinite(amount)||amount<=0){
 
       alert("Enter a valid amount.");
-
       return;
 
     }
@@ -1096,8 +1408,6 @@ $("transactionForm").addEventListener(
 
       if(transactionId){
 
-        // UPDATE EXISTING ENTRY
-
         await updateDoc(
 
           doc(
@@ -1113,8 +1423,6 @@ $("transactionForm").addEventListener(
         );
 
       }else{
-
-        // SAVE NEW ENTRY
 
         await addDoc(
 
