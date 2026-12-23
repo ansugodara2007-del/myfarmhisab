@@ -1,60 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <style>
-#farmProfile {
-  position: fixed;
-  top: 15px;
-  right: 20px;
-  z-index: 9999;
-  font-family: Arial, sans-serif;
-}
-
-#profileBtn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid white;
-  background: #166534;
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-  overflow: hidden;
-  box-shadow: 0 2px 10px #0003;
-}
-
-#profileBtn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-#profileMenu {
-  display: none;
-  position: absolute;
-  top: 58px;
-  right: 0;
-  width: 240px;
-  background: white;
-  color: #222;
-  padding: 15px;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #0003;
-}
-
-#profileMenu button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border: none;
-  border-radius: 8px;
-  background: #f0fdf4;
-  color: #166534;
-  cursor: pointer;
-  text-align: left;
-  font-size: 15px;
-}
-</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -137,6 +82,23 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 .section{display:none!important}
 .section.printing{display:block!important}
 }
+.profile-wrap{position:relative;margin-left:auto}
+.profile-avatar{width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:#166534;color:white;border:2px solid #86c99c;overflow:hidden;font-weight:bold;font-size:20px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-menu{position:absolute;right:0;top:54px;width:230px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 25px #0003;z-index:15;padding:12px}
+.profile-menu[hidden]{display:none}
+.profile-menu button{display:block;width:100%;text-align:left;margin-top:5px;background:transparent;color:var(--text)}
+.profile-menu button:hover{background:var(--bg)}
+.profile-menu small{display:block;overflow-wrap:anywhere}
+.profile-menu .menu-logout{color:#dc2626}
+.season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.season-card{border:1px solid var(--border);border-radius:12px;padding:15px;background:var(--bg)}
+.season-card h3{margin-bottom:10px}.season-card p{margin:6px 0}
+.season-chart-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.season-bars{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:10px 0}
+.season-track{height:13px;background:var(--border);border-radius:20px;overflow:hidden}
+.season-fill{height:100%;border-radius:20px}
+@media(max-width:600px){.season-chart-row{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -163,6 +125,17 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <h1 id="pageTitle">Welcome Farmer 🌾</h1>
 <small id="userEmail"></small>
 </div>
+<div class="profile-wrap" id="profileWrap">
+<button type="button" class="profile-avatar" id="profileAvatar" aria-label="Open profile menu" aria-expanded="false">👤</button>
+<div class="profile-menu" id="profileMenu" hidden>
+<strong id="menuName">Farmer</strong>
+<small id="menuEmail"></small>
+<hr style="margin:10px 0;border:0;border-top:1px solid var(--border)">
+<button type="button" id="menuProfile">👤 My Profile</button>
+<button type="button" id="menuSettings">⚙️ Settings</button>
+<button type="button" class="menu-logout" id="menuLogout">🚪 Logout</button>
+</div>
+</div>
 </header>
 
 <section class="section active" id="dashboard">
@@ -179,6 +152,19 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <div class="bar"><div id="incomeBar" style="background:#16a34a"></div></div>
 <small>Expenses</small>
 <div class="bar"><div id="expenseBar" style="background:#dc2626"></div></div>
+</div>
+
+<div class="panel">
+<h2>Rabi & Kharif Season Summary</h2>
+<p class="muted">Combined totals and separate season-wise accounts.</p>
+<div class="season-grid">
+<div class="season-card"><h3>🌾 Rabi Season</h3><p>Income: <b class="income" id="rabiIncome">₹0</b></p><p>Expenses: <b class="expense" id="rabiExpense">₹0</b></p><p>Profit: <b id="rabiProfit">₹0</b></p></div>
+<div class="season-card"><h3>🌽 Kharif Season</h3><p>Income: <b class="income" id="kharifIncome">₹0</b></p><p>Expenses: <b class="expense" id="kharifExpense">₹0</b></p><p>Profit: <b id="kharifProfit">₹0</b></p></div>
+</div>
+<div class="season-chart-row">
+<div><h3>Season-wise Income Share</h3><div class="pie" id="seasonPie"></div><div id="seasonPieLegend"></div></div>
+<div><h3>Rabi vs Kharif Comparison</h3><div id="seasonComparison"></div></div>
+</div>
 </div>
 
 <div class="panel">
@@ -211,6 +197,7 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <form id="transactionForm">
 <div class="formgrid">
 <div><label>Field</label><select id="txField" required></select></div>
+<div><label>Season</label><select id="txSeason" required><option value="">Select Season</option><option value="Rabi">Rabi</option><option value="Kharif">Kharif</option></select></div>
 <div><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
 <div><label>Category</label><select id="txCategory" required></select></div>
 <div><label>Amount (₹)</label><input type="number" id="txAmount" min="0.01" step="0.01" required></div>
@@ -232,6 +219,7 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <option value="income">Income</option>
 <option value="expense">Expense</option>
 </select>
+<select id="filterSeason"><option value="">All Seasons</option><option value="Rabi">Rabi</option><option value="Kharif">Kharif</option></select>
 </div>
 <div class="tablewrap" id="txTable"></div>
 </div>
@@ -240,7 +228,8 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <section class="section" id="reports">
 <div class="panel">
 <div class="actions no-print" style="margin-bottom:15px">
-<select id="reportField" style="max-width:280px"></select>
+<select id="reportField" style="max-width:220px"></select>
+<select id="reportSeason" style="max-width:180px"><option value="">All Seasons</option><option value="Rabi">Rabi</option><option value="Kharif">Kharif</option></select>
 <button id="printBtn">📄 Save PDF / Print</button>
 </div>
 <div id="reportContent"></div>
@@ -260,23 +249,15 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <form id="profileForm">
 <label>Full Name</label>
 <input id="profileName" required placeholder="Enter your name">
-
 <label>Mobile Number</label>
 <input id="profilePhone" type="tel" placeholder="Enter mobile number">
-
 <label>Email Address</label>
 <input id="profileEmail" type="email" readonly>
-
 <label>Village / Address</label>
 <textarea id="profileAddress" rows="2"></textarea>
-
 <label>Total Fields</label>
 <input id="profileCount" readonly>
-
-<p class="muted" style="margin:10px 0">
-To change the total, add fields or edit existing fields in My Fields.
-</p>
-
+<p class="muted" style="margin:10px 0">To change the total, add fields or edit existing fields in My Fields.</p>
 <button type="submit">Save Personal Details</button>
 <button type="button" class="secondary" id="manageFields">Manage Fields</button>
 </form>
@@ -292,8 +273,6 @@ To change the total, add fields or edit existing fields in My Fields.
 </div>
 </div>
 </section>
-</main>
-
 <div class="modal" id="fieldModal">
 <div class="dialog">
 <div class="dialoghead">
@@ -304,6 +283,13 @@ To change the total, add fields or edit existing fields in My Fields.
 <form id="fieldForm">
 <label>Field Name / Number</label>
 <input id="fieldName" required placeholder="Example: Khet 1">
+
+<label>Season</label>
+<select id="fieldSeason" required>
+<option value="">Select Season</option>
+<option value="Rabi">Rabi</option>
+<option value="Kharif">Kharif</option>
+</select>
 
 <label>Select Crop</label>
 <select id="cropName" required>
@@ -445,10 +431,71 @@ if(t.type==="expense")expense+=a;
 return {income,expense,profit:income-expense};
 }
 
+// Old transactions without a season inherit the season of their field.
+function getSeason(t){
+if(t.season==="Rabi"||t.season==="Kharif")return t.season;
+const f=findField(t.fieldNumber);
+return f?.season||"Unassigned";
+}
+
+function seasonTotals(season){
+return totals(transactions.filter(t=>getSeason(t)===season));
+}
+
+function renderSeasonDashboard(){
+const r=seasonTotals("Rabi"),k=seasonTotals("Kharif");
+
+$("rabiIncome").textContent=money(r.income);
+$("rabiExpense").textContent=money(r.expense);
+$("rabiProfit").textContent=money(r.profit);
+
+$("kharifIncome").textContent=money(k.income);
+$("kharifExpense").textContent=money(k.expense);
+$("kharifProfit").textContent=money(k.profit);
+
+const total=r.income+k.income;
+const rp=total?r.income/total*100:0;
+const kp=total?k.income/total*100:0;
+
+$("seasonPie").style.background=total?
+`conic-gradient(#2563eb 0% ${rp}%,#d97706 ${rp}% 100%)`:
+"var(--border)";
+
+$("seasonPieLegend").innerHTML=
+`<p>🔵 Rabi — ${money(r.income)} (${rp.toFixed(1)}%)</p>
+<p>🟠 Kharif — ${money(k.income)} (${kp.toFixed(1)}%)</p>`;
+
+const max=Math.max(r.income,k.income,r.expense,k.expense,1);
+
+const bar=(label,value,color)=>
+`<div class="season-bars">
+<small>${label}</small>
+<div>
+<b>${money(value)}</b>
+<div class="season-track">
+<div class="season-fill" style="width:${value/max*100}%;background:${color}"></div>
+</div>
+</div>
+</div>`;
+
+$("seasonComparison").innerHTML=
+bar("Rabi income",r.income,"#16a34a")+
+bar("Rabi expense",r.expense,"#dc2626")+
+bar("Kharif income",k.income,"#16a34a")+
+bar("Kharif expense",k.expense,"#dc2626");
+}
+
 function showPage(page){
 currentPage=page;
-document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
-document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+document.querySelectorAll(".section").forEach(s=>
+s.classList.toggle("active",s.id===page)
+);
+
+document.querySelectorAll(".nav").forEach(b=>
+b.classList.toggle("active",b.dataset.page===page)
+);
+
 const titles={
 dashboard:"Welcome Farmer 🌾",
 fields:"My Fields",
@@ -458,8 +505,10 @@ gallery:"Photo Gallery",
 profile:"User Profile",
 settings:"Settings"
 };
+
 $("pageTitle").textContent=page==="dashboard"?
 "Welcome "+(profile.name||"Farmer")+" 🌾":titles[page];
+
 if(page==="reports")renderReport();
 }
 
@@ -467,17 +516,81 @@ document.querySelectorAll(".nav").forEach(b=>{
 b.onclick=()=>showPage(b.dataset.page);
 });
 
-if(localStorage.getItem("farmTheme")==="dark")document.body.classList.add("dark");
+if(localStorage.getItem("farmTheme")==="dark")
+document.body.classList.add("dark");
 
 $("themeBtn").onclick=()=>{
 document.body.classList.toggle("dark");
-localStorage.setItem("farmTheme",document.body.classList.contains("dark")?"dark":"light");
+localStorage.setItem(
+"farmTheme",
+document.body.classList.contains("dark")?"dark":"light"
+);
 };
 
 $("logoutBtn").onclick=async()=>{
-try{await signOut(auth);location.replace("login.html");}
-catch(e){error(e);}
+try{
+await signOut(auth);
+location.replace("login.html");
+}catch(e){error(e);}
 };
+
+function closeProfileMenu(){
+$("profileMenu").hidden=true;
+$("profileAvatar").setAttribute("aria-expanded","false");
+}
+
+function updateAvatar(){
+const user=auth.currentUser;
+const name=profile.name||user?.displayName||"Farmer";
+
+$("menuName").textContent=name;
+$("menuEmail").textContent=user?.email||"";
+$("profileAvatar").textContent=name.trim().charAt(0).toUpperCase()||"F";
+
+const photo=safeUrl(user?.photoURL);
+
+if(photo){
+const img=document.createElement("img");
+img.alt="Profile photo";
+img.src=photo;
+
+img.onerror=()=>{
+$("profileAvatar").textContent=
+name.trim().charAt(0).toUpperCase()||"F";
+};
+
+$("profileAvatar").replaceChildren(img);
+}
+}
+
+$("profileAvatar").onclick=()=>{
+const open=$("profileMenu").hidden;
+$("profileMenu").hidden=!open;
+$("profileAvatar").setAttribute("aria-expanded",String(open));
+};
+
+$("menuProfile").onclick=()=>{
+closeProfileMenu();
+showPage("profile");
+};
+
+$("menuSettings").onclick=()=>{
+closeProfileMenu();
+showPage("settings");
+};
+
+$("menuLogout").onclick=()=>{
+closeProfileMenu();
+$("logoutBtn").click();
+};
+
+document.addEventListener("click",e=>{
+if(!$("profileWrap").contains(e.target))closeProfileMenu();
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeProfileMenu();
+});
 
 function safeUrl(url){
 try{
@@ -488,19 +601,25 @@ return u.protocol==="https:"?u.href:"";
 
 function imageHtml(url){
 const src=safeUrl(url);
-return src?`<img class="field-photo" src="${esc(src)}" alt="Field photo">`:"";
+return src?
+`<img class="field-photo" src="${esc(src)}" alt="Field photo">`:"";
 }
 
 function mapsUrl(f){
 if(f.latitude!==undefined&&f.latitude!==null&&f.latitude!==""&&
 f.longitude!==undefined&&f.longitude!==null&&f.longitude!==""){
-return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.latitude+","+f.longitude);
+return "https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent(f.latitude+","+f.longitude);
 }
-return f.location?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.location):"";
+
+return f.location?
+"https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent(f.location):"";
 }
 
 function render(){
 const t=totals(transactions);
+
 $("totalFields").textContent=fields.length;
 $("profileCount").value=fields.length;
 $("totalIncome").textContent=money(t.income);
@@ -509,54 +628,74 @@ $("netProfit").textContent=money(t.profit);
 $("netProfit").className="value "+(t.profit>=0?"income":"expense");
 
 const max=Math.max(t.income,t.expense,1);
+
 $("incomeBar").style.width=t.income/max*100+"%";
 $("expenseBar").style.width=t.expense/max*100+"%";
 
 renderCharts();
+renderSeasonDashboard();
 renderFields();
 renderSelects();
 renderTransactions();
-$("recentTable").innerHTML=transactionTable(transactions.slice(0,5),false);
+
+$("recentTable").innerHTML=
+transactionTable(transactions.slice(0,5),false);
+
 renderReport();
 renderGallery();
 }
 
 function renderCharts(){
 const crops={};
+
 transactions.filter(t=>t.type==="income").forEach(t=>{
 const f=findField(t.fieldNumber);
 const name=f?.cropName||t.category||"Other";
 crops[name]=(crops[name]||0)+Number(t.amount||0);
 });
+
 const colors=["#16a34a","#eab308","#3b82f6","#f97316","#8b5cf6","#14b8a6"];
 const sum=Object.values(crops).reduce((a,b)=>a+b,0);
 let start=0;
 const parts=[];
+
 $("cropLegend").innerHTML=Object.entries(crops).map(([name,value],i)=>{
 const end=start+(sum?value/sum*100:0);
 parts.push(`${colors[i%colors.length]} ${start}% ${end}%`);
 start=end;
-return `<p style="margin:8px 0"><span style="color:${colors[i%colors.length]}">●</span> ${esc(name)} — ${money(value)}</p>`;
+
+return `<p style="margin:8px 0">
+<span style="color:${colors[i%colors.length]}">●</span>
+${esc(name)} — ${money(value)}
+</p>`;
 }).join("")||"<small>No income data yet</small>";
-$("cropPie").style.background=sum?"conic-gradient("+parts.join(",")+")":"var(--border)";
+
+$("cropPie").style.background=sum?
+"conic-gradient("+parts.join(",")+")":"var(--border)";
 
 const expenses={};
+
 transactions.filter(t=>t.type==="expense").forEach(t=>{
 const c=t.category||"Other";
 expenses[c]=(expenses[c]||0)+Number(t.amount||0);
 });
-$("expenseBreakdown").innerHTML=Object.entries(expenses).map(([c,a])=>
-`<p>${esc(c)} — ${money(a)}</p>`).join("")||"<small>No expenses yet</small>";
+
+$("expenseBreakdown").innerHTML=
+Object.entries(expenses).map(([c,a])=>
+`<p>${esc(c)} — ${money(a)}</p>`
+).join("")||"<small>No expenses yet</small>";
 }
 
 function renderFields(){
 $("fieldCards").innerHTML=fields.map(f=>{
 const t=totals(fieldTransactions(f));
 const mapUrl=mapsUrl(f);
+
 return `<div class="card">
 ${imageHtml(f.fieldPhotoUrl)||'<div class="placeholder">🌾</div>'}
 <h3>${esc(fieldLabel(f))}</h3>
 <p>🌱 ${esc(f.cropName||"Crop not selected")}</p>
+<p>🗓️ Season: <b>${esc(f.season||"Season not assigned")}</b></p>
 <p style="margin:8px 0">📍 ${esc(f.location||"Location saved on map")}</p>
 ${mapUrl?`<p><a href="${esc(mapUrl)}" target="_blank" rel="noopener">Open Google Maps</a></p>`:""}
 <p class="income">Income: ${money(t.income)}</p>
@@ -572,19 +711,31 @@ b.onclick=()=>openField(b.dataset.edit);
 }
 
 function renderSelects(){
-const options=fields.map(f=>`<option value="${esc(fieldKey(f))}">${esc(fieldLabel(f))}</option>`).join("");
+const options=fields.map(f=>
+`<option value="${esc(fieldKey(f))}">${esc(fieldLabel(f))}</option>`
+).join("");
+
 ["txField","filterField","reportField"].forEach(id=>{
 const old=$(id).value;
-$(id).innerHTML=(id==="txField"?'<option value="">Select field</option>':'<option value="">All Fields</option>')+options;
-if([...$(id).options].some(o=>o.value===old))$(id).value=old;
-});
-}
 
-function categories(){
+$(id).innerHTML=
+(id==="txField"?
+'<option value="">Select field</option>':
+'<option value="">All Fields</option>')+options;
+
+if([...$(id).options].some(o=>o.value===old))
+$(id).value=old;
+}
+);
+}
+  function categories(){
 const list=$("txType").value==="income"?
 ["Crop Sale","Government Subsidy","Rent","Other Income"]:
 ["Fertilizer","Pesticide","Manure","Seeds","Diesel","Labour","Water","Electricity","Tractor","Other Expense"];
-$("txCategory").innerHTML=list.map(c=>`<option>${esc(c)}</option>`).join("");
+
+$("txCategory").innerHTML=list.map(c=>
+`<option>${esc(c)}</option>`
+).join("");
 }
 
 $("txType").onchange=categories;
@@ -593,43 +744,77 @@ $("txDate").value=today();
 
 function transactionTable(list,allowDelete){
 if(!list.length)return "<p class='muted'>No transactions found.</p>";
-return `<table><thead><tr><th>Date</th><th>Field</th><th>Category</th><th>Type</th><th>Amount</th>${allowDelete?"<th>Action</th>":""}</tr></thead><tbody>`+
+
+return `<table>
+<thead>
+<tr>
+<th>Date</th><th>Season</th><th>Field</th><th>Category</th><th>Type</th><th>Amount</th>
+${allowDelete?"<th>Action</th>":""}
+</tr>
+</thead>
+<tbody>`+
 list.map(t=>`<tr>
-<td>${esc(t.date)}</td><td>${esc(nameFor(t.fieldNumber))}</td>
+<td>${esc(t.date)}</td>
+<td>${esc(getSeason(t))}</td>
+<td>${esc(nameFor(t.fieldNumber))}</td>
 <td>${esc(t.category)}<br><small>${esc(t.description||"")}</small></td>
 <td>${esc(t.type)}</td>
 <td class="${t.type==="income"?"income":"expense"}">${money(t.amount)}</td>
 ${allowDelete?`<td><button class="danger" data-delete="${esc(t.id)}">Delete</button></td>`:""}
-</tr>`).join("")+"</tbody></table>";
+</tr>`).join("")+
+"</tbody></table>";
 }
 
 function renderTransactions(){
 const q=$("searchTx").value.toLowerCase();
 const f=$("filterField").value;
 const type=$("filterType").value;
+const season=$("filterSeason").value;
+
 const list=transactions.filter(t=>
-(!f||String(t.fieldNumber)===f)&&(!type||t.type===type)&&
-[nameFor(t.fieldNumber),t.category,t.description,t.date].join(" ").toLowerCase().includes(q));
+(!f||String(t.fieldNumber)===f)&&
+(!type||t.type===type)&&
+(!season||getSeason(t)===season)&&
+[nameFor(t.fieldNumber),t.category,t.description,t.date,getSeason(t)]
+.join(" ").toLowerCase().includes(q)
+);
+
 $("txTable").innerHTML=transactionTable(list,true);
 
-document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{
+document.querySelectorAll("[data-delete]").forEach(b=>{
+b.onclick=async()=>{
 if(!confirm("Delete this transaction?"))return;
+
 try{
 await deleteDoc(doc(db,"users",uid,"transactions",b.dataset.delete));
 notify("Deleted");
 }catch(e){error(e);}
+};
 });
 }
 
 $("searchTx").oninput=renderTransactions;
 $("filterField").onchange=renderTransactions;
 $("filterType").onchange=renderTransactions;
+$("filterSeason").onchange=renderTransactions;
+
+$("txField").onchange=()=>{
+const f=findField($("txField").value);
+if(f?.season)$("txSeason").value=f.season;
+};
 
 $("transactionForm").onsubmit=async e=>{
 e.preventDefault();
+
+if(!$("txSeason").value){
+notify("Please select Rabi or Kharif season");
+return;
+}
+
 try{
 await addDoc(userCol("transactions"),{
 fieldNumber:$("txField").value,
+season:$("txSeason").value,
 type:$("txType").value,
 category:$("txCategory").value,
 amount:Number($("txAmount").value),
@@ -637,9 +822,11 @@ date:$("txDate").value,
 description:$("txDesc").value,
 createdAt:serverTimestamp()
 });
+
 $("txAmount").value="";
 $("txDesc").value="";
 notify("Transaction saved");
+
 }catch(e){error(e);}
 };
 
@@ -652,11 +839,13 @@ $("profileEmail").value=auth.currentUser?.email||"";
 $("profileAddress").value=profile.address||"";
 $("profileCount").value=fields.length;
 $("userEmail").textContent=auth.currentUser?.email||"";
+
 showPage(currentPage);
 }
 
 $("profileForm").onsubmit=async e=>{
 e.preventDefault();
+
 try{
 await setDoc(doc(db,"users",uid),{
 name:$("profileName").value.trim(),
@@ -664,6 +853,7 @@ phone:$("profilePhone").value.trim(),
 address:$("profileAddress").value.trim(),
 email:auth.currentUser?.email||""
 },{merge:true});
+
 notify("Profile updated");
 }catch(e){error(e);}
 };
@@ -682,31 +872,46 @@ $("otherCrop").required=other;
 
 function updateLocationStatus(){
 const valid=selectedLat!==null&&selectedLng!==null;
+
 $("locationStatus").textContent=valid?
 "✓ Location selected on map":"No map location selected";
+
 $("mapLink").style.display=valid?"inline":"none";
-if(valid)$("mapLink").href=mapsUrl({latitude:selectedLat,longitude:selectedLng});
+
+if(valid){
+$("mapLink").href=mapsUrl({
+latitude:selectedLat,
+longitude:selectedLng
+});
+}
 }
 
 function openField(id=null){
 editing=id;
 const f=id?fields.find(x=>x.id===id):null;
+
 $("fieldForm").reset();
 $("fieldModalTitle").textContent=f?"Edit Field":"Add New Field";
 $("fieldName").value=f?fieldLabel(f):"";
+$("fieldSeason").value=f?.season||"";
 $("fieldLocation").value=f?.location||"";
 
 const crop=f?.cropName||"";
+
 if(cropOptions.includes(crop)){
 $("cropName").value=crop;
 }else if(crop){
 $("cropName").value="Other";
 $("otherCrop").value=crop;
 }
+
 $("cropName").onchange();
 
-selectedLat=f?.latitude!==undefined&&f?.latitude!==null&&f?.latitude!==""?Number(f.latitude):null;
-selectedLng=f?.longitude!==undefined&&f?.longitude!==null&&f?.longitude!==""?Number(f.longitude):null;
+selectedLat=f?.latitude!==undefined&&f?.latitude!==null&&f?.latitude!==""?
+Number(f.latitude):null;
+
+selectedLng=f?.longitude!==undefined&&f?.longitude!==null&&f?.longitude!==""?
+Number(f.longitude):null;
 
 updateLocationStatus();
 $("mapArea").style.display="none";
@@ -714,7 +919,10 @@ $("fieldModal").classList.add("open");
 }
 
 $("addFieldBtn").onclick=()=>openField();
-$("closeField").onclick=$("cancelField").onclick=()=>$("fieldModal").classList.remove("open");
+
+$("closeField").onclick=$("cancelField").onclick=()=>{
+$("fieldModal").classList.remove("open");
+};
 
 // GOOGLE MAPS
 
@@ -724,15 +932,24 @@ if(mapsLoading)return mapsLoading;
 
 mapsLoading=new Promise((resolve,reject)=>{
 window.farmMapsReady=()=>resolve();
+
 const script=document.createElement("script");
-script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(GOOGLE_MAPS_API_KEY)+"&callback=farmMapsReady";
+
+script.src=
+"https://maps.googleapis.com/maps/api/js?key="+
+encodeURIComponent(GOOGLE_MAPS_API_KEY)+
+"&callback=farmMapsReady";
+
 script.async=true;
+
 script.onerror=()=>{
 mapsLoading=null;
 reject(new Error("Google Maps could not load"));
 };
+
 document.head.appendChild(script);
 });
+
 return mapsLoading;
 }
 
@@ -740,10 +957,13 @@ function setMapPoint(lat,lng){
 selectedLat=lat;
 selectedLng=lng;
 updateLocationStatus();
+
 if(map){
 const pos={lat,lng};
+
 if(marker)marker.setPosition(pos);
 else marker=new google.maps.Marker({position:pos,map});
+
 map.panTo(pos);
 }
 }
@@ -753,26 +973,39 @@ if(GOOGLE_MAPS_API_KEY==="PASTE_API_KEY_HERE"){
 notify("First add Google Maps API key in index.html");
 return;
 }
+
 $("mapBtn").disabled=true;
+
 try{
 await loadGoogleMaps();
+
 $("mapArea").style.display="block";
+
 const center=selectedLat!==null&&selectedLng!==null?
-{lat:selectedLat,lng:selectedLng}:{lat:29.5,lng:75.5};
+{lat:selectedLat,lng:selectedLng}:
+{lat:29.5,lng:75.5};
 
 if(!map){
 map=new google.maps.Map($("map"),{
-center,zoom:15,mapTypeId:"satellite"
+center,
+zoom:15,
+mapTypeId:"satellite"
 });
+
 map.addListener("click",e=>{
 if(e.latLng)setMapPoint(e.latLng.lat(),e.latLng.lng());
 });
+
 }else{
 google.maps.event.trigger(map,"resize");
 map.setCenter(center);
 }
 
-if(marker){marker.setMap(null);marker=null;}
+if(marker){
+marker.setMap(null);
+marker=null;
+}
+
 if(selectedLat!==null&&selectedLng!==null){
 setMapPoint(selectedLat,selectedLng);
 }
@@ -780,24 +1013,38 @@ setMapPoint(selectedLat,selectedLng);
 if(selectedLat===null&&navigator.geolocation){
 navigator.geolocation.getCurrentPosition(p=>{
 if($("fieldModal").classList.contains("open")&&selectedLat===null){
-map.setCenter({lat:p.coords.latitude,lng:p.coords.longitude});
+map.setCenter({
+lat:p.coords.latitude,
+lng:p.coords.longitude
+});
 }
 },()=>{},{timeout:8000});
 }
-}catch(e){error(e);}
-finally{$("mapBtn").disabled=false;}
+
+}catch(e){
+error(e);
+}finally{
+$("mapBtn").disabled=false;
+}
 };
 
 $("gpsBtn").onclick=()=>{
-if(!navigator.geolocation){notify("GPS not supported");return;}
+if(!navigator.geolocation){
+notify("GPS not supported");
+return;
+}
+
 $("gpsBtn").disabled=true;
+
 navigator.geolocation.getCurrentPosition(p=>{
 setMapPoint(p.coords.latitude,p.coords.longitude);
 $("gpsBtn").disabled=false;
 notify("GPS location selected");
+
 },()=>{
 $("gpsBtn").disabled=false;
 notify("Location permission denied or GPS unavailable");
+
 },{enableHighAccuracy:true,timeout:15000});
 };
 
@@ -805,30 +1052,48 @@ notify("Location permission denied or GPS unavailable");
 
 async function uploadPhoto(file){
 if(!file)return "";
-if(!file.type.startsWith("image/"))throw new Error("Select an image");
-if(file.size>=10*1024*1024)throw new Error("Photo must be under 10 MB");
-const path=`users/${uid}/field-photos/${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+if(!file.type.startsWith("image/"))
+throw new Error("Select an image");
+
+if(file.size>=10*1024*1024)
+throw new Error("Photo must be under 10 MB");
+
+const path=
+`users/${uid}/field-photos/${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
 const r=ref(storage,path);
+
 await uploadBytes(r,file,{contentType:file.type});
+
 return await getDownloadURL(r);
 }
 
 $("fieldForm").onsubmit=async e=>{
 e.preventDefault();
+
 $("saveFieldBtn").disabled=true;
 $("saveFieldBtn").textContent="Saving...";
+
 try{
 const old=fields.find(f=>f.id===editing);
 const crop=$("cropName").value;
+
 const data={
 name:$("fieldName").value.trim(),
-cropName:crop==="Other"?$("otherCrop").value.trim():crop,
+season:$("fieldSeason").value,
+cropName:crop==="Other"?
+$("otherCrop").value.trim():crop,
 location:$("fieldLocation").value.trim(),
 latitude:selectedLat,
 longitude:selectedLng
 };
 
-if(!data.name||!data.cropName)throw new Error("Enter field and crop name");
+if(!data.name||!data.cropName)
+throw new Error("Enter field and crop name");
+
+if(!data.season)
+throw new Error("Please select Rabi or Kharif season");
 
 if($("fieldPhoto").files[0]){
 data.fieldPhotoUrl=await uploadPhoto($("fieldPhoto").files[0]);
@@ -837,45 +1102,71 @@ data.fieldPhotoUrl=await uploadPhoto($("fieldPhoto").files[0]);
 if(old){
 await updateDoc(doc(db,"users",uid,"fields",old.id),data);
 }else{
-await addDoc(userCol("fields"),{...data,createdAt:serverTimestamp()});
+await addDoc(userCol("fields"),{
+...data,
+createdAt:serverTimestamp()
+});
 }
 
 $("fieldModal").classList.remove("open");
 notify("Field saved successfully");
-}catch(e){error(e);}
-finally{
+
+}catch(e){
+error(e);
+}finally{
 $("saveFieldBtn").disabled=false;
 $("saveFieldBtn").textContent="Save Field";
 }
 };
 
 function renderGallery(){
-$("allPhotos").innerHTML=fields.filter(f=>f.fieldPhotoUrl).map(f=>
-`<div>${imageHtml(f.fieldPhotoUrl)}<b>${esc(fieldLabel(f))}</b><p>${esc(f.cropName)}</p></div>`
+$("allPhotos").innerHTML=
+fields.filter(f=>f.fieldPhotoUrl).map(f=>
+`<div>
+${imageHtml(f.fieldPhotoUrl)}
+<b>${esc(fieldLabel(f))}</b>
+<p>${esc(f.cropName)}</p>
+</div>`
 ).join("")||"<small>No field photos uploaded yet.</small>";
 }
 
+// REPORTS
+
 function renderReport(){
 const key=$("reportField").value;
-const selected=key?fields.filter(f=>fieldKey(f)===key):fields;
-const list=key?transactions.filter(t=>String(t.fieldNumber)===key):transactions;
+const season=$("reportSeason").value;
+
+const selected=(key?
+fields.filter(f=>fieldKey(f)===key):fields)
+.filter(f=>!season||f.season===season);
+
+const list=transactions.filter(t=>
+(!key||String(t.fieldNumber)===key)&&
+(!season||getSeason(t)===season)
+);
+
 const t=totals(list);
 
 $("reportContent").innerHTML=`
 <h2>My Farm Hisab — Farm Report</h2>
 <p>Generated: ${today()}</p>
+<p>Season: ${esc(season||"All Seasons")}</p>
 <p>Farmer: ${esc(profile.name||"Farmer")}</p>
 <p>Account: ${esc(auth.currentUser?.email||"")}</p>
+
 <div class="cards" style="margin-top:15px">
 <div class="card">Income<div class="value income">${money(t.income)}</div></div>
 <div class="card">Expenses<div class="value expense">${money(t.expense)}</div></div>
 <div class="card">Profit<div class="value">${money(t.profit)}</div></div>
 </div>
+
 ${selected.map(f=>{
 const ft=totals(fieldTransactions(f));
 const mapUrl=mapsUrl(f);
+
 return `<div class="panel">
 <h3>${esc(fieldLabel(f))}</h3>
+<p>Season: ${esc(f.season||"Unassigned")}</p>
 <p>Crop: ${esc(f.cropName||"-")}</p>
 <p>Location: ${esc(f.location||"-")}</p>
 ${mapUrl?`<p><a href="${esc(mapUrl)}">Google Maps Location</a></p>`:""}
@@ -885,165 +1176,94 @@ ${imageHtml(f.fieldPhotoUrl)}
 <p>Profit: ${money(ft.profit)}</p>
 </div>`;
 }).join("")}
+
 <h2>Transaction Details</h2>
-<div class="tablewrap">${transactionTable(list,false)}</div>`;
+<div class="tablewrap">${transactionTable(list,false)}</div>
+`;
 }
 
 $("reportField").onchange=renderReport;
+$("reportSeason").onchange=renderReport;
+
 $("printBtn").onclick=()=>{
 renderReport();
 $("reports").classList.add("printing");
 window.print();
 };
-window.addEventListener("afterprint",()=>$("reports").classList.remove("printing"));
+
+window.addEventListener("afterprint",()=>{
+$("reports").classList.remove("printing");
+});
 
 // AUTHENTICATION AND DATABASE
 
 onAuthStateChanged(auth,user=>{
-if(!user){location.replace("login.html");return;}
+if(!user){
+location.replace("login.html");
+return;
+}
 
 uid=user.uid;
-let loadedFields=false,loadedTx=false;
+updateAvatar();
+
+let loadedFields=false;
+let loadedTx=false;
 
 function ready(){
-if(loadedFields&&loadedTx)$("loading").style.display="none";
+if(loadedFields&&loadedTx){
+$("loading").style.display="none";
+}
 }
 
 onSnapshot(doc(db,"users",uid),snap=>{
 profile=snap.exists()?snap.data():{};
+updateAvatar();
 fillProfile();
 },error);
 
 onSnapshot(userCol("fields"),snap=>{
-fields=snap.docs.map(d=>({id:d.id,...d.data()}));
-fields.sort((a,b)=>fieldLabel(a).localeCompare(fieldLabel(b),undefined,{numeric:true}));
+fields=snap.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+fields.sort((a,b)=>
+fieldLabel(a).localeCompare(
+fieldLabel(b),
+undefined,
+{numeric:true}
+)
+);
+
 loadedFields=true;
-render();ready();
-},e=>{$("loading").style.display="none";error(e);});
+render();
+ready();
+
+},e=>{
+$("loading").style.display="none";
+error(e);
+});
 
 onSnapshot(userCol("transactions"),snap=>{
-transactions=snap.docs.map(d=>({id:d.id,...d.data()}));
-transactions.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+transactions=snap.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+transactions.sort((a,b)=>
+String(b.date).localeCompare(String(a.date))
+);
+
 loadedTx=true;
-render();ready();
-},e=>{$("loading").style.display="none";error(e);});
-});
-</script>
-  <div id="farmProfile">
+render();
+ready();
 
-  <button id="profileBtn" aria-label="Profile menu">
-    👤
-  </button>
-
-  <div id="profileMenu">
-
-    <h3 id="profileName">Farmer</h3>
-
-    <p id="profileEmail"></p>
-
-    <hr>
-
-    <button id="myProfileBtn">
-      👤 My Profile
-    </button>
-
-    <button id="profileLogout">
-      🚪 Logout
-    </button>
-
-  </div>
-
-</div>
-
-<script type="module">
-
-import { auth } from "./firebase.js";
-
-import {
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
-const btn = document.getElementById("profileBtn");
-
-const menu = document.getElementById("profileMenu");
-
-onAuthStateChanged(auth, (user) => {
-
-  if (!user) {
-    document.getElementById("farmProfile").style.display = "none";
-    return;
-  }
-
-  const name = user.displayName || "Farmer";
-
-  document.getElementById("profileName").textContent = name;
-
-  document.getElementById("profileEmail").textContent =
-    user.email || "";
-
-  if (user.photoURL) {
-
-    const img = document.createElement("img");
-
-    img.src = user.photoURL;
-
-    img.alt = "Profile";
-
-    btn.replaceChildren(img);
-
-  } else {
-
-    btn.textContent = name.charAt(0).toUpperCase();
-
-  }
-
+},e=>{
+$("loading").style.display="none";
+error(e);
 });
 
-btn.onclick = () => {
-
-  menu.style.display =
-    menu.style.display === "block" ? "none" : "block";
-
-};
-
-document.getElementById("myProfileBtn").onclick = () => {
-
-  const user = auth.currentUser;
-
-  if (user) {
-    alert(
-      "Name: " + (user.displayName || "Farmer") +
-      "\nEmail: " + user.email
-    );
-  }
-
-};
-
-document.getElementById("profileLogout").onclick = async () => {
-
-  try {
-
-    await signOut(auth);
-
-    window.location.href = "./login.html";
-
-  } catch (error) {
-
-    alert("Logout failed: " + error.message);
-
-  }
-
-};
-
-document.addEventListener("click", (e) => {
-
-  if (!document.getElementById("farmProfile").contains(e.target)) {
-    menu.style.display = "none";
-  }
-
 });
-
 </script>
 </body>
 </html>
