@@ -7,1063 +7,716 @@
 <title>My Farm Hisab | Farm Management</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f1f5f2;--card:#fff;--text:#193428;
+--muted:#64748b;--green:#166534;--border:#dce5de;
+--side:#123c28;--red:#dc2626;--input:#fff
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f1;
-  color: #24352a;
+body.dark{
+--bg:#111c17;--card:#1c2b23;--text:#ecfdf5;
+--muted:#a5b7ac;--border:#35483c;--input:#26382e
 }
-
-header {
-  background: #14532d;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:white}
+button:hover{opacity:.88}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#64748b}
+.danger{background:#dc2626}
+.outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.sidebar{width:235px;position:fixed;inset:0 auto 0 0;background:var(--side);color:white;padding:22px;overflow:auto}
+.brand{font-size:23px;font-weight:bold;margin-bottom:8px}
+.sub{font-size:13px;color:#bbd7c5;margin-bottom:28px}
+.nav{display:block;width:100%;text-align:left;background:transparent;color:white;margin:5px 0;padding:13px}
+.nav.active,.nav:hover{background:#25633e}
+.main{margin-left:235px;padding:25px;max-width:1600px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:28px}h2{font-size:21px;margin-bottom:15px}
+h3{margin-bottom:8px}
+small,.muted{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:22px}
+.card,.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 2px 8px #00000008}
+.panel{margin-bottom:18px}
+.value{font-size:25px;font-weight:bold;margin-top:10px}
+.income{color:#16a34a}.expense{color:#dc2626}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.field-photo{width:100%;height:175px;object-fit:cover;border-radius:9px;margin-bottom:10px}
+.placeholder{height:130px;display:grid;place-items:center;background:var(--bg);border-radius:9px;font-size:40px;margin-bottom:10px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--input);color:var(--text)}
+textarea{resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.section{display:none}.section.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--border)}
+.tablewrap{overflow:auto}
+th{color:var(--muted)}
+a{color:#16a34a}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.dialog{background:var(--card);border-radius:15px;padding:22px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.dialoghead{display:flex;justify-content:space-between;align-items:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+.bar{height:15px;background:var(--border);border-radius:20px;overflow:hidden;margin:8px 0 15px}
+.bar div{height:100%;border-radius:20px}
+.pie{width:150px;height:150px;border-radius:50%;margin:15px auto}
+#notice{position:fixed;bottom:20px;right:20px;background:#163c29;color:white;padding:14px;border-radius:10px;z-index:50;display:none;max-width:90%}
+#loading{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center}
+.mobile{display:none}
+@media(max-width:800px){
+.sidebar{position:static;width:100%;padding:12px}
+.brand{font-size:20px}.sub{margin-bottom:8px}
+nav{display:flex;overflow:auto;gap:5px}
+.nav{width:auto;white-space:nowrap;font-size:13px;margin:0}
+.main{margin:0;padding:14px}
+h1{font-size:23px}
 }
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-.container {
-  max-width: 1300px;
-  margin: auto;
-  padding: 20px;
-}
-
-.card {
-  background: white;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px #00000012;
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 15px;
-}
-
-.stat {
-  padding: 20px;
-  border-radius: 12px;
-  background: #e4f5e7;
-}
-
-.stat h3 {
-  margin: 0 0 10px;
-  font-size: 15px;
-}
-
-.stat strong {
-  font-size: 25px;
-}
-
-.expense {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.profit {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 15px;
-  align-items: end;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #b5c5b8;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
-}
-
-button {
-  background: #15803d;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 18px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-button:hover {
-  background: #166534;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.logout, .delete {
-  background: #dc2626;
-}
-
-.pdf-btn {
-  background: #1d4ed8;
-  margin: 10px 0;
-}
-
-.fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 12px;
-}
-
-.field-card {
-  border: 1px solid #cbd5c0;
-  border-radius: 10px;
-  padding: 15px;
-  background: #f5f9f2;
-}
-
-.field-card h3 {
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-
-.field-card p {
-  margin: 7px 0;
-  font-size: 14px;
-}
-
-.field-card button {
-  margin-top: 8px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-
-th {
-  background: #14532d;
-  color: white;
-}
-
-.green {
-  color: #15803d;
-}
-
-.red {
-  color: #dc2626;
-}
-
-#status, #fieldStatus {
-  font-size: 14px;
-  color: #15803d;
-}
-
-#printTitle {
-  display: none;
-}
-
-@media(max-width:600px) {
-  .container {
-    padding: 10px;
-  }
-
-  .card {
-    padding: 14px;
-  }
-
-  header h1 {
-    font-size: 20px;
-  }
-}
-
-@media print {
-  @page {
-    size: A4 landscape;
-    margin: 12mm;
-  }
-
-  body {
-    background: white !important;
-    color: black !important;
-    font-size: 11pt;
-  }
-
-  header, button, .no-print,
-  #entrySection, #fieldSection,
-  .action-col {
-    display: none !important;
-  }
-
-  #printTitle {
-    display: block;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .container {
-    padding: 0;
-    max-width: none;
-  }
-
-  .card {
-    box-shadow: none;
-    border: 1px solid #999;
-    padding: 12px;
-    margin-bottom: 15px;
-  }
-
-  .table-wrap {
-    overflow: visible;
-  }
-
-  th, td {
-    border: 1px solid #777;
-    padding: 7px;
-    color: black !important;
-  }
-
-  .stat {
-    border: 1px solid #aaa;
-    color: black !important;
-  }
-
-  tr {
-    break-inside: avoid;
-  }
-
-  thead {
-    display: table-header-group;
-  }
-
-  h2 {
-    break-after: avoid;
-  }
+@media print{
+.sidebar,header,.no-print,.modal,#notice,button{display:none!important}
+.main{margin:0;padding:0}
+body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
+.panel,.card{box-shadow:none;break-inside:avoid}
+.section{display:none!important}
+.section.printing{display:block!important}
+.field-photo,.gallery img{print-color-adjust:exact}
 }
 </style>
 </head>
 
 <body>
+<div id="loading">Loading your farm...</div>
 
+<aside class="sidebar">
+<div class="brand">🌾 My Farm Hisab</div>
+<div class="sub">Farm Management System</div>
+<nav>
+<button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+<button class="nav" data-page="fields">🌱 My Fields</button>
+<button class="nav" data-page="transactions">💰 Income & Expenses</button>
+<button class="nav" data-page="reports">📊 Reports</button>
+<button class="nav" data-page="gallery">📷 Photo Gallery</button>
+</nav>
+</aside>
+
+<main class="main">
 <header>
-  <h1>🌾 My Farm Hisab</h1>
-  <div>
-    <span id="userEmail"></span>
-    <button class="logout" id="logoutBtn">Logout</button>
-  </div>
+<div>
+<h1 id="pageTitle">Dashboard</h1>
+<small id="userEmail"></small>
+</div>
+<div class="actions">
+<button class="outline" id="themeBtn">🌙 Theme</button>
+<button class="danger" id="logoutBtn">Logout</button>
+</div>
 </header>
 
-<main class="container">
-
-<div id="printTitle">
-  <h1>My Farm Hisab</h1>
-  <h2>Farm Income & Expense Report</h2>
-  <p id="reportDate"></p>
-  <p id="reportUser"></p>
+<section class="section active" id="dashboard">
+<div class="cards">
+<div class="card"><small>Total Fields</small><div class="value" id="totalFields">0</div></div>
+<div class="card"><small>Total Income</small><div class="value income" id="totalIncome">₹0</div></div>
+<div class="card"><small>Total Expenses</small><div class="value expense" id="totalExpense">₹0</div></div>
+<div class="card"><small>Net Profit</small><div class="value" id="netProfit">₹0</div></div>
 </div>
 
-<section class="card">
-  <h2>Dashboard</h2>
+<div class="panel">
+<h2>Income vs Expenses</h2>
+<small>Income</small>
+<div class="bar"><div id="incomeBar" style="background:#16a34a"></div></div>
+<small>Expenses</small>
+<div class="bar"><div id="expenseBar" style="background:#dc2626"></div></div>
+</div>
 
-  <div class="summary">
+<div class="panel">
+<h2>Crop Income Distribution</h2>
+<div class="pie" id="cropPie"></div>
+<div id="cropLegend"></div>
+</div>
 
-    <div class="stat">
-      <h3>Total Income</h3>
-      <strong id="totalIncome">₹0</strong>
-    </div>
+<div class="panel">
+<h2>Expense Breakdown</h2>
+<div id="expenseBreakdown"></div>
+</div>
 
-    <div class="stat expense">
-      <h3>Total Expense</h3>
-      <strong id="totalExpense">₹0</strong>
-    </div>
-
-    <div class="stat profit">
-      <h3>Net Profit / Loss</h3>
-      <strong id="totalProfit">₹0</strong>
-    </div>
-
-    <div class="stat">
-      <h3>Total Fields</h3>
-      <strong id="totalFields">0</strong>
-    </div>
-
-  </div>
+<div class="panel">
+<h2>Recent Transactions</h2>
+<div class="tablewrap" id="recentTable"></div>
+</div>
 </section>
 
-<section class="card" id="fieldSection">
-
-  <h2>🌱 Manage My Fields</h2>
-
-  <p>Add as many fields as you need.</p>
-
-  <form id="fieldForm">
-
-    <div>
-      <label for="fieldCount">Number of Fields to Add</label>
-
-      <input
-        type="number"
-        id="fieldCount"
-        min="1"
-        max="100"
-        placeholder="Example: 2 or 20"
-        required
-      >
-    </div>
-
-    <div>
-      <button type="submit" id="addFieldBtn">
-        + Add Fields
-      </button>
-    </div>
-
-  </form>
-
-  <p id="fieldStatus"></p>
-
-  <hr>
-
-  <h2>My Fields</h2>
-
-  <div class="fields" id="fieldCards"></div>
-
+<section class="section" id="fields">
+<div class="actions no-print" style="margin-bottom:18px">
+<button id="addFieldBtn">＋ Add New Field</button>
+</div>
+<div class="fields" id="fieldCards"></div>
 </section>
 
-<section class="card" id="entrySection">
+<section class="section" id="transactions">
+<div class="panel no-print">
+<h2>Add Income / Expense</h2>
+<form id="transactionForm">
+<div class="formgrid">
+<div><label>Field</label><select id="txField" required></select></div>
+<div><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+<div><label>Category</label><select id="txCategory" required></select></div>
+<div><label>Amount (₹)</label><input type="number" id="txAmount" min="0.01" step="0.01" required></div>
+<div><label>Date</label><input type="date" id="txDate" required></div>
+</div>
+<label>Description</label>
+<textarea id="txDesc" rows="2" placeholder="Details"></textarea>
+<button style="margin-top:12px" type="submit">Save Transaction</button>
+</form>
+</div>
 
-  <h2>Add New Entry</h2>
-
-  <form id="entryForm">
-
-    <div>
-      <label for="fieldNumber">Select Field</label>
-
-      <select id="fieldNumber" required>
-        <option value="">Select Field</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="entryType">Entry Type</label>
-
-      <select id="entryType" required>
-        <option value="income">Income</option>
-        <option value="expense">Expense</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="category">Category</label>
-      <select id="category" required></select>
-    </div>
-
-    <div>
-      <label for="amount">Amount (₹)</label>
-
-      <input
-        type="number"
-        id="amount"
-        min="0.01"
-        step="0.01"
-        placeholder="Enter amount"
-        required
-      >
-    </div>
-
-    <div>
-      <label for="date">Date</label>
-      <input type="date" id="date" required>
-    </div>
-
-    <div>
-      <label for="description">Description</label>
-
-      <input
-        type="text"
-        id="description"
-        placeholder="Optional"
-      >
-    </div>
-
-    <div>
-      <button type="submit" id="saveBtn">
-        Save Entry
-      </button>
-    </div>
-
-  </form>
-
-  <p id="status"></p>
-
+<div class="panel">
+<h2>Transaction History</h2>
+<div class="formgrid no-print">
+<input id="searchTx" placeholder="Search transactions">
+<select id="filterField"></select>
+<select id="filterType">
+<option value="">All Types</option>
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+</div>
+<div class="tablewrap" id="txTable"></div>
+</div>
 </section>
 
-<section class="card" id="fieldReport">
-
-  <h2>Field-wise Report</h2>
-
-  <button class="pdf-btn" id="pdfBtn">
-    📄 Save Report as PDF
-  </button>
-
-  <div class="table-wrap">
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Field</th>
-          <th>Income</th>
-          <th>Expense</th>
-          <th>Profit / Loss</th>
-        </tr>
-      </thead>
-
-      <tbody id="reportBody"></tbody>
-
-    </table>
-
-  </div>
-
+<section class="section" id="reports">
+<div class="panel">
+<div class="actions no-print" style="margin-bottom:15px">
+<select id="reportField" style="max-width:280px"></select>
+<button id="printBtn">📄 Save PDF / Print</button>
+</div>
+<div id="reportContent"></div>
+</div>
 </section>
 
-<section class="card" id="transactionSection">
-
-  <h2>Transaction History</h2>
-
-  <div class="table-wrap">
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Field</th>
-          <th>Type</th>
-          <th>Category</th>
-          <th>Amount</th>
-          <th>Description</th>
-          <th class="action-col">Action</th>
-        </tr>
-      </thead>
-
-      <tbody id="historyBody"></tbody>
-
-    </table>
-
-  </div>
-
+<section class="section" id="gallery">
+<div class="panel">
+<h2>Field & Crop Photo Gallery</h2>
+<div id="allPhotos" class="gallery"></div>
+</div>
 </section>
-
 </main>
 
-<script type="module">
+<div class="modal" id="fieldModal">
+<div class="dialog">
+<div class="dialoghead">
+<h2 id="fieldModalTitle">Add Field</h2>
+<button class="outline" id="closeField">✕</button>
+</div>
+<form id="fieldForm">
+<label>Field Name / Number</label>
+<input id="fieldName" required placeholder="Example: Khet 1">
 
-import { auth, db } from "./firebase.js";
+<label>Crop Name</label>
+<input id="cropName" placeholder="Example: Wheat, Mustard">
+
+<label>Field Location / Address</label>
+<textarea id="fieldLocation" rows="2" placeholder="Village, district, location"></textarea>
+
+<div class="formgrid">
+<div><label>Latitude</label><input id="latitude" type="number" step="any" min="-90" max="90"></div>
+<div><label>Longitude</label><input id="longitude" type="number" step="any" min="-180" max="180"></div>
+</div>
+<button type="button" class="secondary" id="gpsBtn" style="margin-top:10px">📍 Get Current GPS Location</button>
+
+<label>Field Photo</label>
+<input type="file" id="fieldPhoto" accept="image/*">
+
+<label>Crop Photo</label>
+<input type="file" id="cropPhoto" accept="image/*">
+
+<div class="actions" style="margin-top:18px">
+<button type="submit" id="saveFieldBtn">Save Field</button>
+<button type="button" class="secondary" id="cancelField">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="modal" id="photoModal">
+<div class="dialog">
+<div class="dialoghead">
+<h2>Crop Growth History</h2>
+<button class="outline" id="closePhoto">✕</button>
+</div>
+<form id="photoForm">
+<label>Photo Date</label>
+<input type="date" id="photoDate" required>
+<label>Crop Photo</label>
+<input type="file" id="historyPhoto" accept="image/*" required>
+<label>Note</label>
+<input id="photoNote" placeholder="Example: 30 days growth">
+<button style="margin-top:10px" id="savePhotoBtn">Upload Photo</button>
+</form>
+<div class="gallery" id="fieldHistory" style="margin-top:15px"></div>
+</div>
+</div>
+
+<div id="notice"></div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
 
 import {
-  onAuthStateChanged,
-  signOut
+onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
-  collection,
-  doc,
-  addDoc,
-  setDoc,
-  deleteDoc,
-  onSnapshot,
-  writeBatch,
-  serverTimestamp
+collection,doc,addDoc,updateDoc,deleteDoc,
+onSnapshot,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-let currentUser = null;
-let transactions = [];
-let fields = {};
-let unsubscribeFields = null;
-let unsubscribeTransactions = null;
-let fieldsLoaded = false;
-let transactionsLoaded = false;
+import {
+getStorage,ref,uploadBytes,getDownloadURL
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 
-const $ = id => document.getElementById(id);
+const storage=getStorage(auth.app);
+const $=id=>document.getElementById(id);
+let uid="",fields=[],transactions=[],editing=null,historyField=null;
+let currentPage="dashboard",unsubHistory=null;
+let historyPhotos=[];
 
-const money = value =>
-  "₹" + Number(value || 0).toLocaleString("en-IN", {
-    maximumFractionDigits: 2
-  });
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-function today() {
-  const d = new Date();
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const today=()=>{
+const d=new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+};
 
-  return d.getFullYear() + "-" +
-    String(d.getMonth() + 1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0");
+function notify(msg){
+$("notice").textContent=msg;
+$("notice").style.display="block";
+clearTimeout(window.noticeTimer);
+window.noticeTimer=setTimeout(()=>$("notice").style.display="none",3500);
 }
 
-$("date").value = today();
-
-function fieldName(n) {
-  return fields[n] || "Khet " + n;
+function error(e){
+console.error(e);
+notify(e.message||"Something went wrong");
 }
 
-function fieldNumber(t) {
-  return String(
-    t.fieldNumber ?? t.field ?? t.fieldId ?? ""
-  );
+function userCol(name){
+return collection(db,"users",uid,name);
 }
 
-function entryType(t) {
-  return String(t.type || "").toLowerCase();
+function fieldKey(f){
+return String(f.fieldNumber??f.id);
 }
 
-function fieldIds() {
-
-  const ids = new Set(Object.keys(fields));
-
-  transactions.forEach(t => {
-    const id = fieldNumber(t);
-    if(id) ids.add(id);
-  });
-
-  return [...ids].sort((a,b) =>
-    a.localeCompare(b, undefined, {numeric:true})
-  );
+function fieldLabel(f){
+return f.name||("Khet "+fieldKey(f));
 }
 
-function updateCategories() {
-
-  const income = [
-    "Crop Sale",
-    "Wheat",
-    "Rice",
-    "Mustard",
-    "Cotton",
-    "Other Income"
-  ];
-
-  const expense = [
-    "Seeds",
-    "Fertilizer",
-    "Pesticide",
-    "Insecticide",
-    "Manure",
-    "Diesel",
-    "Labour",
-    "Electricity",
-    "Irrigation",
-    "Tractor",
-    "Other Expense"
-  ];
-
-  const list = $("entryType").value === "income"
-    ? income : expense;
-
-  $("category").replaceChildren();
-
-  list.forEach(c => {
-    $("category").add(new Option(c,c));
-  });
+function findField(key){
+return fields.find(f=>fieldKey(f)===String(key)||f.id===String(key));
 }
 
-$("entryType").addEventListener(
-  "change", updateCategories
+function nameFor(key){
+const f=findField(key);
+return f?fieldLabel(f):"Khet "+key;
+}
+
+function showPage(page){
+currentPage=page;
+document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+const titles={
+dashboard:"Dashboard",fields:"My Fields",
+transactions:"Income & Expenses",reports:"Reports",gallery:"Photo Gallery"
+};
+$("pageTitle").textContent=titles[page];
+if(page==="reports")renderReport();
+}
+
+document.querySelectorAll(".nav").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
+if(localStorage.getItem("farmTheme")==="dark")document.body.classList.add("dark");
+$("themeBtn").onclick=()=>{
+document.body.classList.toggle("dark");
+localStorage.setItem("farmTheme",document.body.classList.contains("dark")?"dark":"light");
+};
+
+$("logoutBtn").onclick=async()=>{
+try{await signOut(auth);location.replace("login.html");}
+catch(e){error(e);}
+};
+
+function totals(list){
+let income=0,expense=0;
+list.forEach(t=>{
+const a=Number(t.amount)||0;
+if(t.type==="income")income+=a;
+if(t.type==="expense")expense+=a;
+});
+return {income,expense,profit:income-expense};
+}
+
+function fieldTransactions(f){
+return transactions.filter(t=>
+String(t.fieldNumber)===fieldKey(f)||
+String(t.fieldNumber)===f.id
 );
-
-updateCategories();
-
-function calculateTotals() {
-
-  const totals = {};
-  let income = 0;
-  let expense = 0;
-
-  fieldIds().forEach(id => {
-    totals[id] = {
-      income:0,
-      expense:0
-    };
-  });
-
-  transactions.forEach(t => {
-
-    const amount = Number(t.amount) || 0;
-    const type = entryType(t);
-    const id = fieldNumber(t);
-
-    if(type === "income") {
-      income += amount;
-
-      if(totals[id])
-        totals[id].income += amount;
-    }
-
-    if(type === "expense") {
-      expense += amount;
-
-      if(totals[id])
-        totals[id].expense += amount;
-    }
-
-  });
-
-  return {totals,income,expense};
 }
 
-function renderFields(totals) {
-
-  const selected = $("fieldNumber").value;
-  const ids = fieldIds();
-
-  $("fieldNumber").replaceChildren(
-    new Option("Select Field","")
-  );
-
-  $("fieldCards").replaceChildren();
-
-  $("totalFields").textContent = ids.length;
-
-  ids.forEach(id => {
-
-    $("fieldNumber").add(
-      new Option(fieldName(id),id)
-    );
-
-    const card = document.createElement("div");
-    card.className = "field-card";
-
-    const title = document.createElement("h3");
-    title.textContent = "🌱 " + fieldName(id);
-
-    const t = totals[id] || {
-      income:0,
-      expense:0
-    };
-
-    const income = document.createElement("p");
-    income.textContent = "Income: " + money(t.income);
-
-    const expense = document.createElement("p");
-    expense.textContent = "Expense: " + money(t.expense);
-
-    const profit = document.createElement("p");
-    profit.textContent =
-      "Profit/Loss: " + money(t.income-t.expense);
-
-    const button = document.createElement("button");
-    button.textContent = "Rename Field";
-
-    button.addEventListener("click", async () => {
-
-      if(!currentUser) return;
-
-      const name = prompt(
-        "Enter new field name:",
-        fieldName(id)
-      );
-
-      if(!name || !name.trim()) return;
-
-      try {
-
-        await setDoc(
-          doc(db,"users",currentUser.uid,"fields",id),
-          {name:name.trim()},
-          {merge:true}
-        );
-
-      } catch(error) {
-        alert("Error: " + error.message);
-      }
-
-    });
-
-    card.append(
-      title,income,expense,profit,button
-    );
-
-    $("fieldCards").append(card);
-
-  });
-
-  if(ids.includes(selected)) {
-    $("fieldNumber").value = selected;
-  }
-
-  if(ids.length === 0) {
-    $("fieldCards").textContent =
-      "No fields added yet. Add your first field above.";
-  }
+function safeUrl(url){
+try{
+const u=new URL(url);
+return u.protocol==="https:"?u.href:"";
+}catch{return "";}
 }
 
-function render() {
-
-  const {totals,income,expense} = calculateTotals();
-
-  $("totalIncome").textContent = money(income);
-  $("totalExpense").textContent = money(expense);
-  $("totalProfit").textContent = money(income-expense);
-
-  renderFields(totals);
-
-  $("reportBody").replaceChildren();
-
-  fieldIds().forEach(id => {
-
-    const t = totals[id];
-    const profit = t.income-t.expense;
-
-    const row = document.createElement("tr");
-
-    const values = [
-      fieldName(id),
-      money(t.income),
-      money(t.expense),
-      money(profit)
-    ];
-
-    values.forEach((value,index) => {
-
-      const cell = document.createElement("td");
-      cell.textContent = value;
-
-      if(index === 3)
-        cell.className = profit >= 0 ? "green" : "red";
-
-      row.append(cell);
-
-    });
-
-    $("reportBody").append(row);
-
-  });
-
-  const totalRow = document.createElement("tr");
-
-  [
-    "TOTAL",
-    money(income),
-    money(expense),
-    money(income-expense)
-  ].forEach(value => {
-
-    const cell = document.createElement("th");
-    cell.textContent = value;
-    totalRow.append(cell);
-
-  });
-
-  $("reportBody").append(totalRow);
-
-  $("historyBody").replaceChildren();
-
-  const sorted = [...transactions].sort((a,b) =>
-    String(b.date || "").localeCompare(
-      String(a.date || "")
-    )
-  );
-
-  sorted.forEach(t => {
-
-    const row = document.createElement("tr");
-
-    const values = [
-      t.date || "",
-      fieldName(fieldNumber(t)),
-      entryType(t),
-      t.category || "",
-      money(t.amount),
-      t.description || ""
-    ];
-
-    values.forEach(value => {
-
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.append(cell);
-
-    });
-
-    const action = document.createElement("td");
-    action.className = "action-col";
-
-    const button = document.createElement("button");
-    button.className = "delete";
-    button.textContent = "Delete";
-
-    button.addEventListener("click", async () => {
-
-      if(!currentUser) return;
-
-      if(!confirm("Delete this entry permanently?"))
-        return;
-
-      try {
-
-        await deleteDoc(
-          doc(
-            db,"users",currentUser.uid,
-            "transactions",t.id
-          )
-        );
-
-      } catch(error) {
-        alert(error.message);
-      }
-
-    });
-
-    action.append(button);
-    row.append(action);
-    $("historyBody").append(row);
-
-  });
-
+function imageHtml(url,cls="field-photo"){
+const src=safeUrl(url);
+return src?`<img class="${cls}" src="${esc(src)}" alt="Farm photo" crossorigin="anonymous">`:"";
 }
 
-$("fieldForm").addEventListener("submit", async e => {
+function mapsUrl(f){
+if(f.latitude!==undefined&&f.latitude!==""&&f.latitude!==null&&
+f.longitude!==undefined&&f.longitude!==""&&f.longitude!==null){
+return "https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent(f.latitude+","+f.longitude);
+}
+if(f.location)return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.location);
+return "";
+}
 
-  e.preventDefault();
+function render(){
+const t=totals(transactions);
+$("totalFields").textContent=fields.length;
+$("totalIncome").textContent=money(t.income);
+$("totalExpense").textContent=money(t.expense);
+$("netProfit").textContent=money(t.profit);
+$("netProfit").className="value "+(t.profit>=0?"income":"expense");
 
-  if(!currentUser || !fieldsLoaded || !transactionsLoaded)
-    return;
+const max=Math.max(t.income,t.expense,1);
+$("incomeBar").style.width=t.income/max*100+"%";
+$("expenseBar").style.width=t.expense/max*100+"%";
 
-  const count = Number($("fieldCount").value);
+renderCharts();
+renderFields();
+renderSelects();
+renderTransactions();
+$("recentTable").innerHTML=transactionTable(transactions.slice(0,5),false);
+renderReport();
+renderGallery();
+}
 
-  if(!Number.isInteger(count) || count < 1 || count > 100)
-    return;
-
-  $("addFieldBtn").disabled = true;
-  $("fieldStatus").textContent = "Adding fields...";
-
-  try {
-
-    const ids = fieldIds();
-
-    let nextNumber = Math.max(
-      0,
-      ...ids.map(id => Number(id) || 0)
-    ) + 1;
-
-    const batch = writeBatch(db);
-
-    for(let i=0;i<count;i++) {
-
-      const id = String(nextNumber+i);
-
-      const ref = doc(
-        db,"users",currentUser.uid,"fields",id
-      );
-
-      batch.set(ref,{
-        name:"Khet " + id,
-        createdAt:serverTimestamp()
-      });
-
-    }
-
-    await batch.commit();
-
-    $("fieldCount").value = "";
-
-    $("fieldStatus").textContent =
-      count + " fields added successfully!";
-
-  } catch(error) {
-
-    $("fieldStatus").textContent =
-      "Error: " + error.message;
-
-  } finally {
-
-    $("addFieldBtn").disabled = false;
-
-  }
-
+function renderCharts(){
+const crops={};
+transactions.filter(t=>t.type==="income").forEach(t=>{
+const f=findField(t.fieldNumber);
+const name=f?.cropName||t.category||"Other";
+crops[name]=(crops[name]||0)+Number(t.amount||0);
 });
+const colors=["#16a34a","#eab308","#3b82f6","#f97316","#8b5cf6","#14b8a6"];
+const sum=Object.values(crops).reduce((a,b)=>a+b,0);
+let start=0;
+const parts=[];
+$("cropLegend").innerHTML=Object.entries(crops).map(([name,value],i)=>{
+const end=start+(sum?value/sum*100:0);
+parts.push(`${colors[i%colors.length]} ${start}% ${end}%`);
+start=end;
+return `<p style="margin:8px 0"><span style="color:${colors[i%colors.length]}">●</span> ${esc(name)} — ${money(value)}</p>`;
+}).join("")||"<small>No income data yet</small>";
+$("cropPie").style.background=sum?"conic-gradient("+parts.join(",")+")":"var(--border)";
 
-$("entryForm").addEventListener("submit", async e => {
-
-  e.preventDefault();
-
-  if(!currentUser) return;
-
-  const amount = Number($("amount").value);
-  const selectedField = $("fieldNumber").value;
-
-  if(!selectedField || !Number.isFinite(amount) || amount <= 0)
-    return;
-
-  $("saveBtn").disabled = true;
-  $("status").textContent = "Saving...";
-
-  try {
-
-    await addDoc(
-      collection(db,"users",currentUser.uid,"transactions"),
-      {
-        fieldNumber: /^\d+$/.test(selectedField)
-          ? Number(selectedField)
-          : selectedField,
-        type:$("entryType").value,
-        category:$("category").value,
-        amount:amount,
-        date:$("date").value,
-        description:$("description").value.trim(),
-        createdAt:serverTimestamp()
-      }
-    );
-
-    $("amount").value = "";
-    $("description").value = "";
-
-    $("status").textContent =
-      "Entry saved successfully!";
-
-  } catch(error) {
-
-    $("status").textContent =
-      "Error: " + error.message;
-
-  } finally {
-
-    $("saveBtn").disabled = false;
-
-  }
-
+const expenses={};
+transactions.filter(t=>t.type==="expense").forEach(t=>{
+const c=t.category||"Other";
+expenses[c]=(expenses[c]||0)+Number(t.amount||0);
 });
+$("expenseBreakdown").innerHTML=Object.entries(expenses).map(([c,a])=>
+`<p>${esc(c)} — ${money(a)}</p>`).join("")||"<small>No expenses yet</small>";
+}
 
-$("pdfBtn").addEventListener("click", () => {
+function renderFields(){
+$("fieldCards").innerHTML=fields.map(f=>{
+const t=totals(fieldTransactions(f));
+const map=mapsUrl(f);
+return `<div class="card">
+${imageHtml(f.fieldPhotoUrl)||'<div class="placeholder">🌾</div>'}
+<h3>${esc(fieldLabel(f))}</h3>
+<p>🌱 ${esc(f.cropName||"Crop not added")}</p>
+<p style="margin:8px 0">📍 ${esc(f.location||"Location not added")}</p>
+${map?`<a href="${esc(map)}" target="_blank" rel="noopener">Open Google Maps</a>`:""}
+${f.cropPhotoUrl?imageHtml(f.cropPhotoUrl):""}
+<p class="income">Income: ${money(t.income)}</p>
+<p class="expense">Expense: ${money(t.expense)}</p>
+<p>Profit: ${money(t.profit)}</p>
+<div class="actions" style="margin-top:12px">
+<button data-edit="${esc(f.id)}">Edit</button>
+<button class="secondary" data-history="${esc(f.id)}">📷 Photos</button>
+</div>
+</div>`;
+}).join("")||"<div class='panel'>No fields yet. Click Add New Field.</div>";
 
-  $("reportDate").textContent =
-    "Report Date: " +
-    new Date().toLocaleDateString("en-IN");
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openField(b.dataset.edit));
+document.querySelectorAll("[data-history]").forEach(b=>b.onclick=()=>openHistory(b.dataset.history));
+}
 
-  $("reportUser").textContent =
-    "Account: " + (currentUser?.email || "");
-
-  window.print();
-
+function renderSelects(){
+const options=fields.map(f=>`<option value="${esc(fieldKey(f))}">${esc(fieldLabel(f))}</option>`).join("");
+["txField","filterField","reportField"].forEach(id=>{
+const old=$(id).value;
+$(id).innerHTML=(id==="txField"?'<option value="">Select field</option>':'<option value="">All Fields</option>')+options;
+if([...$(id).options].some(o=>o.value===old))$(id).value=old;
 });
+}
 
-$("logoutBtn").addEventListener("click", async () => {
+function categories(){
+const list=$("txType").value==="income"?
+["Crop Sale","Government Subsidy","Rent","Other Income"]:
+["Fertilizer","Pesticide","Manure","Seeds","Diesel","Labour","Water","Electricity","Tractor","Other Expense"];
+$("txCategory").innerHTML=list.map(c=>`<option>${esc(c)}</option>`).join("");
+}
+$("txType").onchange=categories;
+categories();
+$("txDate").value=today();
 
-  try {
+function transactionTable(list,allowDelete){
+if(!list.length)return "<p class='muted'>No transactions found.</p>";
+return `<table><thead><tr><th>Date</th><th>Field</th><th>Category</th><th>Type</th><th>Amount</th>${allowDelete?"<th>Action</th>":""}</tr></thead><tbody>`+
+list.map(t=>`<tr>
+<td>${esc(t.date)}</td><td>${esc(nameFor(t.fieldNumber))}</td>
+<td>${esc(t.category)}<br><small>${esc(t.description||"")}</small></td>
+<td>${esc(t.type)}</td>
+<td class="${t.type==="income"?"income":"expense"}">${money(t.amount)}</td>
+${allowDelete?`<td><button class="danger" data-delete="${esc(t.id)}">Delete</button></td>`:""}
+</tr>`).join("")+"</tbody></table>";
+}
 
-    await signOut(auth);
-    window.location.href = "login.html";
-
-  } catch(error) {
-    alert(error.message);
-  }
-
+function renderTransactions(){
+const q=$("searchTx").value.toLowerCase();
+const f=$("filterField").value;
+const type=$("filterType").value;
+const list=transactions.filter(t=>
+(!f||String(t.fieldNumber)===f)&&(!type||t.type===type)&&
+[nameFor(t.fieldNumber),t.category,t.description,t.date].join(" ").toLowerCase().includes(q));
+$("txTable").innerHTML=transactionTable(list,true);
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{
+if(!confirm("Delete this transaction?"))return;
+try{await deleteDoc(doc(db,"users",uid,"transactions",b.dataset.delete));notify("Deleted");}
+catch(e){error(e);}
 });
+}
 
-onAuthStateChanged(auth, user => {
+$("searchTx").oninput=renderTransactions;
+$("filterField").onchange=renderTransactions;
+$("filterType").onchange=renderTransactions;
 
-  if(unsubscribeFields) unsubscribeFields();
-  if(unsubscribeTransactions) unsubscribeTransactions();
-
-  if(!user) {
-    window.location.replace("login.html");
-    return;
-  }
-
-  currentUser = user;
-  fields = {};
-  transactions = [];
-  fieldsLoaded = false;
-  transactionsLoaded = false;
-
-  $("userEmail").textContent = user.email || "";
-
-  unsubscribeFields = onSnapshot(
-
-    collection(db,"users",user.uid,"fields"),
-
-    snapshot => {
-
-      fields = {};
-
-      snapshot.forEach(item => {
-
-        const data = item.data();
-
-        fields[item.id] =
-          data.name || "Khet " + item.id;
-
-      });
-
-      fieldsLoaded = true;
-      render();
-
-    },
-
-    error => {
-
-      $("fieldStatus").textContent =
-        "Database error: " + error.message;
-
-    }
-
-  );
-
-  unsubscribeTransactions = onSnapshot(
-
-    collection(db,"users",user.uid,"transactions"),
-
-    snapshot => {
-
-      transactions = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-
-      transactionsLoaded = true;
-      render();
-
-    },
-
-    error => {
-
-      $("status").textContent =
-        "Database error: " + error.message;
-
-    }
-
-  );
-
+$("transactionForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+await addDoc(userCol("transactions"),{
+fieldNumber:$("txField").value,
+type:$("txType").value,
+category:$("txCategory").value,
+amount:Number($("txAmount").value),
+date:$("txDate").value,
+description:$("txDesc").value,
+createdAt:serverTimestamp()
 });
+$("txAmount").value="";
+$("txDesc").value="";
+notify("Transaction saved");
+}catch(e){error(e);}
+};
 
+function openField(id=null){
+editing=id;
+const f=id?fields.find(x=>x.id===id):null;
+$("fieldForm").reset();
+$("fieldModalTitle").textContent=f?"Edit Field":"Add New Field";
+$("fieldName").value=f?fieldLabel(f):"";
+$("cropName").value=f?.cropName||"";
+$("fieldLocation").value=f?.location||"";
+$("latitude").value=f?.latitude??"";
+$("longitude").value=f?.longitude??"";
+$("fieldModal").classList.add("open");
+}
+
+$("addFieldBtn").onclick=()=>openField();
+$("closeField").onclick=$("cancelField").onclick=()=>$("fieldModal").classList.remove("open");
+
+$("gpsBtn").onclick=()=>{
+if(!navigator.geolocation){notify("GPS not supported");return;}
+$("gpsBtn").textContent="Getting location...";
+navigator.geolocation.getCurrentPosition(p=>{
+$("latitude").value=p.coords.latitude.toFixed(6);
+$("longitude").value=p.coords.longitude.toFixed(6);
+$("gpsBtn").textContent="📍 Get Current GPS Location";
+notify("Location captured. Save field to keep it.");
+},()=>{
+$("gpsBtn").textContent="📍 Get Current GPS Location";
+notify("Location permission denied or GPS unavailable");
+},{enableHighAccuracy:true,timeout:15000});
+};
+
+async function uploadPhoto(file,folder){
+if(!file)return "";
+if(!file.type.startsWith("image/"))throw new Error("Select an image");
+if(file.size>10*1024*1024)throw new Error("Photo must be under 10 MB");
+const path=`users/${uid}/${folder}/${Date.now()}_${Math.random().toString(36).slice(2)}`;
+const r=ref(storage,path);
+await uploadBytes(r,file,{contentType:file.type});
+return await getDownloadURL(r);
+}
+
+$("fieldForm").onsubmit=async e=>{
+e.preventDefault();
+$("saveFieldBtn").disabled=true;
+$("saveFieldBtn").textContent="Saving...";
+try{
+const old=fields.find(f=>f.id===editing);
+const data={
+name:$("fieldName").value.trim(),
+cropName:$("cropName").value.trim(),
+location:$("fieldLocation").value.trim(),
+latitude:$("latitude").value,
+longitude:$("longitude").value
+};
+if(!data.name)throw new Error("Enter field name");
+if($("fieldPhoto").files[0]){
+data.fieldPhotoUrl=await uploadPhoto($("fieldPhoto").files[0],"field-photos");
+}
+if($("cropPhoto").files[0]){
+data.cropPhotoUrl=await uploadPhoto($("cropPhoto").files[0],"crop-photos");
+}
+if(old){
+await updateDoc(doc(db,"users",uid,"fields",old.id),data);
+}else{
+await addDoc(userCol("fields"),{...data,createdAt:serverTimestamp()});
+}
+$("fieldModal").classList.remove("open");
+notify("Field saved successfully");
+}catch(e){error(e);}
+finally{
+$("saveFieldBtn").disabled=false;
+$("saveFieldBtn").textContent="Save Field";
+}
+};
+
+function openHistory(id){
+historyField=id;
+const f=fields.find(x=>x.id===id);
+if(!f)return;
+$("photoModal").classList.add("open");
+$("photoForm").reset();
+$("photoDate").value=today();
+$("fieldHistory").innerHTML="Loading...";
+if(unsubHistory)unsubHistory();
+unsubHistory=onSnapshot(collection(db,"users",uid,"fields",id,"photos"),snap=>{
+historyPhotos=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+$("fieldHistory").innerHTML=historyPhotos.map(p=>
+`<div>${imageHtml(p.url,"field-photo")}<b>${esc(p.date)}</b><p>${esc(p.note)}</p></div>`
+).join("")||"<small>No photos yet.</small>";
+},error);
+}
+
+$("closePhoto").onclick=()=>{
+$("photoModal").classList.remove("open");
+if(unsubHistory)unsubHistory();
+unsubHistory=null;
+};
+
+$("photoForm").onsubmit=async e=>{
+e.preventDefault();
+$("savePhotoBtn").disabled=true;
+try{
+const url=await uploadPhoto($("historyPhoto").files[0],"growth-photos");
+await addDoc(collection(db,"users",uid,"fields",historyField,"photos"),{
+url,date:$("photoDate").value,note:$("photoNote").value,createdAt:serverTimestamp()
+});
+$("photoForm").reset();
+$("photoDate").value=today();
+notify("Photo saved");
+}catch(e){error(e);}
+finally{$("savePhotoBtn").disabled=false;}
+};
+
+function renderGallery(){
+$("allPhotos").innerHTML=fields.map(f=>{
+const a=f.fieldPhotoUrl?`<div>${imageHtml(f.fieldPhotoUrl,"field-photo")}<b>${esc(fieldLabel(f))}</b><p>Field photo</p></div>`:"";
+const b=f.cropPhotoUrl?`<div>${imageHtml(f.cropPhotoUrl,"field-photo")}<b>${esc(fieldLabel(f))}</b><p>${esc(f.cropName||"Crop photo")}</p></div>`:"";
+return a+b;
+}).join("")||"<small>No photos uploaded yet. Open My Fields to view growth history.</small>";
+}
+
+function renderReport(){
+const key=$("reportField").value;
+const selected=key?fields.filter(f=>fieldKey(f)===key):fields;
+const list=key?transactions.filter(t=>String(t.fieldNumber)===key):transactions;
+const t=totals(list);
+$("reportContent").innerHTML=`
+<h2>My Farm Hisab — Farm Report</h2>
+<p>Generated: ${today()}</p>
+<p>Account: ${esc(auth.currentUser?.email||"")}</p>
+<div class="cards" style="margin-top:15px">
+<div class="card">Income<div class="value income">${money(t.income)}</div></div>
+<div class="card">Expenses<div class="value expense">${money(t.expense)}</div></div>
+<div class="card">Profit<div class="value">${money(t.profit)}</div></div>
+</div>
+${selected.map(f=>{
+const ft=totals(fieldTransactions(f));
+const map=mapsUrl(f);
+return `<div class="panel">
+<h3>${esc(fieldLabel(f))}</h3>
+<p>Crop: ${esc(f.cropName||"-")}</p>
+<p>Location: ${esc(f.location||"-")}</p>
+<p>GPS: ${esc(f.latitude??"-")}, ${esc(f.longitude??"-")}</p>
+${map?`<p><a href="${esc(map)}">Google Maps</a></p>`:""}
+${imageHtml(f.fieldPhotoUrl)}
+${imageHtml(f.cropPhotoUrl)}
+<p>Income: ${money(ft.income)}</p>
+<p>Expense: ${money(ft.expense)}</p>
+<p>Profit: ${money(ft.profit)}</p>
+</div>`;
+}).join("")}
+<h2>Transaction Details</h2>
+<div class="tablewrap">${transactionTable(list,false)}</div>`;
+}
+
+$("reportField").onchange=renderReport;
+$("printBtn").onclick=()=>{
+renderReport();
+$("reports").classList.add("printing");
+window.print();
+};
+window.addEventListener("afterprint",()=>$("reports").classList.remove("printing"));
+
+onAuthStateChanged(auth,user=>{
+if(!user){location.replace("login.html");return;}
+uid=user.uid;
+$("userEmail").textContent=user.email||"Farm Account";
+let loadedFields=false,loadedTx=false;
+function ready(){
+if(loadedFields&&loadedTx)$("loading").style.display="none";
+}
+onSnapshot(userCol("fields"),snap=>{
+fields=snap.docs.map(d=>({id:d.id,...d.data()}));
+fields.sort((a,b)=>fieldLabel(a).localeCompare(fieldLabel(b),undefined,{numeric:true}));
+loadedFields=true;
+render();ready();
+},e=>{$("loading").style.display="none";error(e);});
+
+onSnapshot(userCol("transactions"),snap=>{
+transactions=snap.docs.map(d=>({id:d.id,...d.data()}));
+transactions.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+loadedTx=true;
+render();ready();
+},e=>{$("loading").style.display="none";error(e);});
+});
 </script>
-
 </body>
 </html>
