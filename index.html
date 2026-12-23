@@ -4,14 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Farm Hisab | Farm Management</title>
+<title>My Farm Hisab</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
 --bg:#f1f5f2;--card:#fff;--text:#193428;
 --muted:#64748b;--green:#166534;--border:#dce5de;
---side:#123c28;--red:#dc2626;--input:#fff
+--side:#123c28;--input:#fff
 }
 body.dark{
 --bg:#111c17;--card:#1c2b23;--text:#ecfdf5;
@@ -19,35 +19,36 @@ body.dark{
 }
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:white}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--green);color:white}
 button:hover{opacity:.88}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#64748b}
 .danger{background:#dc2626}
 .outline{background:transparent;border:1px solid var(--border);color:var(--text)}
-.sidebar{width:235px;position:fixed;inset:0 auto 0 0;background:var(--side);color:white;padding:22px;overflow:auto}
+.sidebar{width:235px;position:fixed;inset:0 auto 0 0;background:var(--side);color:white;padding:20px;overflow:auto}
 .brand{font-size:23px;font-weight:bold;margin-bottom:8px}
-.sub{font-size:13px;color:#bbd7c5;margin-bottom:28px}
+.sub{font-size:13px;color:#bbd7c5;margin-bottom:25px}
 .nav{display:block;width:100%;text-align:left;background:transparent;color:white;margin:5px 0;padding:13px}
 .nav.active,.nav:hover{background:#25633e}
 .main{margin-left:235px;padding:25px;max-width:1600px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-h1{font-size:28px}h2{font-size:21px;margin-bottom:15px}
+h1{font-size:29px}
+h2{font-size:21px;margin-bottom:15px}
 h3{margin-bottom:8px}
 small,.muted{color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:22px}
-.card,.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 2px 8px #00000008}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.card,.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
 .panel{margin-bottom:18px}
 .value{font-size:25px;font-weight:bold;margin-top:10px}
 .income{color:#16a34a}.expense{color:#dc2626}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
-.field-photo{width:100%;height:175px;object-fit:cover;border-radius:9px;margin-bottom:10px}
+.field-photo{width:100%;height:180px;object-fit:cover;border-radius:9px;margin-bottom:10px}
 .placeholder{height:130px;display:grid;place-items:center;background:var(--bg);border-radius:9px;font-size:40px;margin-bottom:10px}
 label{display:block;font-size:14px;font-weight:bold;margin:12px 0 5px}
 input,select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--input);color:var(--text)}
 textarea{resize:vertical}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .section{display:none}.section.active{display:block}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--border)}
@@ -56,16 +57,16 @@ th{color:var(--muted)}
 a{color:#16a34a}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
-.dialog{background:var(--card);border-radius:15px;padding:22px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.dialog{background:var(--card);border-radius:15px;padding:22px;width:100%;max-width:650px;max-height:92vh;overflow:auto}
 .dialoghead{display:flex;justify-content:space-between;align-items:center}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:8px}
 .bar{height:15px;background:var(--border);border-radius:20px;overflow:hidden;margin:8px 0 15px}
 .bar div{height:100%;border-radius:20px}
 .pie{width:150px;height:150px;border-radius:50%;margin:15px auto}
 #notice{position:fixed;bottom:20px;right:20px;background:#163c29;color:white;padding:14px;border-radius:10px;z-index:50;display:none;max-width:90%}
 #loading{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center}
-.mobile{display:none}
+#map{height:300px;width:100%;border-radius:10px;margin:12px 0}
 @media(max-width:800px){
 .sidebar{position:static;width:100%;padding:12px}
 .brand{font-size:20px}.sub{margin-bottom:8px}
@@ -78,10 +79,9 @@ h1{font-size:23px}
 .sidebar,header,.no-print,.modal,#notice,button{display:none!important}
 .main{margin:0;padding:0}
 body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
-.panel,.card{box-shadow:none;break-inside:avoid}
+.panel,.card{break-inside:avoid}
 .section{display:none!important}
 .section.printing{display:block!important}
-.field-photo,.gallery img{print-color-adjust:exact}
 }
 </style>
 </head>
@@ -93,23 +93,21 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <div class="brand">🌾 My Farm Hisab</div>
 <div class="sub">Farm Management System</div>
 <nav>
-<button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+<button class="nav active" data-page="dashboard">🏠 Home</button>
 <button class="nav" data-page="fields">🌱 My Fields</button>
 <button class="nav" data-page="transactions">💰 Income & Expenses</button>
 <button class="nav" data-page="reports">📊 Reports</button>
 <button class="nav" data-page="gallery">📷 Photo Gallery</button>
+<button class="nav" data-page="profile">👤 User Profile</button>
+<button class="nav" data-page="settings">⚙️ Settings</button>
 </nav>
 </aside>
 
 <main class="main">
 <header>
 <div>
-<h1 id="pageTitle">Dashboard</h1>
+<h1 id="pageTitle">Welcome Farmer 🌾</h1>
 <small id="userEmail"></small>
-</div>
-<div class="actions">
-<button class="outline" id="themeBtn">🌙 Theme</button>
-<button class="danger" id="logoutBtn">Logout</button>
 </div>
 </header>
 
@@ -165,8 +163,8 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <div><label>Date</label><input type="date" id="txDate" required></div>
 </div>
 <label>Description</label>
-<textarea id="txDesc" rows="2" placeholder="Details"></textarea>
-<button style="margin-top:12px" type="submit">Save Transaction</button>
+<textarea id="txDesc" rows="2"></textarea>
+<button style="margin-top:12px">Save Transaction</button>
 </form>
 </div>
 
@@ -197,8 +195,47 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 
 <section class="section" id="gallery">
 <div class="panel">
-<h2>Field & Crop Photo Gallery</h2>
+<h2>Field Photo Gallery</h2>
 <div id="allPhotos" class="gallery"></div>
+</div>
+</section>
+
+<section class="section" id="profile">
+<div class="panel">
+<h2>👤 User Profile</h2>
+<form id="profileForm">
+<label>Full Name</label>
+<input id="profileName" required placeholder="Enter your name">
+
+<label>Mobile Number</label>
+<input id="profilePhone" type="tel" placeholder="Enter mobile number">
+
+<label>Email Address</label>
+<input id="profileEmail" type="email" readonly>
+
+<label>Village / Address</label>
+<textarea id="profileAddress" rows="2"></textarea>
+
+<label>Total Fields</label>
+<input id="profileCount" readonly>
+
+<p class="muted" style="margin:10px 0">
+To change the total, add fields or edit existing fields in My Fields.
+</p>
+
+<button type="submit">Save Personal Details</button>
+<button type="button" class="secondary" id="manageFields">Manage Fields</button>
+</form>
+</div>
+</section>
+
+<section class="section" id="settings">
+<div class="panel">
+<h2>⚙️ Settings</h2>
+<div class="actions">
+<button id="themeBtn">🌙 Change Theme</button>
+<button class="danger" id="logoutBtn">Logout</button>
+</div>
 </div>
 </section>
 </main>
@@ -209,52 +246,59 @@ body,body.dark{--bg:white;--card:white;--text:black;--muted:#444;--border:#bbb}
 <h2 id="fieldModalTitle">Add Field</h2>
 <button class="outline" id="closeField">✕</button>
 </div>
+
 <form id="fieldForm">
 <label>Field Name / Number</label>
 <input id="fieldName" required placeholder="Example: Khet 1">
 
-<label>Crop Name</label>
-<input id="cropName" placeholder="Example: Wheat, Mustard">
+<label>Select Crop</label>
+<select id="cropName" required>
+<option value="">Select Crop</option>
+<option>Wheat (Gehu)</option>
+<option>Rice (Dhan)</option>
+<option>Mustard (Sarson)</option>
+<option>Cotton (Kapas)</option>
+<option>Bajra</option>
+<option>Maize (Makka)</option>
+<option>Gram (Chana)</option>
+<option>Barley (Jau)</option>
+<option>Sugarcane (Ganna)</option>
+<option>Moong</option>
+<option>Guar</option>
+<option>Vegetables</option>
+<option>Fodder (Chara)</option>
+<option>Other</option>
+</select>
 
-<label>Field Location / Address</label>
-<textarea id="fieldLocation" rows="2" placeholder="Village, district, location"></textarea>
-
-<div class="formgrid">
-<div><label>Latitude</label><input id="latitude" type="number" step="any" min="-90" max="90"></div>
-<div><label>Longitude</label><input id="longitude" type="number" step="any" min="-180" max="180"></div>
+<div id="otherCropBox" style="display:none">
+<label>Other Crop Name</label>
+<input id="otherCrop" placeholder="Enter crop name">
 </div>
-<button type="button" class="secondary" id="gpsBtn" style="margin-top:10px">📍 Get Current GPS Location</button>
+
+<label>Field Location</label>
+<input id="fieldLocation" placeholder="Village or location name">
+
+<div class="actions" style="margin-top:12px">
+<button type="button" id="mapBtn">🗺️ Select on Google Maps</button>
+<button type="button" class="secondary" id="gpsBtn">📍 Current GPS</button>
+</div>
+
+<p id="locationStatus" class="muted" style="margin-top:8px">No location selected</p>
+<a id="mapLink" target="_blank" rel="noopener" style="display:none">Open saved location</a>
+
+<div id="mapArea" style="display:none">
+<div id="map"></div>
+<p class="muted">Map par khet ki jagah par click karo.</p>
+</div>
 
 <label>Field Photo</label>
 <input type="file" id="fieldPhoto" accept="image/*">
-
-<label>Crop Photo</label>
-<input type="file" id="cropPhoto" accept="image/*">
 
 <div class="actions" style="margin-top:18px">
 <button type="submit" id="saveFieldBtn">Save Field</button>
 <button type="button" class="secondary" id="cancelField">Cancel</button>
 </div>
 </form>
-</div>
-</div>
-
-<div class="modal" id="photoModal">
-<div class="dialog">
-<div class="dialoghead">
-<h2>Crop Growth History</h2>
-<button class="outline" id="closePhoto">✕</button>
-</div>
-<form id="photoForm">
-<label>Photo Date</label>
-<input type="date" id="photoDate" required>
-<label>Crop Photo</label>
-<input type="file" id="historyPhoto" accept="image/*" required>
-<label>Note</label>
-<input id="photoNote" placeholder="Example: 30 days growth">
-<button style="margin-top:10px" id="savePhotoBtn">Upload Photo</button>
-</form>
-<div class="gallery" id="fieldHistory" style="margin-top:15px"></div>
 </div>
 </div>
 
@@ -269,24 +313,30 @@ onAuthStateChanged,signOut
 
 import {
 collection,doc,addDoc,updateDoc,deleteDoc,
-onSnapshot,serverTimestamp
+setDoc,onSnapshot,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 import {
 getStorage,ref,uploadBytes,getDownloadURL
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 
+// Paste your Google Maps JavaScript API key below.
+const GOOGLE_MAPS_API_KEY = "PASTE_API_KEY_HERE";
+
 const storage=getStorage(auth.app);
 const $=id=>document.getElementById(id);
-let uid="",fields=[],transactions=[],editing=null,historyField=null;
-let currentPage="dashboard",unsubHistory=null;
-let historyPhotos=[];
+
+let uid="",fields=[],transactions=[],profile={};
+let editing=null,selectedLat=null,selectedLng=null;
+let map=null,marker=null,mapsLoading=null;
+let currentPage="dashboard";
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+
 const today=()=>{
 const d=new Date();
 return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -296,7 +346,7 @@ function notify(msg){
 $("notice").textContent=msg;
 $("notice").style.display="block";
 clearTimeout(window.noticeTimer);
-window.noticeTimer=setTimeout(()=>$("notice").style.display="none",3500);
+window.noticeTimer=setTimeout(()=>$("notice").style.display="none",4000);
 }
 
 function error(e){
@@ -325,32 +375,11 @@ const f=findField(key);
 return f?fieldLabel(f):"Khet "+key;
 }
 
-function showPage(page){
-currentPage=page;
-document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
-document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-const titles={
-dashboard:"Dashboard",fields:"My Fields",
-transactions:"Income & Expenses",reports:"Reports",gallery:"Photo Gallery"
-};
-$("pageTitle").textContent=titles[page];
-if(page==="reports")renderReport();
+function fieldTransactions(f){
+return transactions.filter(t=>
+String(t.fieldNumber)===fieldKey(f)||String(t.fieldNumber)===f.id
+);
 }
-
-document.querySelectorAll(".nav").forEach(b=>{
-b.onclick=()=>showPage(b.dataset.page);
-});
-
-if(localStorage.getItem("farmTheme")==="dark")document.body.classList.add("dark");
-$("themeBtn").onclick=()=>{
-document.body.classList.toggle("dark");
-localStorage.setItem("farmTheme",document.body.classList.contains("dark")?"dark":"light");
-};
-
-$("logoutBtn").onclick=async()=>{
-try{await signOut(auth);location.replace("login.html");}
-catch(e){error(e);}
-};
 
 function totals(list){
 let income=0,expense=0;
@@ -362,12 +391,39 @@ if(t.type==="expense")expense+=a;
 return {income,expense,profit:income-expense};
 }
 
-function fieldTransactions(f){
-return transactions.filter(t=>
-String(t.fieldNumber)===fieldKey(f)||
-String(t.fieldNumber)===f.id
-);
+function showPage(page){
+currentPage=page;
+document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+const titles={
+dashboard:"Welcome Farmer 🌾",
+fields:"My Fields",
+transactions:"Income & Expenses",
+reports:"Reports",
+gallery:"Photo Gallery",
+profile:"User Profile",
+settings:"Settings"
+};
+$("pageTitle").textContent=page==="dashboard"?
+"Welcome "+(profile.name||"Farmer")+" 🌾":titles[page];
+if(page==="reports")renderReport();
 }
+
+document.querySelectorAll(".nav").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
+if(localStorage.getItem("farmTheme")==="dark")document.body.classList.add("dark");
+
+$("themeBtn").onclick=()=>{
+document.body.classList.toggle("dark");
+localStorage.setItem("farmTheme",document.body.classList.contains("dark")?"dark":"light");
+};
+
+$("logoutBtn").onclick=async()=>{
+try{await signOut(auth);location.replace("login.html");}
+catch(e){error(e);}
+};
 
 function safeUrl(url){
 try{
@@ -376,24 +432,23 @@ return u.protocol==="https:"?u.href:"";
 }catch{return "";}
 }
 
-function imageHtml(url,cls="field-photo"){
+function imageHtml(url){
 const src=safeUrl(url);
-return src?`<img class="${cls}" src="${esc(src)}" alt="Farm photo" crossorigin="anonymous">`:"";
+return src?`<img class="field-photo" src="${esc(src)}" alt="Field photo">`:"";
 }
 
 function mapsUrl(f){
-if(f.latitude!==undefined&&f.latitude!==""&&f.latitude!==null&&
-f.longitude!==undefined&&f.longitude!==""&&f.longitude!==null){
-return "https://www.google.com/maps/search/?api=1&query="+
-encodeURIComponent(f.latitude+","+f.longitude);
+if(f.latitude!==undefined&&f.latitude!==null&&f.latitude!==""&&
+f.longitude!==undefined&&f.longitude!==null&&f.longitude!==""){
+return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.latitude+","+f.longitude);
 }
-if(f.location)return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.location);
-return "";
+return f.location?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.location):"";
 }
 
 function render(){
 const t=totals(transactions);
 $("totalFields").textContent=fields.length;
+$("profileCount").value=fields.length;
 $("totalIncome").textContent=money(t.income);
 $("totalExpense").textContent=money(t.expense);
 $("netProfit").textContent=money(t.profit);
@@ -443,26 +498,23 @@ $("expenseBreakdown").innerHTML=Object.entries(expenses).map(([c,a])=>
 function renderFields(){
 $("fieldCards").innerHTML=fields.map(f=>{
 const t=totals(fieldTransactions(f));
-const map=mapsUrl(f);
+const mapUrl=mapsUrl(f);
 return `<div class="card">
 ${imageHtml(f.fieldPhotoUrl)||'<div class="placeholder">🌾</div>'}
 <h3>${esc(fieldLabel(f))}</h3>
-<p>🌱 ${esc(f.cropName||"Crop not added")}</p>
-<p style="margin:8px 0">📍 ${esc(f.location||"Location not added")}</p>
-${map?`<a href="${esc(map)}" target="_blank" rel="noopener">Open Google Maps</a>`:""}
-${f.cropPhotoUrl?imageHtml(f.cropPhotoUrl):""}
+<p>🌱 ${esc(f.cropName||"Crop not selected")}</p>
+<p style="margin:8px 0">📍 ${esc(f.location||"Location saved on map")}</p>
+${mapUrl?`<p><a href="${esc(mapUrl)}" target="_blank" rel="noopener">Open Google Maps</a></p>`:""}
 <p class="income">Income: ${money(t.income)}</p>
 <p class="expense">Expense: ${money(t.expense)}</p>
 <p>Profit: ${money(t.profit)}</p>
-<div class="actions" style="margin-top:12px">
-<button data-edit="${esc(f.id)}">Edit</button>
-<button class="secondary" data-history="${esc(f.id)}">📷 Photos</button>
-</div>
+<button style="margin-top:12px" data-edit="${esc(f.id)}">Edit Field</button>
 </div>`;
 }).join("")||"<div class='panel'>No fields yet. Click Add New Field.</div>";
 
-document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openField(b.dataset.edit));
-document.querySelectorAll("[data-history]").forEach(b=>b.onclick=()=>openHistory(b.dataset.history));
+document.querySelectorAll("[data-edit]").forEach(b=>{
+b.onclick=()=>openField(b.dataset.edit);
+});
 }
 
 function renderSelects(){
@@ -480,6 +532,7 @@ const list=$("txType").value==="income"?
 ["Fertilizer","Pesticide","Manure","Seeds","Diesel","Labour","Water","Electricity","Tractor","Other Expense"];
 $("txCategory").innerHTML=list.map(c=>`<option>${esc(c)}</option>`).join("");
 }
+
 $("txType").onchange=categories;
 categories();
 $("txDate").value=today();
@@ -504,10 +557,13 @@ const list=transactions.filter(t=>
 (!f||String(t.fieldNumber)===f)&&(!type||t.type===type)&&
 [nameFor(t.fieldNumber),t.category,t.description,t.date].join(" ").toLowerCase().includes(q));
 $("txTable").innerHTML=transactionTable(list,true);
+
 document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{
 if(!confirm("Delete this transaction?"))return;
-try{await deleteDoc(doc(db,"users",uid,"transactions",b.dataset.delete));notify("Deleted");}
-catch(e){error(e);}
+try{
+await deleteDoc(doc(db,"users",uid,"transactions",b.dataset.delete));
+notify("Deleted");
+}catch(e){error(e);}
 });
 }
 
@@ -533,41 +589,171 @@ notify("Transaction saved");
 }catch(e){error(e);}
 };
 
+// USER PROFILE
+
+function fillProfile(){
+$("profileName").value=profile.name||auth.currentUser?.displayName||"";
+$("profilePhone").value=profile.phone||"";
+$("profileEmail").value=auth.currentUser?.email||"";
+$("profileAddress").value=profile.address||"";
+$("profileCount").value=fields.length;
+$("userEmail").textContent=auth.currentUser?.email||"";
+showPage(currentPage);
+}
+
+$("profileForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+await setDoc(doc(db,"users",uid),{
+name:$("profileName").value.trim(),
+phone:$("profilePhone").value.trim(),
+address:$("profileAddress").value.trim(),
+email:auth.currentUser?.email||""
+},{merge:true});
+notify("Profile updated");
+}catch(e){error(e);}
+};
+
+$("manageFields").onclick=()=>showPage("fields");
+
+// FIELD AND CROP
+
+const cropOptions=[...$("cropName").options].map(o=>o.value);
+
+$("cropName").onchange=()=>{
+const other=$("cropName").value==="Other";
+$("otherCropBox").style.display=other?"block":"none";
+$("otherCrop").required=other;
+};
+
+function updateLocationStatus(){
+const valid=selectedLat!==null&&selectedLng!==null;
+$("locationStatus").textContent=valid?
+"✓ Location selected on map":"No map location selected";
+$("mapLink").style.display=valid?"inline":"none";
+if(valid)$("mapLink").href=mapsUrl({latitude:selectedLat,longitude:selectedLng});
+}
+
 function openField(id=null){
 editing=id;
 const f=id?fields.find(x=>x.id===id):null;
 $("fieldForm").reset();
 $("fieldModalTitle").textContent=f?"Edit Field":"Add New Field";
 $("fieldName").value=f?fieldLabel(f):"";
-$("cropName").value=f?.cropName||"";
 $("fieldLocation").value=f?.location||"";
-$("latitude").value=f?.latitude??"";
-$("longitude").value=f?.longitude??"";
+
+const crop=f?.cropName||"";
+if(cropOptions.includes(crop)){
+$("cropName").value=crop;
+}else if(crop){
+$("cropName").value="Other";
+$("otherCrop").value=crop;
+}
+$("cropName").onchange();
+
+selectedLat=f?.latitude!==undefined&&f?.latitude!==null&&f?.latitude!==""?Number(f.latitude):null;
+selectedLng=f?.longitude!==undefined&&f?.longitude!==null&&f?.longitude!==""?Number(f.longitude):null;
+
+updateLocationStatus();
+$("mapArea").style.display="none";
 $("fieldModal").classList.add("open");
 }
 
 $("addFieldBtn").onclick=()=>openField();
 $("closeField").onclick=$("cancelField").onclick=()=>$("fieldModal").classList.remove("open");
 
+// GOOGLE MAPS
+
+function loadGoogleMaps(){
+if(window.google?.maps)return Promise.resolve();
+if(mapsLoading)return mapsLoading;
+
+mapsLoading=new Promise((resolve,reject)=>{
+window.farmMapsReady=()=>resolve();
+const script=document.createElement("script");
+script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(GOOGLE_MAPS_API_KEY)+"&callback=farmMapsReady";
+script.async=true;
+script.onerror=()=>{
+mapsLoading=null;
+reject(new Error("Google Maps could not load"));
+};
+document.head.appendChild(script);
+});
+return mapsLoading;
+}
+
+function setMapPoint(lat,lng){
+selectedLat=lat;
+selectedLng=lng;
+updateLocationStatus();
+if(map){
+const pos={lat,lng};
+if(marker)marker.setPosition(pos);
+else marker=new google.maps.Marker({position:pos,map});
+map.panTo(pos);
+}
+}
+
+$("mapBtn").onclick=async()=>{
+if(GOOGLE_MAPS_API_KEY==="PASTE_API_KEY_HERE"){
+notify("First add Google Maps API key in index.html");
+return;
+}
+$("mapBtn").disabled=true;
+try{
+await loadGoogleMaps();
+$("mapArea").style.display="block";
+const center=selectedLat!==null&&selectedLng!==null?
+{lat:selectedLat,lng:selectedLng}:{lat:29.5,lng:75.5};
+
+if(!map){
+map=new google.maps.Map($("map"),{
+center,zoom:15,mapTypeId:"satellite"
+});
+map.addListener("click",e=>{
+if(e.latLng)setMapPoint(e.latLng.lat(),e.latLng.lng());
+});
+}else{
+google.maps.event.trigger(map,"resize");
+map.setCenter(center);
+}
+
+if(marker){marker.setMap(null);marker=null;}
+if(selectedLat!==null&&selectedLng!==null){
+setMapPoint(selectedLat,selectedLng);
+}
+
+if(selectedLat===null&&navigator.geolocation){
+navigator.geolocation.getCurrentPosition(p=>{
+if($("fieldModal").classList.contains("open")&&selectedLat===null){
+map.setCenter({lat:p.coords.latitude,lng:p.coords.longitude});
+}
+},()=>{},{timeout:8000});
+}
+}catch(e){error(e);}
+finally{$("mapBtn").disabled=false;}
+};
+
 $("gpsBtn").onclick=()=>{
 if(!navigator.geolocation){notify("GPS not supported");return;}
-$("gpsBtn").textContent="Getting location...";
+$("gpsBtn").disabled=true;
 navigator.geolocation.getCurrentPosition(p=>{
-$("latitude").value=p.coords.latitude.toFixed(6);
-$("longitude").value=p.coords.longitude.toFixed(6);
-$("gpsBtn").textContent="📍 Get Current GPS Location";
-notify("Location captured. Save field to keep it.");
+setMapPoint(p.coords.latitude,p.coords.longitude);
+$("gpsBtn").disabled=false;
+notify("GPS location selected");
 },()=>{
-$("gpsBtn").textContent="📍 Get Current GPS Location";
+$("gpsBtn").disabled=false;
 notify("Location permission denied or GPS unavailable");
 },{enableHighAccuracy:true,timeout:15000});
 };
 
-async function uploadPhoto(file,folder){
+// PHOTO UPLOAD
+
+async function uploadPhoto(file){
 if(!file)return "";
 if(!file.type.startsWith("image/"))throw new Error("Select an image");
-if(file.size>10*1024*1024)throw new Error("Photo must be under 10 MB");
-const path=`users/${uid}/${folder}/${Date.now()}_${Math.random().toString(36).slice(2)}`;
+if(file.size>=10*1024*1024)throw new Error("Photo must be under 10 MB");
+const path=`users/${uid}/field-photos/${Date.now()}_${Math.random().toString(36).slice(2)}`;
 const r=ref(storage,path);
 await uploadBytes(r,file,{contentType:file.type});
 return await getDownloadURL(r);
@@ -579,25 +765,27 @@ $("saveFieldBtn").disabled=true;
 $("saveFieldBtn").textContent="Saving...";
 try{
 const old=fields.find(f=>f.id===editing);
+const crop=$("cropName").value;
 const data={
 name:$("fieldName").value.trim(),
-cropName:$("cropName").value.trim(),
+cropName:crop==="Other"?$("otherCrop").value.trim():crop,
 location:$("fieldLocation").value.trim(),
-latitude:$("latitude").value,
-longitude:$("longitude").value
+latitude:selectedLat,
+longitude:selectedLng
 };
-if(!data.name)throw new Error("Enter field name");
+
+if(!data.name||!data.cropName)throw new Error("Enter field and crop name");
+
 if($("fieldPhoto").files[0]){
-data.fieldPhotoUrl=await uploadPhoto($("fieldPhoto").files[0],"field-photos");
+data.fieldPhotoUrl=await uploadPhoto($("fieldPhoto").files[0]);
 }
-if($("cropPhoto").files[0]){
-data.cropPhotoUrl=await uploadPhoto($("cropPhoto").files[0],"crop-photos");
-}
+
 if(old){
 await updateDoc(doc(db,"users",uid,"fields",old.id),data);
 }else{
 await addDoc(userCol("fields"),{...data,createdAt:serverTimestamp()});
 }
+
 $("fieldModal").classList.remove("open");
 notify("Field saved successfully");
 }catch(e){error(e);}
@@ -607,50 +795,10 @@ $("saveFieldBtn").textContent="Save Field";
 }
 };
 
-function openHistory(id){
-historyField=id;
-const f=fields.find(x=>x.id===id);
-if(!f)return;
-$("photoModal").classList.add("open");
-$("photoForm").reset();
-$("photoDate").value=today();
-$("fieldHistory").innerHTML="Loading...";
-if(unsubHistory)unsubHistory();
-unsubHistory=onSnapshot(collection(db,"users",uid,"fields",id,"photos"),snap=>{
-historyPhotos=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-$("fieldHistory").innerHTML=historyPhotos.map(p=>
-`<div>${imageHtml(p.url,"field-photo")}<b>${esc(p.date)}</b><p>${esc(p.note)}</p></div>`
-).join("")||"<small>No photos yet.</small>";
-},error);
-}
-
-$("closePhoto").onclick=()=>{
-$("photoModal").classList.remove("open");
-if(unsubHistory)unsubHistory();
-unsubHistory=null;
-};
-
-$("photoForm").onsubmit=async e=>{
-e.preventDefault();
-$("savePhotoBtn").disabled=true;
-try{
-const url=await uploadPhoto($("historyPhoto").files[0],"growth-photos");
-await addDoc(collection(db,"users",uid,"fields",historyField,"photos"),{
-url,date:$("photoDate").value,note:$("photoNote").value,createdAt:serverTimestamp()
-});
-$("photoForm").reset();
-$("photoDate").value=today();
-notify("Photo saved");
-}catch(e){error(e);}
-finally{$("savePhotoBtn").disabled=false;}
-};
-
 function renderGallery(){
-$("allPhotos").innerHTML=fields.map(f=>{
-const a=f.fieldPhotoUrl?`<div>${imageHtml(f.fieldPhotoUrl,"field-photo")}<b>${esc(fieldLabel(f))}</b><p>Field photo</p></div>`:"";
-const b=f.cropPhotoUrl?`<div>${imageHtml(f.cropPhotoUrl,"field-photo")}<b>${esc(fieldLabel(f))}</b><p>${esc(f.cropName||"Crop photo")}</p></div>`:"";
-return a+b;
-}).join("")||"<small>No photos uploaded yet. Open My Fields to view growth history.</small>";
+$("allPhotos").innerHTML=fields.filter(f=>f.fieldPhotoUrl).map(f=>
+`<div>${imageHtml(f.fieldPhotoUrl)}<b>${esc(fieldLabel(f))}</b><p>${esc(f.cropName)}</p></div>`
+).join("")||"<small>No field photos uploaded yet.</small>";
 }
 
 function renderReport(){
@@ -658,9 +806,11 @@ const key=$("reportField").value;
 const selected=key?fields.filter(f=>fieldKey(f)===key):fields;
 const list=key?transactions.filter(t=>String(t.fieldNumber)===key):transactions;
 const t=totals(list);
+
 $("reportContent").innerHTML=`
 <h2>My Farm Hisab — Farm Report</h2>
 <p>Generated: ${today()}</p>
+<p>Farmer: ${esc(profile.name||"Farmer")}</p>
 <p>Account: ${esc(auth.currentUser?.email||"")}</p>
 <div class="cards" style="margin-top:15px">
 <div class="card">Income<div class="value income">${money(t.income)}</div></div>
@@ -669,15 +819,13 @@ $("reportContent").innerHTML=`
 </div>
 ${selected.map(f=>{
 const ft=totals(fieldTransactions(f));
-const map=mapsUrl(f);
+const mapUrl=mapsUrl(f);
 return `<div class="panel">
 <h3>${esc(fieldLabel(f))}</h3>
 <p>Crop: ${esc(f.cropName||"-")}</p>
 <p>Location: ${esc(f.location||"-")}</p>
-<p>GPS: ${esc(f.latitude??"-")}, ${esc(f.longitude??"-")}</p>
-${map?`<p><a href="${esc(map)}">Google Maps</a></p>`:""}
+${mapUrl?`<p><a href="${esc(mapUrl)}">Google Maps Location</a></p>`:""}
 ${imageHtml(f.fieldPhotoUrl)}
-${imageHtml(f.cropPhotoUrl)}
 <p>Income: ${money(ft.income)}</p>
 <p>Expense: ${money(ft.expense)}</p>
 <p>Profit: ${money(ft.profit)}</p>
@@ -695,14 +843,23 @@ window.print();
 };
 window.addEventListener("afterprint",()=>$("reports").classList.remove("printing"));
 
+// AUTHENTICATION AND DATABASE
+
 onAuthStateChanged(auth,user=>{
 if(!user){location.replace("login.html");return;}
+
 uid=user.uid;
-$("userEmail").textContent=user.email||"Farm Account";
 let loadedFields=false,loadedTx=false;
+
 function ready(){
 if(loadedFields&&loadedTx)$("loading").style.display="none";
 }
+
+onSnapshot(doc(db,"users",uid),snap=>{
+profile=snap.exists()?snap.data():{};
+fillProfile();
+},error);
+
 onSnapshot(userCol("fields"),snap=>{
 fields=snap.docs.map(d=>({id:d.id,...d.data()}));
 fields.sort((a,b)=>fieldLabel(a).localeCompare(fieldLabel(b),undefined,{numeric:true}));
