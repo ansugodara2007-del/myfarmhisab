@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,14 +44,14 @@ button{cursor:pointer}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .expense-btn,.edit-btn,.cancel{padding:10px 15px;border-radius:8px}
 .expense-btn{background:#fff0ed;color:#b42318;border:1px solid #f0c4be}
-.edit-btn{background:#e8f4e8;color:#176b3a;border:1px solid #bdd5bf;margin-top:12px}
+.edit-btn{background:#e8f4e8;color:#176b3a;border:1px solid #bdd5bf}
 .cancel{border:1px solid #ccc;background:#f5f5f5}
 .section-title{margin:25px 0 15px}
 #fieldsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .field h4{color:#176b3a;font-size:18px;margin:8px 0 12px;overflow-wrap:anywhere}
 .field p{margin:7px 0;font-size:14px}
 .field-icon{font-size:28px}
-.status{display:inline-block;margin-top:8px;color:#176b3a;background:#e8f4e8;border-radius:20px;padding:5px 10px;font-size:12px}
+.field .edit-btn{margin-top:12px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:12px;border-bottom:1px solid #e1e8e1;white-space:nowrap}
@@ -89,13 +88,16 @@ button:disabled{opacity:.6;cursor:wait}
 </head>
 
 <body>
+
 <div id="loading">🌾 Checking login...</div>
 
 <div class="app" id="app">
+
 <aside class="sidebar">
 <div class="logo">🌾 Farm Hisab</div>
 <div class="subtitle">SMART AGRICULTURE</div>
 <div class="menu-title">MAIN MENU</div>
+
 <nav>
 <button class="nav-btn active" data-section="dashboard">▦ Dashboard</button>
 <button class="nav-btn" data-section="fields">🌱 My Fields</button>
@@ -103,6 +105,7 @@ button:disabled{opacity:.6;cursor:wait}
 <button class="nav-btn" data-section="income">₹ Income</button>
 <button class="nav-btn" data-section="reports">▤ Reports</button>
 </nav>
+
 <div class="sidebar-footer">
 🌿 Growing smarter every day.<br>
 आपकी खेती, आपका हिसाब।
@@ -110,13 +113,16 @@ button:disabled{opacity:.6;cursor:wait}
 </aside>
 
 <main class="main">
+
 <header class="topbar">
 <strong>Home / Dashboard</strong>
+
 <div class="profile-menu">
 <button id="profileButton">
 <span id="avatar">U</span>
 <span id="profileName">User</span> ▾
 </button>
+
 <div id="profileDropdown">
 <button id="logoutBtn">↪ Sign Out</button>
 </div>
@@ -124,49 +130,83 @@ button:disabled{opacity:.6;cursor:wait}
 </header>
 
 <div class="content">
+
 <div id="message"></div>
 
 <section id="dashboard">
+
 <div class="hero">
 <h1>Good Morning, Farmer! 👋</h1>
-<p>Welcome to your farm management dashboard.<br>
-आपकी खेती के पूरे हिसाब का एक ही स्थान।</p>
-<button class="primary" id="addBtn">+ Add Income / Expense</button>
+<p>
+Welcome to your farm management dashboard.<br>
+आपकी खेती के पूरे हिसाब का एक ही स्थान।
+</p>
+
+<button class="primary" id="addBtn">
++ Add Income / Expense
+</button>
 </div>
 
 <div class="stats">
+
 <div class="card">
-<p>Total Income</p><h2 id="totalIncome">₹0</h2>
+<p>Total Income</p>
+<h2 id="totalIncome">₹0</h2>
 </div>
+
 <div class="card expense">
-<p>Total Expenses</p><h2 id="totalExpense">₹0</h2>
+<p>Total Expenses</p>
+<h2 id="totalExpense">₹0</h2>
 </div>
+
 <div class="card">
-<p>Net Profit</p><h2 id="netProfit">₹0</h2>
+<p>Net Profit</p>
+<h2 id="netProfit">₹0</h2>
 </div>
+
 <div class="card">
-<p>Total Fields</p><h2>11</h2>
+<p>Total Fields</p>
+<h2>11</h2>
 </div>
+
 </div>
 
 <div class="panel">
 <h3>Quick Actions</h3>
+
 <div class="actions">
-<button class="expense-btn" id="expenseBtn">🧾 Add Expense</button>
-<button class="primary" id="incomeBtn">💰 Add Income</button>
-<button class="primary" id="fieldBtn">🌱 My Fields</button>
+<button class="expense-btn" id="expenseBtn">
+🧾 Add Expense
+</button>
+
+<button class="primary" id="incomeBtn">
+💰 Add Income
+</button>
+
+<button class="primary" id="fieldBtn">
+🌱 My Fields
+</button>
 </div>
 </div>
+
 </section>
 
 <section id="fields">
-<h2 class="section-title">Your 11 Fields / आपके 11 खेत</h2>
-<p style="margin-bottom:15px">✏️ Edit Name se apne khet ka naam badlo.</p>
+<h2 class="section-title">
+Your 11 Fields / आपके 11 खेत
+</h2>
+
+<p style="margin-bottom:15px">
+✏️ Edit Name se apne khet ka naam badlo.
+</p>
+
 <div id="fieldsGrid"></div>
 </section>
 
 <section id="reports" class="panel" style="margin-top:25px">
+
 <h2>Financial Overview</h2>
+
 <div class="table-wrap">
 <table>
 <thead>
@@ -176,26 +216,38 @@ button:disabled{opacity:.6;cursor:wait}
 <th>Type</th>
 <th>Category</th>
 <th>Amount</th>
+<th>Action</th>
 </tr>
 </thead>
+
 <tbody id="transactionRows">
-<tr><td colspan="5">Loading transactions...</td></tr>
+<tr>
+<td colspan="6">Loading transactions...</td>
+</tr>
 </tbody>
+
 </table>
 </div>
 </section>
 
 <footer>© 2026 My Farm Hisab</footer>
+
 </div>
 </main>
 </div>
 
-<!-- Transaction Form -->
+<!-- ADD / EDIT TRANSACTION -->
+
 <div id="transactionModal" class="modal">
+
 <div class="modal-box">
-<h2>Add Transaction</h2>
+
+<h2 id="transactionTitle">Add Transaction</h2>
+
 <form id="transactionForm">
+
 <label for="transactionType">Type</label>
+
 <select id="transactionType" required>
 <option value="expense">Expense</option>
 <option value="income">Income</option>
@@ -208,45 +260,95 @@ button:disabled{opacity:.6;cursor:wait}
 <select id="transactionCategory" required></select>
 
 <label for="amount">Amount (₹)</label>
-<input type="number" id="amount" min="0.01" step="0.01" required>
+
+<input
+type="number"
+id="amount"
+min="0.01"
+step="0.01"
+required
+>
 
 <label for="transactionDate">Date</label>
-<input type="date" id="transactionDate" required>
+
+<input
+type="date"
+id="transactionDate"
+required
+>
 
 <div class="modal-actions">
-<button class="primary" type="submit" id="saveBtn">Save</button>
-<button class="cancel" type="button" id="closeBtn">Cancel</button>
+
+<button class="primary" type="submit" id="saveBtn">
+Save
+</button>
+
+<button class="cancel" type="button" id="closeBtn">
+Cancel
+</button>
+
 </div>
 </form>
 </div>
 </div>
 
-<!-- Edit Field Name Form -->
+<!-- EDIT FIELD NAME -->
+
 <div id="nameModal" class="modal">
+
 <div class="modal-box">
+
 <h2>✏️ Edit Field Name</h2>
+
 <form id="nameForm">
-<label for="fieldName">Khet ka naam / Field Name</label>
-<input id="fieldName" type="text" maxlength="60"
-placeholder="Example: Ghar Wala Khet" required>
+
+<label for="fieldName">
+Khet ka naam / Field Name
+</label>
+
+<input
+id="fieldName"
+type="text"
+maxlength="60"
+placeholder="Example: Ghar Wala Khet"
+required
+>
+
 <div class="modal-actions">
-<button class="primary" id="saveNameBtn" type="submit">Save Name</button>
-<button class="cancel" id="cancelNameBtn" type="button">Cancel</button>
+
+<button class="primary" id="saveNameBtn" type="submit">
+Save Name
+</button>
+
+<button class="cancel" id="cancelNameBtn" type="button">
+Cancel
+</button>
+
 </div>
 </form>
 </div>
 </div>
 
 <script type="module">
+
 import {auth,db} from "./firebase.js";
 
 import {
-  onAuthStateChanged,signOut
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
-  collection,addDoc,query,orderBy,onSnapshot,
-  serverTimestamp,doc,setDoc
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  serverTimestamp,
+  doc,
+  setDoc,
+  updateDoc,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
@@ -255,30 +357,55 @@ let currentUser=null;
 let records=[];
 let fieldNames={};
 let editingField=null;
+let editingTransaction=null;
+
 let unsubTransactions=null;
 let unsubNames=null;
+
 let saving=false;
 let savingName=false;
 
 const incomeCategories=[
-  "Crop Sale","Wheat","Paddy","Mustard","Cotton",
-  "Other Crop","Dairy","Government Support","Other Income"
+  "Crop Sale",
+  "Wheat",
+  "Paddy",
+  "Mustard",
+  "Cotton",
+  "Other Crop",
+  "Dairy",
+  "Government Support",
+  "Other Income"
 ];
 
 const expenseCategories=[
-  "Seeds","Fertilizer","Manure","Pesticides",
-  "Insecticides","Labour","Diesel","Irrigation",
-  "Electricity","Tractor Repair","Transport",
-  "Land Rent","Other Expense"
+  "Seeds",
+  "Fertilizer",
+  "Manure",
+  "Pesticides",
+  "Insecticides",
+  "Labour",
+  "Diesel",
+  "Irrigation",
+  "Electricity",
+  "Tractor Repair",
+  "Transport",
+  "Land Rent",
+  "Other Expense"
 ];
+
+// MONEY FORMAT
 
 function money(value){
   return "₹"+Number(value||0).toLocaleString("en-IN");
 }
 
+// FIELD NAME
+
 function getFieldName(i){
   return fieldNames[i]||`Field ${i} / खेत ${i}`;
 }
+
+// ERROR MESSAGE
 
 function showMessage(message){
   $("message").textContent=message;
@@ -289,42 +416,66 @@ function hideMessage(){
   $("message").style.display="none";
 }
 
+// CURRENT DATE
+
 function setDate(){
   const now=new Date();
-  $("transactionDate").value=[
-    now.getFullYear(),
-    String(now.getMonth()+1).padStart(2,"0"),
-    String(now.getDate()).padStart(2,"0")
-  ].join("-");
+
+  const year=now.getFullYear();
+  const month=String(now.getMonth()+1).padStart(2,"0");
+  const day=String(now.getDate()).padStart(2,"0");
+
+  $("transactionDate").value=
+    `${year}-${month}-${day}`;
 }
 
+// CATEGORY OPTIONS
+
 function refreshCategories(){
-  const categories=$("transactionType").value==="income"
-    ?incomeCategories:expenseCategories;
+
+  const categories=
+    $("transactionType").value==="income"
+    ?incomeCategories
+    :expenseCategories;
 
   $("transactionCategory").replaceChildren();
 
   categories.forEach(category=>{
+
     $("transactionCategory").add(
       new Option(category,category)
     );
+
   });
+
 }
 
+// FIELD OPTIONS
+
 function refreshFieldOptions(){
+
   const selected=$("transactionField").value;
+
   $("transactionField").replaceChildren();
 
   for(let i=1;i<=11;i++){
+
     $("transactionField").add(
       new Option(getFieldName(i),String(i))
     );
+
   }
 
-  if(selected) $("transactionField").value=selected;
+  if(selected){
+    $("transactionField").value=selected;
+  }
+
 }
 
+// DASHBOARD AND TRANSACTION DISPLAY
+
 function renderTransactions(){
+
   let income=0;
   let expense=0;
 
@@ -332,29 +483,47 @@ function renderTransactions(){
   const fieldExpense=Array(12).fill(0);
 
   records.forEach(item=>{
+
     const amount=Number(item.amount)||0;
     const field=Number(item.field);
 
     if(item.type==="income"){
+
       income+=amount;
-      if(field>=1&&field<=11) fieldIncome[field]+=amount;
+
+      if(field>=1&&field<=11){
+        fieldIncome[field]+=amount;
+      }
+
     }
 
     if(item.type==="expense"){
+
       expense+=amount;
-      if(field>=1&&field<=11) fieldExpense[field]+=amount;
+
+      if(field>=1&&field<=11){
+        fieldExpense[field]+=amount;
+      }
+
     }
+
   });
 
   $("totalIncome").textContent=money(income);
+
   $("totalExpense").textContent=money(expense);
+
   $("netProfit").textContent=money(income-expense);
-  $("netProfit").style.color=income-expense<0
-    ?"#b42318":"#176b3a";
+
+  $("netProfit").style.color=
+    income-expense<0?"#b42318":"#176b3a";
+
+  // FIELD CARDS
 
   $("fieldsGrid").replaceChildren();
 
   for(let i=1;i<=11;i++){
+
     const card=document.createElement("div");
     card.className="field";
 
@@ -366,38 +535,63 @@ function renderTransactions(){
     heading.textContent=getFieldName(i);
 
     const incomeText=document.createElement("p");
-    incomeText.textContent="Income: "+money(fieldIncome[i]);
+    incomeText.textContent=
+      "Income: "+money(fieldIncome[i]);
 
     const expenseText=document.createElement("p");
-    expenseText.textContent="Expense: "+money(fieldExpense[i]);
+    expenseText.textContent=
+      "Expense: "+money(fieldExpense[i]);
 
     const profitText=document.createElement("p");
-    profitText.textContent="Profit: "+
-      money(fieldIncome[i]-fieldExpense[i]);
+    profitText.textContent=
+      "Profit: "+money(
+        fieldIncome[i]-fieldExpense[i]
+      );
 
     const edit=document.createElement("button");
     edit.className="edit-btn";
     edit.textContent="✏️ Edit Name";
-    edit.addEventListener("click",()=>openNameModal(i));
 
-    card.append(icon,heading,incomeText,expenseText,profitText,edit);
+    edit.addEventListener("click",()=>{
+      openNameModal(i);
+    });
+
+    card.append(
+      icon,
+      heading,
+      incomeText,
+      expenseText,
+      profitText,
+      edit
+    );
+
     $("fieldsGrid").appendChild(card);
+
   }
+
+  // TRANSACTION TABLE
 
   $("transactionRows").replaceChildren();
 
   if(records.length===0){
+
     const row=document.createElement("tr");
     const cell=document.createElement("td");
-    cell.colSpan=5;
+
+    cell.colSpan=6;
     cell.textContent="No transactions saved yet.";
+
     row.appendChild(cell);
+
     $("transactionRows").appendChild(row);
+
     return;
   }
 
   records.forEach(item=>{
+
     const row=document.createElement("tr");
+
     const values=[
       item.date||"",
       getFieldName(item.field),
@@ -407,70 +601,142 @@ function renderTransactions(){
     ];
 
     values.forEach(value=>{
+
       const cell=document.createElement("td");
       cell.textContent=value;
       row.appendChild(cell);
+
     });
 
+    const actions=document.createElement("td");
+
+    // EDIT BUTTON
+
+    const edit=document.createElement("button");
+    edit.className="edit-btn";
+    edit.textContent="✏️ Edit";
+
+    edit.addEventListener("click",()=>{
+      editTransaction(item);
+    });
+
+    // DELETE BUTTON
+
+    const remove=document.createElement("button");
+    remove.className="expense-btn";
+    remove.style.marginLeft="8px";
+    remove.textContent="🗑 Delete";
+
+    remove.addEventListener("click",()=>{
+      deleteTransaction(item,remove);
+    });
+
+    actions.append(edit,remove);
+
+    row.appendChild(actions);
+
     $("transactionRows").appendChild(row);
+
   });
+
 }
 
+// EDIT FIELD NAME
+
 function openNameModal(i){
+
   if(!currentUser||savingName) return;
+
   editingField=i;
+
   $("fieldName").value=fieldNames[i]||"";
-  $("fieldName").placeholder=`Field ${i} ka naam`;
+
+  $("fieldName").placeholder=
+    `Field ${i} ka naam`;
+
   $("nameModal").classList.add("open");
+
   $("fieldName").focus();
+
 }
 
 $("cancelNameBtn").addEventListener("click",()=>{
+
   if(savingName) return;
+
   $("nameModal").classList.remove("open");
+
   editingField=null;
+
 });
 
+// SAVE FIELD NAME
+
 $("nameForm").addEventListener("submit",async event=>{
+
   event.preventDefault();
+
   if(!currentUser||!editingField||savingName) return;
 
   const name=$("fieldName").value.trim();
+
   if(!name){
+
     alert("Khet ka naam enter karo.");
+
     return;
+
   }
 
   const field=editingField;
   const uid=currentUser.uid;
 
   savingName=true;
+
   $("saveNameBtn").disabled=true;
   $("saveNameBtn").textContent="Saving...";
 
   try{
+
     await setDoc(
       doc(db,"users",uid,"fields",String(field)),
-      {name,updatedAt:serverTimestamp()},
+      {
+        name,
+        updatedAt:serverTimestamp()
+      },
       {merge:true}
     );
 
     fieldNames[field]=name;
+
     renderTransactions();
     refreshFieldOptions();
+
     $("nameModal").classList.remove("open");
+
     editingField=null;
+
     alert("Field name saved successfully!");
+
   }catch(error){
+
     alert("Name save failed: "+error.message);
+
   }finally{
+
     savingName=false;
+
     $("saveNameBtn").disabled=false;
     $("saveNameBtn").textContent="Save Name";
+
   }
+
 });
 
+// LOGIN CHECK
+
 onAuthStateChanged(auth,user=>{
+
   if(unsubTransactions) unsubTransactions();
   if(unsubNames) unsubNames();
 
@@ -479,13 +745,19 @@ onAuthStateChanged(auth,user=>{
   currentUser=user;
 
   if(!user){
+
     window.location.replace("./login.html");
+
     return;
+
   }
 
   const name=user.displayName||user.email||"Farmer";
+
   $("profileName").textContent=name;
-  $("avatar").textContent=name.charAt(0).toUpperCase();
+
+  $("avatar").textContent=
+    name.charAt(0).toUpperCase();
 
   $("loading").style.display="none";
   $("app").style.display="flex";
@@ -495,144 +767,409 @@ onAuthStateChanged(auth,user=>{
 
   const uid=user.uid;
 
+  // LOAD FIELD NAMES
+
   unsubNames=onSnapshot(
+
     collection(db,"users",uid,"fields"),
+
     snapshot=>{
+
       if(currentUser?.uid!==uid) return;
+
       fieldNames={};
+
       snapshot.forEach(document=>{
-        fieldNames[document.id]=document.data().name;
+
+        fieldNames[document.id]=
+          document.data().name;
+
       });
+
       refreshFieldOptions();
       renderTransactions();
+
     },
+
     error=>{
-      showMessage("Field names load error: "+error.message);
+
+      showMessage(
+        "Field names load error: "+error.message
+      );
+
     }
+
   );
+
+  // LOAD TRANSACTIONS
 
   const q=query(
+
     collection(db,"users",uid,"transactions"),
+
     orderBy("createdAt","desc")
+
   );
 
-  unsubTransactions=onSnapshot(q,snapshot=>{
-    if(currentUser?.uid!==uid) return;
-    records=snapshot.docs.map(d=>d.data());
-    renderTransactions();
-  },error=>{
-    showMessage("Database load error: "+error.message);
-  });
+  unsubTransactions=onSnapshot(
+
+    q,
+
+    snapshot=>{
+
+      if(currentUser?.uid!==uid) return;
+
+      records=snapshot.docs.map(d=>({
+        ...d.data(),
+        id:d.id
+      }));
+
+      hideMessage();
+      renderTransactions();
+
+    },
+
+    error=>{
+
+      showMessage(
+        "Database load error: "+error.message
+      );
+
+    }
+
+  );
+
 });
 
+// PROFILE MENU
+
 $("profileButton").addEventListener("click",()=>{
+
   $("profileDropdown").classList.toggle("open");
+
 });
 
 document.addEventListener("click",event=>{
+
   if(!event.target.closest(".profile-menu")){
+
     $("profileDropdown").classList.remove("open");
+
   }
+
 });
+
+// LOGOUT
 
 $("logoutBtn").addEventListener("click",async()=>{
+
   try{
+
     await signOut(auth);
+
     window.location.replace("./login.html");
+
   }catch(error){
+
     alert("Logout error: "+error.message);
+
   }
+
 });
 
+// EDIT TRANSACTION
+
+function editTransaction(item){
+
+  if(!currentUser||saving) return;
+
+  openTransaction(item.type);
+
+  editingTransaction=item.id;
+
+  $("transactionTitle").textContent="Edit Transaction";
+
+  $("saveBtn").textContent="Update";
+
+  $("transactionField").value=String(item.field);
+
+  $("transactionCategory").value=item.category;
+
+  $("amount").value=item.amount;
+
+  $("transactionDate").value=item.date;
+
+}
+
+// DELETE TRANSACTION
+
+async function deleteTransaction(item,button){
+
+  if(!currentUser||saving) return;
+
+  const confirmed=confirm(
+    "Delete this transaction? This cannot be undone."
+  );
+
+  if(!confirmed) return;
+
+  const uid=currentUser.uid;
+
+  button.disabled=true;
+
+  try{
+
+    await deleteDoc(
+      doc(
+        db,
+        "users",
+        uid,
+        "transactions",
+        item.id
+      )
+    );
+
+    alert("Transaction deleted successfully!");
+
+  }catch(error){
+
+    alert("Delete failed: "+error.message);
+
+  }finally{
+
+    button.disabled=false;
+
+  }
+
+}
+
+// OPEN ADD TRANSACTION FORM
+
 function openTransaction(type){
-  if(!currentUser) return;
+
+  if(!currentUser||saving) return;
+
+  editingTransaction=null;
+
+  $("transactionTitle").textContent="Add Transaction";
+
+  $("saveBtn").textContent="Save";
+
   $("transactionForm").reset();
+
   $("transactionType").value=type;
+
   refreshCategories();
   refreshFieldOptions();
   setDate();
+
   $("transactionModal").classList.add("open");
+
 }
 
-$("addBtn").addEventListener("click",()=>openTransaction("expense"));
-$("expenseBtn").addEventListener("click",()=>openTransaction("expense"));
-$("incomeBtn").addEventListener("click",()=>openTransaction("income"));
+// QUICK ACTION BUTTONS
+
+$("addBtn").addEventListener("click",()=>{
+  openTransaction("expense");
+});
+
+$("expenseBtn").addEventListener("click",()=>{
+  openTransaction("expense");
+});
+
+$("incomeBtn").addEventListener("click",()=>{
+  openTransaction("income");
+});
+
+// CLOSE FORM
 
 $("closeBtn").addEventListener("click",()=>{
+
+  if(saving) return;
+
   $("transactionModal").classList.remove("open");
+
+  editingTransaction=null;
+
 });
 
-$("transactionType").addEventListener("change",refreshCategories);
+// CHANGE CATEGORY
+
+$("transactionType").addEventListener(
+  "change",
+  refreshCategories
+);
+
+// MY FIELDS
 
 $("fieldBtn").addEventListener("click",()=>{
-  $("fields").scrollIntoView({behavior:"smooth"});
+
+  $("fields").scrollIntoView({
+    behavior:"smooth"
+  });
+
 });
 
+// SIDEBAR NAVIGATION
+
 document.querySelectorAll(".nav-btn").forEach(btn=>{
+
   btn.addEventListener("click",()=>{
+
     const section=btn.dataset.section;
 
     if(section==="expenses"){
+
       openTransaction("expense");
+
       return;
+
     }
 
     if(section==="income"){
+
       openTransaction("income");
+
       return;
+
     }
 
     document.querySelectorAll(".nav-btn").forEach(b=>{
+
       b.classList.remove("active");
+
     });
 
     btn.classList.add("active");
-    $(section).scrollIntoView({behavior:"smooth"});
+
+    $(section).scrollIntoView({
+      behavior:"smooth"
+    });
+
   });
+
 });
 
-$("transactionForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(!currentUser||saving) return;
+// SAVE OR UPDATE TRANSACTION
 
-  const amount=Number($("amount").value);
-  if(!Number.isFinite(amount)||amount<=0){
-    alert("Enter a valid amount.");
-    return;
-  }
+$("transactionForm").addEventListener(
+  "submit",
+  async event=>{
 
-  saving=true;
-  $("saveBtn").disabled=true;
-  $("saveBtn").textContent="Saving...";
+    event.preventDefault();
 
-  try{
-    await addDoc(
-      collection(db,"users",currentUser.uid,"transactions"),
-      {
+    if(!currentUser||saving) return;
+
+    const amount=Number($("amount").value);
+
+    if(!Number.isFinite(amount)||amount<=0){
+
+      alert("Enter a valid amount.");
+
+      return;
+
+    }
+
+    const uid=currentUser.uid;
+    const transactionId=editingTransaction;
+
+    saving=true;
+
+    $("saveBtn").disabled=true;
+    $("saveBtn").textContent="Saving...";
+
+    try{
+
+      const data={
+
         type:$("transactionType").value,
-        field:Number($("transactionField").value),
-        category:$("transactionCategory").value,
-        amount,
-        date:$("transactionDate").value,
-        createdAt:serverTimestamp()
-      }
-    );
 
-    $("transactionModal").classList.remove("open");
-    $("transactionForm").reset();
-    alert("Transaction saved successfully!");
-  }catch(error){
-    alert("Save failed: "+error.message);
-  }finally{
-    saving=false;
-    $("saveBtn").disabled=false;
-    $("saveBtn").textContent="Save";
+        field:Number($("transactionField").value),
+
+        category:$("transactionCategory").value,
+
+        amount,
+
+        date:$("transactionDate").value
+
+      };
+
+      if(transactionId){
+
+        // UPDATE EXISTING ENTRY
+
+        await updateDoc(
+
+          doc(
+            db,
+            "users",
+            uid,
+            "transactions",
+            transactionId
+          ),
+
+          data
+
+        );
+
+      }else{
+
+        // SAVE NEW ENTRY
+
+        await addDoc(
+
+          collection(
+            db,
+            "users",
+            uid,
+            "transactions"
+          ),
+
+          {
+            ...data,
+            createdAt:serverTimestamp()
+          }
+
+        );
+
+      }
+
+      $("transactionModal").classList.remove("open");
+
+      $("transactionForm").reset();
+
+      editingTransaction=null;
+
+      alert(
+        transactionId
+        ?"Transaction updated successfully!"
+        :"Transaction saved successfully!"
+      );
+
+    }catch(error){
+
+      alert("Save failed: "+error.message);
+
+    }finally{
+
+      saving=false;
+
+      $("saveBtn").disabled=false;
+      $("saveBtn").textContent="Save";
+
+    }
+
   }
-});
+
+);
+
+// INITIAL SETUP
 
 refreshFieldOptions();
 refreshCategories();
 setDate();
+
 </script>
+
 </body>
 </html>
