@@ -1,75 +1,191 @@
 
-<script type="module">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | My Farm Hisab</title>
 
-import { auth, googleProvider } from "./firebase.js";
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-import {
-    signInWithEmailAndPassword,
-    signInWithPopup
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-// Firebase connection test
-console.log("Firebase Auth:", auth);
-console.log("Firebase Google Provider:", googleProvider);
+    .login-box {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
 
-const form = document.getElementById("loginForm");
-const message = document.getElementById("message");
-const loginBtn = document.getElementById("loginBtn");
-const googleBtn = document.getElementById("googleBtn");
+    h1 {
+      color: #1b5e20;
+      text-align: center;
+      margin-bottom: 8px;
+    }
 
-function showMessage(text, success = false) {
-    message.textContent = text;
-    message.style.color = success ? "green" : "red";
-}
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
 
-    loginBtn.disabled = true;
-    showMessage("Logging in...");
+    input {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
 
-    try {
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    #googleBtn {
+      background: white;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .register {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #2e7d32;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h1>🌾 My Farm Hisab</h1>
+    <p class="subtitle">Farm Management Login</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password"
+        placeholder="Enter your password" required>
+
+      <button type="submit" id="loginBtn">
+        Login
+      </button>
+    </form>
+
+    <button type="button" id="googleBtn">
+      Continue with Google
+    </button>
+
+    <p id="message"></p>
+
+    <p class="register">
+      New user?
+      <a href="register.html">Create Account</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { auth, googleProvider } from "./firebase.js";
+
+    import {
+      signInWithEmailAndPassword,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const loginBtn = document.getElementById("loginBtn");
+    const googleBtn = document.getElementById("googleBtn");
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.style.color = success ? "green" : "red";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      loginBtn.disabled = true;
+      showMessage("Logging in...");
+
+      try {
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
         await signInWithEmailAndPassword(auth, email, password);
 
         showMessage("Login successful!", true);
+        window.location.replace("index.html");
 
-        setTimeout(() => {
-            window.location.href = "index.html";
-        }, 1000);
-
-    } catch (error) {
-        console.error("Login Error:", error);
+      } catch (error) {
         showMessage(error.message);
-
-    } finally {
+      } finally {
         loginBtn.disabled = false;
-    }
-});
+      }
+    });
 
-googleBtn.addEventListener("click", async () => {
+    googleBtn.addEventListener("click", async () => {
+      googleBtn.disabled = true;
+      showMessage("Connecting to Google...");
 
-    googleBtn.disabled = true;
-    showMessage("Connecting to Google...");
-
-    try {
+      try {
         await signInWithPopup(auth, googleProvider);
 
-        showMessage("Google login successful!", true);
+        showMessage("Login successful!", true);
+        window.location.replace("index.html");
 
-        setTimeout(() => {
-            window.location.href = "index.html";
-        }, 1000);
-
-    } catch (error) {
-        console.error("Google Login Error:", error);
+      } catch (error) {
         showMessage(error.message);
-
-    } finally {
+      } finally {
         googleBtn.disabled = false;
-    }
-});
+      }
+    });
+  </script>
 
-</script>
+</body>
+</html>
